@@ -6,7 +6,7 @@
   "haftalar": [
     {
       "haftaNo": 1,
-      "baslangic": "2026-12-03",
+      "baslangic": "2026-11-30",
       "bitis": "2026-12-06",
       "aciklama": "",
       "pdf": null,
@@ -16,17 +16,117 @@
       "githubUrl": "https://github.com/lipodemmerkezi/zip/blob/main/pdfs/HALİME YAMAN 3-6 ARALIK 1. HAFTA.pdf",
       "indirmeUrl": "https://raw.githubusercontent.com/lipodemmerkezi/zip/main/pdfs/HALİME YAMAN 3-6 ARALIK 1. HAFTA.pdf",
       "kayitTarihi": "2026-12-02T05:43:30.504Z",
-      "tarifKartlar": [],
-      "tarifler": [],
+      "tarifKartlar": [
+        {
+          "tarifAdi": "keten tohumu ekmeği",
+          "kartResmi": "keten_tohumu_ekmegi.jpg",
+          "kartData": "https://lipodemmerkezi.github.io/zip/tarifler/keten_tohumu_ekmegi.jpg",
+          "eslesmeTuru": "manuel eşleştirme"
+        },
+        {
+          "tarifAdi": "patlıcan kebabı",
+          "kartResmi": "patlican_kebabi.jpg",
+          "kartData": "https://lipodemmerkezi.github.io/zip/tarifler/patlican_kebabi.jpg",
+          "eslesmeTuru": "tam eşleşme"
+        },
+        {
+          "tarifAdi": "cevizli kaşık salatası",
+          "kartResmi": "cevizli_kasik_salatasi.jpg",
+          "kartData": "https://lipodemmerkezi.github.io/zip/tarifler/cevizli_kasik_salatasi.jpg",
+          "eslesmeTuru": "tam eşleşme"
+        },
+        {
+          "tarifAdi": "köfte",
+          "kartResmi": "keto_kofte.jpg",
+          "kartData": "https://lipodemmerkezi.github.io/zip/tarifler/keto_kofte.jpg",
+          "eslesmeTuru": "manuel eşleştirme"
+        },
+        {
+          "tarifAdi": "kuzu ya da tavuk güveç",
+          "kartResmi": "kuzu_guvec.jpg",
+          "kartData": "https://lipodemmerkezi.github.io/zip/tarifler/kuzu_guvec.jpg",
+          "eslesmeTuru": "manuel eşleştirme"
+        },
+        {
+          "tarifAdi": "kuzu ya da tavuk güveç",
+          "kartResmi": "tavuk_guvec.jpg",
+          "kartData": "https://lipodemmerkezi.github.io/zip/tarifler/tavuk_guvec.jpg",
+          "eslesmeTuru": "manuel eşleştirme"
+        }
+      ],
+      "tarifler": [
+        "hali̇me yaman / 3-6 aralik 2026",
+        "her sabah güne başlarken:",
+        "ılık su + 1 yk. zeytinyağı + 5-10 damla limon - 1 yk. elma sirkesi",
+        "kurşun geçirmez kahve (1 fincan kahve + 1 tatlı kaşığı hindistan cevizi yağı veya tereyağı/sade yağ)",
+        "hafta",
+        "perşembe",
+        "öğle (tercihen saat 12:00 civarında)",
+        "sahanda yumurta (2 yumurta, 1 tatlı kaşığı tereyağ)",
+        "keten tohumu ekmeği",
+        "zeytin (10 adet)",
+        "salatalık (orta boy) + cherry domates (2 adet)+ 4-5 dal maydanoz+ 2 adet küçük yeşil biber",
+        "ceviz (3 adet)",
+        "akşam (tercihen hava kararınca)",
+        "patlıcan kebabı",
+        "yeşil salata (marul, dereotu, kırmızı lahana, 1 tatlı kaşığı zeytinyağı)",
+        "çiğ badem (10 adet)",
+        "toz kollajen 1 ölçek",
+        "cuma",
+        "öğle (tercihen saat 12:00 civarında)",
+        "mantarlı yumurta(100 gr mantar, 1 yemek kaşığı tereyağı, 2 adet yumurta,tuz ve istenilen baharatlar)(mantarları ay",
+        "keten tohumu ekmeği 2 dilim",
+        "cherry domates (2 adet)",
+        "mevsim yeşillikleri (4-5 dal dereotu,4-5 dal maydanoz + 1 adet küçük boy salatalık )",
+        "zeytin (5 adet)",
+        "ceviz (3 adet)",
+        "akşam (tercihen hava kararınca)",
+        "ızgara tavuk göğsü (1 yemek kaşığı zeytinyağı ve istenilen baharatlarla ile marine edilmiş)",
+        "cevizli kaşık salatası",
+        "bitter çikolata (2 kare)",
+        "cumartesi̇",
+        "öğle (tercihen saat 12:00 civarında)",
+        "pastırma ya da sucuk",
+        "keten tohumu ekmeği 2 dilim",
+        "zeytin (10 adet)",
+        "ceviz (5 adet)",
+        "mevsim yeşillikleri ( maydanoz, marul, roka, dereotu vs. + sirke, limon ve 1 yemek kaşığı zeytinyağı ile)",
+        "akşam (tercihen hava kararınca)",
+        "köfte",
+        "roka salatası (yarım bağ roka, 1 adet küçük salatalık, 3 adet cherry domates, yarım kırmızı soğan + limon, 1 yemek kaşığı",
+        "toz kollajen 1 ölçek",
+        "pazar",
+        "öğle (tercihen saat 12:00 civarında)",
+        "sebzeli omlet (2 yumurta, 5 adet mantar, yarım kapya biber, 1 yemek kaşığı zeytinyağı)",
+        "zeytin (10 adet)",
+        "cherry domates (2 adet)",
+        "mevsim yeşillikleri (4-5 dal dereotu,4-5 yaprak marul,4-5 dal maydanoz + 1 adet küçük boy salatalık + 1 dilim limon +1",
+        "keten tohumu ekmeği",
+        "akşam (tercihen hava kararınca)",
+        "kuzu ya da tavuk güveç",
+        "yeşil salata + 1 yemek kaşığı zeytinyağı ile",
+        "toz kollajen 1 ölçek",
+        "ara öğün (tercihen saat 15:00-16:00 civarında): maden suyu (2 çimdik kaya tuzu ve limon 5-10 damla limon sıkılmış",
+        "günlük ortalama 5000 adım önerilir",
+        "günlük su tüketimi 2 litrenin üzerinde olması önerilir"
+      ],
       "gptMesaj": "",
       "kilitli": false,
       "ozelTabFormat": false,
       "pdfFile": {},
-      "manuelKartlar": []
+      "manuelKartlar": [],
+      "eslesenTarifler": [
+        "keten tohumu ekmeği",
+        "patlıcan kebabı",
+        "cevizli kaşık salatası",
+        "köfte",
+        "keten tohumu ekmeği",
+        "kuzu ya da tavuk güveç"
+      ]
     }
   ],
   "olusturmaTarihi": "2026-12-02T05:41:54.456Z",
   "yeniSistem": true,
-  "sonGuncelleme": "2026-12-02T05:43:30.505Z",
+  "sonGuncelleme": "2026-12-02T05:43:34.984Z",
   "githubKaydedildi": true
 }
