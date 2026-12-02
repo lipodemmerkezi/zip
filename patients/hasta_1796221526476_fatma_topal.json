@@ -6,24 +6,29 @@
   "haftalar": [
     {
       "haftaNo": 1,
-      "baslangic": "2026-11-29",
-      "bitis": "2026-12-05",
+      "baslangic": "2026-12-04",
+      "bitis": "2026-12-13",
       "aciklama": "",
       "pdf": null,
-      "pdfName": null,
-      "pdfOrijinalIsim": null,
-      "pdfYolu": null,
-      "githubUrl": null,
-      "indirmeUrl": null,
-      "kayitTarihi": null,
+      "pdfName": "FATMA TOPAL 4-13 ARALIK 1. HAFTA.pdf",
+      "pdfOrijinalIsim": "FATMA TOPAL 4-13 ARALIK 1. HAFTA.pdf",
+      "pdfYolu": "pdfs/FATMA TOPAL 4-13 ARALIK 1. HAFTA.pdf",
+      "githubUrl": "https://github.com/lipodemmerkezi/zip/blob/main/pdfs/FATMA TOPAL 4-13 ARALIK 1. HAFTA.pdf",
+      "indirmeUrl": "https://raw.githubusercontent.com/lipodemmerkezi/zip/main/pdfs/FATMA TOPAL 4-13 ARALIK 1. HAFTA.pdf",
+      "kayitTarihi": "2026-12-02T14:25:52.106Z",
       "tarifKartlar": [],
       "tarifler": [],
       "gptMesaj": "",
-      "kilitli": false
+      "kilitli": false,
+      "ozelTabFormat": true,
+      "tabBaslik": "1. Hafta",
+      "tabTarih": "12/04 - 12/13",
+      "pdfFile": {},
+      "manuelKartlar": []
     }
   ],
   "olusturmaTarihi": "2026-12-02T14:25:26.476Z",
   "yeniSistem": true,
-  "sonGuncelleme": "2026-12-02T14:25:38.699Z",
+  "sonGuncelleme": "2026-12-02T14:25:52.107Z",
   "githubKaydedildi": true
 }
