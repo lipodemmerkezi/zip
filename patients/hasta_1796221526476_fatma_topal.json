@@ -226,7 +226,7 @@
         "günlük ortalama 5000 adım önerilir",
         "günlük su tüketimi 2 litrenin üzerinde olması önerilir"
       ],
-      "gptMesaj": "Merhaba Fatma Hanım, ben Dr. Mustafa. Nasılsınız? Umarım her şey yolundadır. Pazartesi günü itibarıyla programımızda birinci haftaya başlıyoruz.\n\nBu hafta, süt ve süt ürünlerini programdan çıkarıyoruz. Bunun, gizli gıda duyarlılıklarını gözlemlemek ve vücudumuzdaki inflamasyonu azaltmak açısından önemli olduğunu düşünüyorum. Protein ihtiyacını karşılamak için yumurta, menümüzdeki temel besin olacak. Yumurtanın içerdiği A, D, B12 vitaminleri ve kolin, sürecinize destek olacak mikrobesinlerdir.\n\nMenümüzde yer alan tavuklu salata ve zeytinyağlı taze fasulye yemeği, hem lifli besin alımınızı artıracak hem de dengeli bir öğün sağlamanıza yardımcı olacaktır. Ayrıca, zeytinyağlı patlıcan yemeği ile birlikte ceviz ve kabak çekirdeği de sağlıklı yağlar ve besleyici unsurlar sunarak öğünlerinizi zenginleştirecek.\n\nSu tüketiminizi artırmayı unutmayın. Günlük yeterli sıvı alımı, vücudunuzu desteklemek için oldukça önemlidir. Hafta sonu sabah aç karnına güncel ölçümlerinizi gönderirseniz gidişatı değerlendirip süreçle ilgili size daha net geri bildirim verebiliriz. \n\nHer zaman yanınızdayım. Gözlemlerinizi ve yorumlarınızı da merak ediyorum.  \nDr. Mustafa",
+      "gptMesaj": "Merhaba Fatma Hanım, ben Dr. Mustafa. Nasılsınız? Umarım her şey yolundadır. Cuma günü itibarıyla programımızda birinci haftaya başlıyoruz.\n\nBu hafta, süt ve süt ürünlerini programdan çıkarıyoruz. Bunun, gizli gıda duyarlılıklarını gözlemlemek ve vücudumuzdaki inflamasyonu azaltmak açısından önemli olduğunu düşünüyorum. Protein ihtiyacını karşılamak için yumurta, menümüzdeki temel besin olacak. Yumurtanın içerdiği A, D, B12 vitaminleri ve kolin, sürecinize destek olacak mikrobesinlerdir.\n\nMenümüzde yer alan tavuklu salata ve zeytinyağlı taze fasulye yemeği, hem lifli besin alımınızı artıracak hem de dengeli bir öğün sağlamanıza yardımcı olacaktır. Ayrıca, zeytinyağlı patlıcan yemeği ile birlikte ceviz ve kabak çekirdeği de sağlıklı yağlar ve besleyici unsurlar sunarak öğünlerinizi zenginleştirecek.\n\nSu tüketiminizi artırmayı unutmayın. Günlük yeterli sıvı alımı, vücudunuzu desteklemek için oldukça önemlidir. Hafta sonu sabah aç karnına güncel ölçümlerinizi gönderirseniz gidişatı değerlendirip süreçle ilgili size daha net geri bildirim verebiliriz. \n\nHer zaman yanınızdayım. Gözlemlerinizi ve yorumlarınızı da merak ediyorum.  \nDr. Mustafa",
       "kilitli": false,
       "ozelTabFormat": true,
       "tabBaslik": "1. Hafta",
@@ -371,6 +371,6 @@
   ],
   "olusturmaTarihi": "2026-12-02T14:25:26.476Z",
   "yeniSistem": true,
-  "sonGuncelleme": "2026-12-02T14:27:08.163Z",
+  "sonGuncelleme": "2026-12-02T14:27:33.846Z",
   "githubKaydedildi": true
 }
