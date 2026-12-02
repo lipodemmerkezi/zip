@@ -110,7 +110,7 @@
         "günlük ortalama 5000 adım önerilir",
         "günlük su tüketimi 2 litrenin üzerinde olması önerilir"
       ],
-      "gptMesaj": "Merhaba Halime Hanım, ben Dr. Mustafa. Nasılsınız? Umarım her şey yolundadır. Pazartesi günü itibarıyla programımızda birinci haftaya başlıyoruz.\n\nBu hafta menümüzde sahanda yumurta, mantarlı yumurta ve ızgara tavuk göğsü gibi protein kaynakları var. Yumurtalar, A ve D vitaminleri ile zengin, bu da vücudunuzun ihtiyaç duyduğu mikrobesinleri karşılamaya yardımcı olur. Izgara tavuk göğsü ise, sağlıklı yağlarla birlikte protein alımınızı destekler. \n\nAyrıca, günlük su tüketiminizi artırmanızı öneriyorum. Su, vücudun dengesini sağlamada ve genel hidrasyonunuzu artırmada önemli bir rol oynar. Unutmayın, bu süreçte kendinizi iyi hissetmek için su tüketimini göz önünde bulundurmalısınız. \n\nHafta sonu sabah aç karnına güncel ölçümlerinizi gönderirseniz gidişatı değerlendirip süreçle ilgili size daha net geri bildirim verebiliriz. \n\nHer zaman olduğu gibi bize ulaşabilirsiniz. Gözlemlerinizi ve yorumlarınızı da merak ediyorum.  \nDr. Mustafa",
+      "gptMesaj": "Merhaba Halime Hanım, ben Dr. Mustafa. Nasılsınız? Umarım her şey yolundadır. Perşembe günü itibarıyla programımızda birinci haftaya başlıyoruz.\n\nBu hafta menümüzde sahanda yumurta, mantarlı yumurta ve ızgara tavuk göğsü gibi protein kaynakları var. Yumurtalar, A ve D vitaminleri ile zengin, bu da vücudunuzun ihtiyaç duyduğu mikrobesinleri karşılamaya yardımcı olur. Izgara tavuk göğsü ise, sağlıklı yağlarla birlikte protein alımınızı destekler. \n\nAyrıca, günlük su tüketiminizi artırmanızı öneriyorum. Su, vücudun dengesini sağlamada ve genel hidrasyonunuzu artırmada önemli bir rol oynar. Unutmayın, bu süreçte kendinizi iyi hissetmek için su tüketimini göz önünde bulundurmalısınız. \n\nHafta sonu sabah aç karnına güncel ölçümlerinizi gönderirseniz gidişatı değerlendirip süreçle ilgili size daha net geri bildirim verebiliriz. \n\nHer zaman olduğu gibi bize ulaşabilirsiniz. Gözlemlerinizi ve yorumlarınızı da merak ediyorum.  \nDr. Mustafa",
       "kilitli": false,
       "ozelTabFormat": false,
       "pdfFile": {},
@@ -179,6 +179,6 @@
   ],
   "olusturmaTarihi": "2026-12-02T05:41:54.456Z",
   "yeniSistem": true,
-  "sonGuncelleme": "2026-12-02T05:45:15.375Z",
+  "sonGuncelleme": "2026-12-02T05:45:43.146Z",
   "githubKaydedildi": true
 }
