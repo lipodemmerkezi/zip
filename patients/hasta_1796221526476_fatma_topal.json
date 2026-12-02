@@ -3,9 +3,27 @@
   "isim": "FATMA TOPAL",
   "not": "",
   "arsiv": false,
-  "haftalar": [],
+  "haftalar": [
+    {
+      "haftaNo": 1,
+      "baslangic": "2026-11-29",
+      "bitis": "2026-12-05",
+      "aciklama": "",
+      "pdf": null,
+      "pdfName": null,
+      "pdfOrijinalIsim": null,
+      "pdfYolu": null,
+      "githubUrl": null,
+      "indirmeUrl": null,
+      "kayitTarihi": null,
+      "tarifKartlar": [],
+      "tarifler": [],
+      "gptMesaj": "",
+      "kilitli": false
+    }
+  ],
   "olusturmaTarihi": "2026-12-02T14:25:26.476Z",
   "yeniSistem": true,
-  "sonGuncelleme": "2026-12-02T14:25:26.476Z",
+  "sonGuncelleme": "2026-12-02T14:25:38.699Z",
   "githubKaydedildi": true
 }
