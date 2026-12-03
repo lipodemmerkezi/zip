@@ -1366,10 +1366,27 @@
         "bakla unu ekmeği",
         "tavuk güveç"
       ]
+    },
+    {
+      "haftaNo": 7,
+      "baslangic": "2026-12-07",
+      "bitis": "2026-12-13",
+      "aciklama": "",
+      "pdf": null,
+      "pdfName": null,
+      "pdfOrijinalIsim": null,
+      "pdfYolu": null,
+      "githubUrl": null,
+      "indirmeUrl": null,
+      "kayitTarihi": "2026-12-03T05:45:54.862Z",
+      "tarifKartlar": [],
+      "tarifler": [],
+      "gptMesaj": "",
+      "pdfFile": {}
     }
   ],
   "olusturmaTarihi": "2026-10-29T06:13:09.282Z",
   "yeniSistem": true,
-  "sonGuncelleme": "2026-11-26T05:59:19.746Z",
+  "sonGuncelleme": "2026-12-03T05:45:54.863Z",
   "githubKaydedildi": true
 }
