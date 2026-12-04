@@ -14,13 +14,6 @@
     "sonGuncelleme": "2026-09-08T11:26:17.235Z"
   },
   {
-    "id": 1788847246554,
-    "isim": "ATFİYE SEDA ALTIN",
-    "not": "",
-    "arsiv": false,
-    "sonGuncelleme": "2026-12-03T06:35:05.028Z"
-  },
-  {
     "id": 1790861237891,
     "isim": "AYŞE KİRAZ",
     "not": "",
@@ -217,6 +210,13 @@
     "not": "",
     "arsiv": true,
     "sonGuncelleme": "2025-10-29T11:29:19.503Z"
+  },
+  {
+    "id": 1788847246554,
+    "isim": "ATFİYE SEDA ALTIN",
+    "not": "",
+    "arsiv": true,
+    "sonGuncelleme": "2026-12-04T06:10:24.054Z"
   },
   {
     "id": 1778245814820,
