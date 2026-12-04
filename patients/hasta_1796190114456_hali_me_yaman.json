@@ -178,24 +178,27 @@
     },
     {
       "haftaNo": 2,
-      "baslangic": "2026-12-06",
-      "bitis": "2026-12-12",
+      "baslangic": "2026-12-07",
+      "bitis": "2026-12-13",
       "aciklama": "",
       "pdf": null,
-      "pdfName": null,
-      "pdfOrijinalIsim": null,
-      "pdfYolu": null,
-      "githubUrl": null,
-      "indirmeUrl": null,
-      "kayitTarihi": null,
+      "pdfName": "HALİME YAMAN 7-13 ARALIK 2. HAFTA.pdf",
+      "pdfOrijinalIsim": "HALİME YAMAN 7-13 ARALIK 2. HAFTA.pdf",
+      "pdfYolu": "pdfs/HALİME YAMAN 7-13 ARALIK 2. HAFTA.pdf",
+      "githubUrl": "https://github.com/lipodemmerkezi/zip/blob/main/pdfs/HALİME YAMAN 7-13 ARALIK 2. HAFTA.pdf",
+      "indirmeUrl": "https://raw.githubusercontent.com/lipodemmerkezi/zip/main/pdfs/HALİME YAMAN 7-13 ARALIK 2. HAFTA.pdf",
+      "kayitTarihi": "2026-12-04T05:50:45.693Z",
       "tarifKartlar": [],
       "tarifler": [],
       "gptMesaj": "",
-      "kilitli": false
+      "kilitli": false,
+      "ozelTabFormat": false,
+      "pdfFile": {},
+      "manuelKartlar": []
     }
   ],
   "olusturmaTarihi": "2026-12-02T05:41:54.456Z",
   "yeniSistem": true,
-  "sonGuncelleme": "2026-12-04T05:50:30.442Z",
+  "sonGuncelleme": "2026-12-04T05:50:45.694Z",
   "githubKaydedildi": true
 }
