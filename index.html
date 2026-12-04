@@ -11007,6 +11007,18 @@ Kullanıcı 13+ hafta olan hastaları manuel olarak arşivler.
         }
         window.toggleTextareaExpand = toggleTextareaExpand;
 
+        // Yazı alanının içine tıklanınca/odaklanınca da içeriği otomatik tam aç (başlıktaki ▾/▴ ile tekrar küçültülebilir)
+        document.addEventListener('focusin', (e) => {
+            const ta = e.target;
+            if (!ta || ta.tagName !== 'TEXTAREA' || !ta.id) return;
+            if (!/^(aciklama|ekNotlar|gptMesaj|gptRevizePrompt|gptMesajSync)_\d+$/.test(ta.id)) return;
+            if (ta.dataset.expanded === 'true') return;
+            const trigger = ta.previousElementSibling && ta.previousElementSibling.getAttribute('onclick')?.includes('toggleTextareaExpand')
+                ? ta.previousElementSibling
+                : document.querySelector(`[onclick*="toggleTextareaExpand('${ta.id}'"]`);
+            toggleTextareaExpand(ta.id, trigger);
+        });
+
         // Hafta açıklama kaydet (otomatik)
         function aciklamaKaydet(i) {
             const haftalar = getHaftaListesi();
@@ -18644,7 +18656,7 @@ console.log(`  PDF URL: ${pdfUrl}`);
                             // Hafta verilerini güncelle
                             hafta.tarifler = tarifler;
                             hafta.tarifKartlar = eslesenKartlar;
-                            hafta.pdfText = pdfText.substring(0, 2000); // İlk 2000 karakter
+                            hafta.pdfText = pdfText.substring(0, 8000); // İlk 8000 karakter (7 günün tamamı sığsın)
                             hafta.gptMesaj = `PDF analizi: ${recipeCount} tarif tespit edildi, ${matchCount} eşleşme bulundu.`;
 
                             sonuclar.push({
@@ -25821,9 +25833,9 @@ Yanıtınızı Türkçe, anlaşılır ve profesyonel bir dilde verin.`;
 
                 (tarifler || []).forEach(t => {
                     if (typeof t === 'string') {
-                        const low = t.toLowerCase();
-                        if (p1Days.some(d => new RegExp(`^\\s*\\[?${d}\\b`, 'i').test(low))) currentBucket = donem1;
-                        else if (p2Days.some(d => new RegExp(`^\\s*\\[?${d}\\b`, 'i').test(low))) currentBucket = donem2;
+                        const low = t.toLocaleLowerCase('tr-TR');
+                        if (p1Days.some(d => new RegExp(`^\\s*\\[?${d}(?=$|[\\s\\]\\:\\-\\,])`, 'i').test(low))) currentBucket = donem1;
+                        else if (p2Days.some(d => new RegExp(`^\\s*\\[?${d}(?=$|[\\s\\]\\:\\-\\,])`, 'i').test(low))) currentBucket = donem2;
                         currentBucket.push(t);
                     } else if (t && t.gun && Array.isArray(t.yemekler)) {
                         const low = String(t.gun).toLowerCase();
@@ -25840,18 +25852,54 @@ Yanıtınızı Türkçe, anlaşılır ve profesyonel bir dilde verin.`;
                 if (Array.isArray(hafta.tarifler) && hafta.tarifler.length > 0) {
                     return hafta.tarifler;
                 }
-                if (typeof hafta.pdf === 'string' && hafta.pdf.trim().length > 20) {
+                if (typeof hafta.pdfText === 'string' && hafta.pdfText.trim().length > 20) {
+                    return hafta.pdfText.split(/\r?\n/).map(s => s.trim()).filter(Boolean);
+                }
+                if (typeof hafta.pdf === 'string' && !hafta.pdf.trim().startsWith('data:') && !hafta.pdf.includes(';base64,') && hafta.pdf.trim().length > 20) {
                     return hafta.pdf.split(/\r?\n/).map(s => s.trim()).filter(Boolean);
                 }
                 return [];
             },
 
+            getCanonicalTokenKey: function (title) {
+                const cleaned = String(title || '')
+                    .replace(/\([^)]*\)/g, ' ')
+                    .toLocaleLowerCase('tr-TR')
+                    .replace(/ç/g, 'c').replace(/ğ/g, 'g').replace(/ı/g, 'i')
+                    .replace(/ö/g, 'o').replace(/ş/g, 's').replace(/ü/g, 'u')
+                    .replace(/[^a-z0-9\s]/g, ' ')
+                    .trim();
+                const tokens = Array.from(new Set(cleaned.split(/\s+/).filter(t => t.length >= 2)));
+                tokens.sort();
+                return tokens.join('_');
+            },
+
+            groupVariantCards: function (cardItems) {
+                const groups = [];
+                const byTokenKey = new Map();
+                (cardItems || []).forEach(item => {
+                    const title = item?.title || item?.cardName || '';
+                    const key = this.getCanonicalTokenKey(title);
+                    if (key && byTokenKey.has(key)) {
+                        byTokenKey.get(key).variants.push(item);
+                    } else {
+                        const grp = { key, primary: item, variants: [item] };
+                        if (key) byTokenKey.set(key, grp);
+                        groups.push(grp);
+                    }
+                });
+                return groups;
+            },
+
             findCardsInPlanLines: function (planLines, alreadyMatchedCards = []) {
                 if (!this._loaded || !Array.isArray(planLines) || planLines.length === 0) return [];
                 const seenPaths = new Set();
+                const seenTokenKeys = new Set();
                 (alreadyMatchedCards || []).forEach(c => {
                     const hit = this.findByUrlOrCard(c, c?.tarifAdi || c?.kartResmi || '');
                     if (hit?.cardPath) seenPaths.add(hit.cardPath);
+                    const tKey = this.getCanonicalTokenKey(hit?.title || c?.tarifAdi || '');
+                    if (tKey) seenTokenKeys.add(tKey);
                 });
 
                 const extraHits = [];
@@ -25878,7 +25926,10 @@ Yanıtınızı Türkçe, anlaşılır ve profesyonel bir dilde verin.`;
                             }
                         }
                         if (hit && hit.cardPath && !seenPaths.has(hit.cardPath)) {
+                            const tKey = this.getCanonicalTokenKey(hit.title);
+                            if (tKey && seenTokenKeys.has(tKey)) return;
                             seenPaths.add(hit.cardPath);
+                            if (tKey) seenTokenKeys.add(tKey);
                             extraHits.push(hit);
                         }
                     });
@@ -26056,6 +26107,129 @@ SADECE malzemeleri listele, başka bir şey yazma.`;
             },
 
             // Seçili tarif kartlarından ve eşleşmeyen tariflerden veri topla
+            computeDirectMenuTotals: function (planLines, extraMeatLines = []) {
+                const flatLines = [];
+                (planLines || []).forEach(item => {
+                    if (typeof item === 'string') {
+                        flatLines.push(item);
+                    } else if (item && item.gun && Array.isArray(item.yemekler)) {
+                        item.yemekler.forEach(y => flatLines.push(`[${item.gun}] ${y}`));
+                    }
+                });
+
+                const meatOverrides = [];
+                const meatOverrideItems = [];
+                const meatRe = /\b(tavuk|köfte|balık|kıyma|et|bonfile|kebap|kokoreç|biftek|pirzola|kanat|hindi|somon|çupra|levrek|alabalık)\b/i;
+                const weightRe = /(\d+(?:[.,]\d+)?)\s*(gr|gram)\b/i;
+
+                const directCounts = {
+                    zeytin: 0,
+                    badem: 0,
+                    findik: 0,
+                    ceviz: 0,
+                    kabakCekirdegiAvuc: 0,
+                    peynirGram: 0,
+                    avokado: 0,
+                    cilek: 0,
+                    mantarAdet: 0,
+                    kollajenOlcek: 0,
+                    tursuPorsiyon: 0
+                };
+                const greensSeen = {};
+                const greenList = ['roka', 'dereotu', 'maydanoz', 'marul', 'tere', 'kırmızı lahana', 'kırmızı pancar', 'turp'];
+
+                const extractCount = (text, re) => {
+                    const m = text.match(re);
+                    return m ? (parseFloat(String(m[1]).replace(',', '.')) || 0) : 0;
+                };
+
+                flatLines.forEach(line => {
+                    const low = String(line || '').toLocaleLowerCase('tr-TR');
+                    if (!low || /^(pazartesi|salı|çarşamba|perşembe|cuma|cumartesi|pazar|öğle|akşam|\d+\.\s*hafta)$/i.test(low.trim())) return;
+
+                    if (meatRe.test(low) && weightRe.test(low)) {
+                        const wm = low.match(weightRe);
+                        const grams = parseFloat(wm[1].replace(',', '.'));
+                        if (grams > 0) {
+                            meatOverrides.push(`- ${line.trim()} → KESİN MİKTAR: ${grams} gram (Menüde hastaya özel gramaj yazılmıştır; çok kişilik tarif kartı varsa bile bu yemek için ${grams} gram kullan!)`);
+                            meatOverrideItems.push({ line: line.trim(), low, grams });
+                        }
+                    }
+
+                    if (/zeytin\b/i.test(low) && !/zeytinyağ/i.test(low)) {
+                        directCounts.zeytin += extractCount(low, /(\d+)\s*adet/i) || 5;
+                    }
+                    if (/çiğ\s*badem|badem\s*\(/i.test(low) && !/badem\s*un/i.test(low)) {
+                        directCounts.badem += extractCount(low, /(\d+)\s*adet/i) || 10;
+                    }
+                    if (/fındık/i.test(low)) {
+                        directCounts.findik += extractCount(low, /(\d+)\s*adet/i) || 10;
+                    }
+                    if (/ceviz/i.test(low) && !/hindistan\s*cevizi/i.test(low) && !/cevizli/i.test(low)) {
+                        directCounts.ceviz += extractCount(low, /(\d+)\s*adet/i) || 3;
+                    }
+                    if (/kabak\s*çekirdeği/i.test(low)) {
+                        directCounts.kabakCekirdegiAvuc += extractCount(low, /(\d+)\s*avuç/i) || 1;
+                    }
+                    if (/(tulum|kaşar|beyaz)\s*peynir|tulum\s*\/\s*kaşar/i.test(low)) {
+                        directCounts.peynirGram += extractCount(low, /(\d+)\s*(?:gr|gram)\b/i);
+                    }
+                    if (/avokado/i.test(low)) {
+                        if (/1\/2|yarım/i.test(low)) directCounts.avokado += 0.5;
+                        else directCounts.avokado += extractCount(low, /(\d+(?:[.,]\d+)?)\s*adet/i) || 1;
+                    }
+                    if (/çilek/i.test(low)) {
+                        directCounts.cilek += extractCount(low, /(\d+)\s*adet/i) || 5;
+                    }
+                    if (/mantar\b/i.test(low) && !/mantar\s*soslu/i.test(low) && !/mantar\s*dolma/i.test(low) && !/mantarlı\s*güveç/i.test(low)) {
+                        directCounts.mantarAdet += extractCount(low, /(\d+)\s*adet/i);
+                    }
+                    if (/kollajen/i.test(low)) {
+                        directCounts.kollajenOlcek += extractCount(low, /(\d+)\s*ölçek/i) || 1;
+                    }
+                    if (/turşu/i.test(low) && !/kornişon/i.test(low)) {
+                        directCounts.tursuPorsiyon += 1;
+                    }
+
+                    greenList.forEach(g => {
+                        if (low.includes(g)) greensSeen[g] = (greensSeen[g] || 0) + 1;
+                    });
+                });
+
+                const summaryLines = [];
+                if (directCounts.zeytin > 0) summaryLines.push(`- Zeytin: ${directCounts.zeytin} adet`);
+                if (directCounts.badem > 0) summaryLines.push(`- Çiğ badem: ${directCounts.badem} adet`);
+                if (directCounts.findik > 0) summaryLines.push(`- Fındık: ${directCounts.findik} adet`);
+                if (directCounts.ceviz > 0) summaryLines.push(`- Ceviz içi: ${directCounts.ceviz} adet`);
+                if (directCounts.kabakCekirdegiAvuc > 0) summaryLines.push(`- Kabak çekirdeği: ${directCounts.kabakCekirdegiAvuc} avuç (yaklaşık ${directCounts.kabakCekirdegiAvuc * 25} gr)`);
+                if (directCounts.peynirGram > 0) summaryLines.push(`- Doğrudan menüden gelen Tulum/Kaşar/Beyaz peynir toplamı: ${directCounts.peynirGram} gram (tarif kartlarındaki peynirler buna eklenir)`);
+                if (directCounts.avokado > 0) summaryLines.push(`- Avokado: ${directCounts.avokado} adet`);
+                if (directCounts.cilek > 0) summaryLines.push(`- Çilek: ${directCounts.cilek} adet`);
+                if (directCounts.mantarAdet > 0) summaryLines.push(`- Doğrudan menüden gelen Mantar: ${directCounts.mantarAdet} adet (tarif kartlarındaki mantar gramajı buna eklenir)`);
+                if (directCounts.kollajenOlcek > 0) summaryLines.push(`- Toz kollajen: ${directCounts.kollajenOlcek} ölçek (yaklaşık ${directCounts.kollajenOlcek * 10} gr)`);
+                if (directCounts.tursuPorsiyon > 0) summaryLines.push(`- Ev yapımı turşu: ${directCounts.tursuPorsiyon} porsiyon`);
+                const greensArr = Object.entries(greensSeen).map(([g, n]) => `${g} (${n} öğün)`);
+                if (greensArr.length > 0) summaryLines.push(`- Yeşillikler / Salata sebzeleri (MUTLAKA AYRI AYRI EKLE): ${greensArr.join(', ')}`);
+
+                const extraSeen = new Set(meatOverrideItems.map(m => m.low.replace(/\[[^\]]+\]\s*/, '').trim()));
+                (extraMeatLines || []).forEach(line => {
+                    const low = String(line || '').toLocaleLowerCase('tr-TR');
+                    const cleanKey = low.replace(/\[[^\]]+\]\s*/, '').trim();
+                    if (!cleanKey || extraSeen.has(cleanKey)) return;
+                    if (meatRe.test(low) && weightRe.test(low)) {
+                        const wm = low.match(weightRe);
+                        const grams = parseFloat(wm[1].replace(',', '.'));
+                        if (grams > 0) {
+                            extraSeen.add(cleanKey);
+                            meatOverrides.push(`- ${line.trim()} → KESİN MİKTAR: ${grams} gram (Menüde hastaya özel gramaj yazılmıştır; çok kişilik tarif kartı varsa bile bu yemek için ${grams} gram kullan!)`);
+                            meatOverrideItems.push({ line: line.trim(), low, grams });
+                        }
+                    }
+                });
+
+                return { meatOverrides, summaryLines, meatOverrideItems, counts: directCounts, greensSeen };
+            },
+
             collectShoppingData: async function (haftaIndex, progressCallback, hastaObj = null) {
                 const targetHasta = hastaObj || seciliHasta;
                 if (!targetHasta || !targetHasta.haftalar || !targetHasta.haftalar[haftaIndex]) {
@@ -26072,6 +26246,7 @@ SADECE malzemeleri listele, başka bir şey yazma.`;
 
                 if (selectedCards.length > 0) {
                     allText += '=== EŞLEŞMİŞ TARİF KARTLARI ===\n\n';
+                    const resolvedCards = [];
 
                     for (let i = 0; i < selectedCards.length; i++) {
                         const card = selectedCards[i];
@@ -26084,7 +26259,6 @@ SADECE malzemeleri listele, başka bir şey yazma.`;
                         let cardName = card.tarifAdi || card.kartResmi || card.name || `Tarif ${i + 1}`;
 
                         if (!cardUrl && card.kartResmi) {
-                            // tarifler klasöründen bul
                             cardUrl = `https://raw.githubusercontent.com/lipodemmerkezi/zip/main/tarifler/${card.kartResmi}`;
                         }
 
@@ -26096,16 +26270,56 @@ SADECE malzemeleri listele, başka bir şey yazma.`;
                             const text = staticEntry?.ingredients
                                 ? TarifMetinleriStore.formatIngredientsAsBullets(staticEntry.ingredients)
                                 : await this.extractIngredientsFromImage(cardUrl, progressCallback);
-                            allText += `--- ${cardName}${servingTag} ---\n${text}\n\n`;
+                            resolvedCards.push({
+                                title: staticEntry?.title || cardName,
+                                cardName,
+                                servingNote,
+                                servingTag,
+                                text
+                            });
                         } else {
                             console.warn(`⚠️ Tarif kartı URL bulunamadı:`, card);
                         }
                     }
+
+                    const cardGroups = TarifMetinleriStore.groupVariantCards(resolvedCards);
+                    cardGroups.forEach(grp => {
+                        if (grp.variants.length <= 1) {
+                            const v = grp.variants[0];
+                            allText += `--- ${v.cardName}${v.servingTag} ---\n${v.text}\n\n`;
+                        } else {
+                            // 1 kişilik olanı birincil yap, diğerlerini alternatif porsiyon olarak tek blokta ver
+                            const sorted = [...grp.variants].sort((a, b) => (a.servingNote ? 1 : 0) - (b.servingNote ? 1 : 0));
+                            const primary = sorted[0];
+                            allText += `--- ${primary.cardName} [AYNI YEMEĞİN ${sorted.length} FARKLI PORSİYON KARTI EŞLEŞTİ — TEK ÖĞÜN OLARAK AL, MİKTARLARI TOPLAMA!] ---\n`;
+                            allText += `Birincil (${primary.servingNote || '1 kişilik'}):\n${primary.text}\n`;
+                            sorted.slice(1).forEach(alt => {
+                                allText += `Alternatif porsiyon (${alt.cardName} - ${alt.servingNote || '1 kişilik'}):\n${alt.text}\n`;
+                            });
+                            allText += '\n';
+                        }
+                    });
                 }
 
                 // 1b. PDF/menü satırlarından tarif_metinleri.json ile otomatik yakalanan ek kartlar
                 const planLinesForCards = TarifMetinleriStore.extractPlanLinesFromHafta(hafta);
                 const autoCards = TarifMetinleriStore.findCardsInPlanLines(planLinesForCards, selectedCards);
+                const rawCardEntries = [];
+                selectedCards.forEach(c => {
+                    const hit = TarifMetinleriStore.findByUrlOrCard(c, c?.tarifAdi || c?.kartResmi || '');
+                    if (hit) rawCardEntries.push(hit);
+                });
+                autoCards.forEach(hit => rawCardEntries.push(hit));
+                // Aynı yemeğin 1 kişilik ve 2 kişilik varyant kartları varsa sadece birincil (1 kişilik) kartı tut
+                this._lastMatchedCardEntries = TarifMetinleriStore.groupVariantCards(rawCardEntries).map(grp => {
+                    if (grp.variants.length <= 1) return grp.primary;
+                    const sorted = [...grp.variants].sort((a, b) => {
+                        const sa = TarifMetinleriStore.parseRecipeServing(a) ? 1 : 0;
+                        const sb = TarifMetinleriStore.parseRecipeServing(b) ? 1 : 0;
+                        return sa - sb;
+                    });
+                    return sorted[0];
+                });
                 if (autoCards.length > 0) {
                     if (!allText.includes('=== EŞLEŞMİŞ TARİF KARTLARI ===')) {
                         allText += '=== EŞLEŞMİŞ TARİF KARTLARI ===\n\n';
@@ -26132,8 +26346,26 @@ SADECE malzemeleri listele, başka bir şey yazma.`;
                     });
                 }
 
-                // 3. PDF'den parse edilen yemek listesi (varsa, yoksa ham hafta.pdf)
+                // 3. PDF'den parse edilen yemek listesi (varsa, yoksa ham hafta.pdfText)
                 const tarifler = planLinesForCards;
+                const eslesmeyenLines = (eslesmeyenler || []).map(item => {
+                    const g = item.gun || item.day || '';
+                    const a = item.ad || item.name || item;
+                    return g ? `[${g}] ${a}` : String(a || '');
+                }).filter(Boolean);
+                if (typeof hafta.pdf === 'string' && hafta.pdf.length > 1000 && (!hafta.pdfText || hafta.pdfText.length >= 1950) && typeof extractTextFromPdf === 'function') {
+                    try {
+                        const fullPdfTxt = await extractTextFromPdf(hafta.pdf);
+                        if (fullPdfTxt && fullPdfTxt.trim().length > (hafta.pdfText || '').length) {
+                            hafta.pdfText = fullPdfTxt.substring(0, 8000);
+                        }
+                    } catch (pdfErr) { console.warn('PDF tam metin çıkarma atlandı:', pdfErr); }
+                }
+                const pdfTextLines = (typeof hafta.pdfText === 'string' && hafta.pdfText.trim().length > 20)
+                    ? hafta.pdfText.split(/\r?\n/).map(s => s.trim()).filter(Boolean)
+                    : [];
+                this._lastPlanLines = tarifler.length > 0 ? tarifler : (eslesmeyenLines.length > 0 ? eslesmeyenLines : pdfTextLines);
+                this._lastExtraMeatLines = [...eslesmeyenLines, ...pdfTextLines];
                 if (tarifler.length > 0) {
                     allText += '\n=== HAFTALIK YEMEK PLANI ===\n\n';
                     tarifler.forEach(tarif => {
@@ -26144,6 +26376,16 @@ SADECE malzemeleri listele, başka bir şey yazma.`;
                             tarif.yemekler.forEach(y => allText += `  - ${y}\n`);
                         }
                     });
+
+                    const directTotals = this.computeDirectMenuTotals(this._lastPlanLines, this._lastExtraMeatLines);
+                    if (directTotals.meatOverrides.length > 0) {
+                        allText += '\n=== MENÜDE HASTAYA ÖZEL BELİRTİLEN ET/BALIK GRAMAJLARI (KART GRAMAJINI EZER!) ===\n';
+                        allText += directTotals.meatOverrides.join('\n') + '\n';
+                    }
+                    if (directTotals.summaryLines.length > 0) {
+                        allText += '\n=== MENÜDEN KOD İLE SAYILAN DOĞRUDAN KALEMLER (ASLA ATLAMA!) ===\n';
+                        allText += directTotals.summaryLines.join('\n') + '\n';
+                    }
                 }
 
                 console.log('📋 Toplanan veri uzunluğu:', allText.length, 'karakter');
@@ -26171,9 +26413,10 @@ Aşağıdaki metin, bir haftalık yemek planını ve eşleşen tarif kartların�
    - Örnek: "Menemen (2 yumurta ile)" → Listeye "Menemen" YAZMA! Sadece Süt Ürünleri'ne "Yumurta" (2 adet) ve Sebze'ye domates/biber ekle.
    - Örnek: "Bakla Unu Ekmeği", "Fırında Kabaklı Börek", "Tavuk Güveç" → Yemek adlarını YAZMA, yalnızca eşleşen tarif kartındaki HAM MALZEMELERİ (bakla unu, kabak, yumurta, tavuk fileto vb.) yaz!
 
-2. TÜM 7 GÜNÜ EKSİKSİZ TARA (KRİTİK!):
+2. TÜM 7 GÜNÜ VE KOD İLE SAYILAN KALEMLERİ EKSİKSİZ TARA (KRİTİK!):
    - "=== HAFTALIK YEMEK PLANI ===" altındaki TÜM 7 GÜNÜ (Pazartesi, Salı, Çarşamba, Perşembe, Cuma, Cumartesi, Pazar) tek tek tara ve HER GÜNÜN her öğünündeki ham malzemeleri "gunler" altında ilgili güne yaz!
-   - Sadece 1-2 yemeği alıp diğer günleri ATLAMA!
+   - "=== MENÜDEN KOD İLE SAYILAN DOĞRUDAN KALEMLER ===" bölümündeki tüm kalemleri (Zeytin, Peynir, Badem, Ceviz, Kabak çekirdeği, Yeşillikler, Avokado, Çilek, Mantar, Kollajen, Turşu vb.) ve "=== EŞLEŞMİŞ TARİF KARTLARI ===" içindeki unları (Bakla unu, Lupin unu, Badem unu), tahin, hindistan cevizi yağı, sıvı krema, salça, sarımsak, domates, zeytinyağı miktarlarını EKSİKSİZ ekle!
+   - Sadece 1-2 yemeği alıp diğer günleri veya yeşillikleri/peynirleri/zeytinleri ASLA ATLAMA!
 
 3. GERÇEKÇİ GRAM / ADET / KAŞIK ÖLÇÜ STANDARTLARI (ASLA UYDURMA!):
    - Çiğ badem: 1 adet ≈ 1.2 gram (10 adet ≈ 12 gram; 50 adet ≈ 60 gram). ASLA 10 bademe 75 gram yazma!
@@ -26192,9 +26435,12 @@ Aşağıdaki metin, bir haftalık yemek planını ve eşleşen tarif kartların�
    - ✅ DOĞRU: "ad" alanında sadece temiz malzeme adını yaz ("Tulum veya kaşar peyniri", "Beyaz peynir", "Salatalık"); miktarı "miktar" ve "birim" alanına koyup aynı malzemeleri TEK SATIRDA topla!
    - Yeşillikleri ("Yeşillikler (dereotu, roka, marul)") diye tek satır yapma; "Roka", "Dereotu", "Marul", "Tere", "Maydanoz" olarak ayrı ayrı yaz.
 
-5. KİŞİ / PORSİYON AÇIKLAMASI (SADECE ET / TAVUK / BALIK REYONUNDA!):
-   - Eğer bir et/tavuk/balık malzemesi [TARİF SERVİSİ: 4 kişilik tarif] gibi çok kişilik bir tariften geliyorsa malzeme adına ekle: ör. "Dana kıyma (Tepsi kebabı - 4 kişilik tarif)", "Dana kıyma (Kıymalı biber dolması - 2 kişilik tarif)".
+5. KİŞİ / PORSİYON, HASTA ÖZEL GRAMAJI VE ALTERNATİF ("VEYA") KURALI (SADECE ET / TAVUK / BALIK REYONUNDA!):
+   - HASTA ÖZEL GRAMAJ ÖNCELİĞİ (ÇOK ÖNEMLİ): "=== MENÜDE HASTAYA ÖZEL BELİRTİLEN ET/BALIK GRAMAJLARI ===" bölümünde veya menü satırında "200 gram köfte", "250 gr. balık", "150 gr. tavuk pirzola ya da kanat", "Urfa / adana kebap 150 gram" gibi açık gramaj yazıyorsa KESİNLİKLE menüdeki o gramajı kullan; çok kişilik tarif kartındaki (400 gr / 500 gr) miktarı yazma ve aynı yemek için ikinci bir satır açma!
+   - Eğer menüde gramaj yazmıyor ve malzeme [TARİF SERVİSİ: 4 kişilik tarif] gibi çok kişilik bir tariften geliyorsa malzeme adına ekle: ör. "Dana kıyma (Mantar soslu köfte - 4 kişilik tarif)".
    - Tek kişilik et/balık öğünlerinde "(1 kişilik)" yaz.
+   - AYNI YEMEĞİN HEM 1 KİŞİLİK HEM 2 KİŞİLİK KARTI EŞLEŞMİŞSE (ör. "Urfa / Adana Kebap" için hem 150 gr hem 400 gr): ASLA iki ayrı satır açıp ikisini birden toplama! TEK SATIR yaz; 1 kişilik miktarı (150 gram) ver ve diğer seçeneği parantez içinde "veya ..." olarak belirt: ör. "Kıyma (Urfa kebap - 1 kişilik | veya Adana kebap; 2 kişilik yapılırsa 400 gr)".
+   - ALTERNATİFLİ ET/TAVUK/BALIK İSİMLERİNDE ("Urfa / Adana", "Tavuk pirzola ya da kanat"): İki ayrı satır açma. Ana seçeneği yazıp diğerini parantez içinde "veya ..." şeklinde ekle: ör. "Tavuk pirzola (veya tavuk kanat - 2 kişilik tarif)".
    - Sebze, meyve, süt ürünleri, kuruyemiş gibi diğer reyonlara kişi/porsiyon etiketi KOYMA.
    - Pişirme yöntemlerini ("ızgara", "fırında", "haşlama") malzeme adından sil (ör. "Balık (çupra, levrek veya alabalık)").
 
@@ -26273,7 +26519,7 @@ METİN:
                             model: selectedModel,
                             messages: [{ role: 'user', content: prompt }],
                             temperature: 0.2,
-                            max_tokens: 4096,
+                            max_tokens: 8192,
                             response_format: { type: 'json_object' }
                         })
                     });
@@ -26377,12 +26623,169 @@ METİN:
                             }
                         }
                     }
+                    if (this._lastPlanLines && this._lastPlanLines.length > 0) {
+                        this.reconcileWithDeterministicTotals(parsedResult, this._lastPlanLines);
+                    }
                     return parsedResult;
                 } catch (error) {
                     console.error('❌ JSON parse hatası:', error);
                     console.error('📄 Sorunlu JSON (ilk 500 karakter):', responseText.substring(0, 500));
                     throw new Error('AI yanıtı işlenemedi. Lütfen tekrar deneyin.');
                 }
+            },
+
+            reconcileWithDeterministicTotals: function (parsedResult, planLines) {
+                if (!parsedResult || !Array.isArray(planLines) || planLines.length === 0) return parsedResult;
+                const totals = this.computeDirectMenuTotals(planLines, this._lastExtraMeatLines || []);
+                const bucket = (parsedResult.toplam && typeof parsedResult.toplam === 'object') ? parsedResult.toplam : parsedResult;
+
+                const norm = s => String(s || '').toLocaleLowerCase('tr-TR').trim();
+                const findAcrossCategories = (pred) => {
+                    for (const [cat, arr] of Object.entries(bucket)) {
+                        if (!Array.isArray(arr)) continue;
+                        for (let i = 0; i < arr.length; i++) {
+                            if (arr[i] && pred(norm(arr[i].ad), cat)) return { cat, item: arr[i], idx: i };
+                        }
+                    }
+                    return null;
+                };
+
+                // 1. Menüde hastaya özel gramaj yazan et/tavuk/balık kalemlerini zorla uygula (AI atlamışsa ekle)
+                const etCatKey = Object.keys(bucket).find(k => /et|balık|tavuk/i.test(k)) || 'Et/Balık';
+                if (!Array.isArray(bucket[etCatKey])) bucket[etCatKey] = [];
+                // AI'nın etsiz kahvaltılık/sebze yemeklerine uydurduğu kıymayı temizle (ör. "sebzeli krep")
+                bucket[etCatKey] = bucket[etCatKey].filter(it => {
+                    const adLow = norm(it?.ad);
+                    if (/kıyma/.test(adLow) && /(sebzeli krep|\bkrep\b|menemen|omlet|kısır|muffin|waffle|poğaça|ekmek|domates tava)/i.test(adLow)) {
+                        return false;
+                    }
+                    return true;
+                });
+                (totals.meatOverrideItems || []).forEach(ov => {
+                    const l = ov.low;
+                    let match = null;
+                    let fallbackAd = null;
+                    if (l.includes('köfte') && !l.includes('mantar soslu') && !l.includes('fırında')) {
+                        match = findAcrossCategories((ad, cat) => /et|balık|tavuk/i.test(cat) && ad.includes('köfte') && !ad.includes('mantar soslu'));
+                        fallbackAd = 'Kıyma (köfte - 1 kişilik)';
+                        if (match) match.item.ad = fallbackAd;
+                    } else if (/balık|çupra|levrek|alabalık|somon/i.test(l)) {
+                        match = findAcrossCategories((ad, cat) => /et|balık|tavuk/i.test(cat) && /balık|çupra|levrek|alabalık|somon/i.test(ad));
+                        fallbackAd = 'Balık (çupra, levrek veya alabalık - 1 kişilik)';
+                        if (match) match.item.ad = fallbackAd;
+                    } else if (/tavuk|pirzola|kanat/i.test(l)) {
+                        match = findAcrossCategories((ad, cat) => /et|balık|tavuk/i.test(cat) && /tavuk|pirzola|kanat/i.test(ad));
+                        fallbackAd = 'Tavuk pirzola (veya tavuk kanat - 1 kişilik)';
+                    } else if (/kebap|urfa|adana/i.test(l)) {
+                        match = findAcrossCategories((ad, cat) => /et|balık|tavuk/i.test(cat) && /kebap|urfa|adana/i.test(ad));
+                        fallbackAd = 'Kıyma (urfa / adana kebap - 1 kişilik)';
+                    }
+                    if (match) {
+                        match.item.miktar = ov.grams;
+                        match.item.birim = 'gram';
+                    } else if (fallbackAd) {
+                        bucket[etCatKey].push({ ad: fallbackAd, miktar: ov.grams, birim: 'gram' });
+                    }
+                });
+
+                // 2. Doğrudan menü kalemlerini garantiye al (eksikse ekle, adet bazlılarda kesin sayıyı koru)
+                const upsertItem = (preferredCat, pred, newItem, forceExact) => {
+                    const hit = findAcrossCategories((ad, cat) => !/et|balık|tavuk/i.test(cat) && pred(ad, cat));
+                    if (hit) {
+                        if (forceExact) {
+                            hit.item.miktar = newItem.miktar;
+                            hit.item.birim = newItem.birim;
+                        }
+                        return;
+                    }
+                    const existingCatKey = Object.keys(bucket).find(k => norm(k) === norm(preferredCat)) || preferredCat;
+                    if (!Array.isArray(bucket[existingCatKey])) bucket[existingCatKey] = [];
+                    bucket[existingCatKey].push(newItem);
+                };
+
+                const c = totals.counts || {};
+                if (c.zeytin > 0) upsertItem('Diğer', ad => ad.includes('zeytin') && !ad.includes('zeytinyağ'), { ad: 'Zeytin', miktar: c.zeytin, birim: 'adet' }, true);
+                if (c.badem > 0) upsertItem('Kuruyemiş/Tohum', ad => ad.includes('badem') && !ad.includes('un'), { ad: 'Çiğ badem', miktar: c.badem, birim: 'adet' }, true);
+                if (c.findik > 0) upsertItem('Kuruyemiş/Tohum', ad => ad.includes('fındık'), { ad: 'Fındık', miktar: c.findik, birim: 'adet' }, true);
+                if (c.ceviz > 0) upsertItem('Kuruyemiş/Tohum', ad => ad.includes('ceviz') && !ad.includes('hindistan'), { ad: 'Ceviz içi', miktar: c.ceviz, birim: 'adet' }, true);
+                if (c.kabakCekirdegiAvuc > 0) upsertItem('Kuruyemiş/Tohum', ad => ad.includes('kabak çekirdeği'), { ad: 'Kabak çekirdeği', miktar: c.kabakCekirdegiAvuc * 25, birim: 'gram' }, false);
+                if (c.avokado > 0) upsertItem('Sebze', ad => ad.includes('avokado'), { ad: 'Avokado', miktar: c.avokado, birim: 'adet' }, true);
+                if (c.cilek > 0) upsertItem('Meyve', ad => ad.includes('çilek'), { ad: 'Çilek', miktar: c.cilek, birim: 'adet' }, true);
+                if (c.mantarAdet > 0) upsertItem('Sebze', ad => ad.includes('mantar'), { ad: 'Mantar', miktar: c.mantarAdet, birim: 'adet' }, false);
+                if (c.kollajenOlcek > 0) upsertItem('Diğer', ad => ad.includes('kollajen'), { ad: 'Toz kollajen', miktar: c.kollajenOlcek, birim: 'ölçek' }, true);
+                if (c.tursuPorsiyon > 0) upsertItem('Diğer', ad => ad.includes('turşu'), { ad: 'Ev yapımı turşu', miktar: c.tursuPorsiyon, birim: 'porsiyon' }, false);
+                if (c.peynirGram > 0) {
+                    upsertItem('Süt Ürünleri ve Kahvaltılık', ad => /tulum|kaşar|beyaz peynir|peynir/.test(ad), { ad: 'Tulum veya kaşar peyniri', miktar: c.peynirGram, birim: 'gram' }, false);
+                }
+
+                // 3. Yeşillikler / salata sebzeleri eksikse Sebze reyonuna ekle
+                const greensMap = {
+                    'roka': { ad: 'Roka', unit: 'demet', qty: n => Math.max(1, Math.ceil(n / 3)) },
+                    'dereotu': { ad: 'Dereotu', unit: 'demet', qty: n => Math.max(1, Math.ceil(n / 4)) },
+                    'maydanoz': { ad: 'Maydanoz', unit: 'demet', qty: n => Math.max(1, Math.ceil(n / 4)) },
+                    'marul': { ad: 'Marul', unit: 'adet', qty: () => 1 },
+                    'tere': { ad: 'Tere', unit: 'demet', qty: () => 1 },
+                    'kırmızı lahana': { ad: 'Kırmızı lahana', unit: 'gram', qty: () => 150 },
+                    'kırmızı pancar': { ad: 'Kırmızı pancar', unit: 'adet', qty: () => 0.5 },
+                    'turp': { ad: 'Turp', unit: 'adet', qty: () => 0.5 }
+                };
+                Object.entries(totals.greensSeen || {}).forEach(([gKey, mealCount]) => {
+                    const spec = greensMap[gKey];
+                    if (!spec) return;
+                    upsertItem('Sebze', ad => ad.includes(gKey), { ad: spec.ad, miktar: spec.qty(mealCount), birim: spec.unit }, false);
+                });
+
+                // 4. Eşleşen tarif kartlarındaki kritik un/kıyma/yağ/süt kalemlerini AI atladıysa veya gramajını düşürdüyse tamamla
+                const cards = TarifMetinleriStore.groupVariantCards(this._lastMatchedCardEntries || []).map(grp => {
+                    if (grp.variants.length <= 1) return grp.primary;
+                    const sorted = [...grp.variants].sort((a, b) => {
+                        const sa = TarifMetinleriStore.parseRecipeServing(a) ? 1 : 0;
+                        const sb = TarifMetinleriStore.parseRecipeServing(b) ? 1 : 0;
+                        return sa - sb;
+                    });
+                    return sorted[0];
+                });
+                const cardIngText = cards.map(card => `${card.title || ''}\n${card.ingredients || ''}`).join('\n').toLocaleLowerCase('tr-TR');
+                cards.forEach(card => {
+                    const ingLow = String(card.ingredients || '').toLocaleLowerCase('tr-TR');
+                    const titleLow = String(card.title || '').toLocaleLowerCase('tr-TR');
+                    const kiymaM = ingLow.match(/(\d+)\s*(?:gr|gram)\s*(?:köftelik\s*)?kıyma/i);
+                    if (kiymaM && titleLow) {
+                        const cardGrams = parseInt(kiymaM[1], 10);
+                        const titleWords = titleLow.split(/[\s,/()-]+/).filter(w => w.length >= 4 && !['kıymalı', 'soslu', 'fırında', 'gram', 'porsiyon', 'tarif', 'kişilik'].includes(w));
+                        const kw = titleWords[0];
+                        const existing = titleWords.length > 0
+                            ? findAcrossCategories((ad, cat) => /et|balık|tavuk/i.test(cat) && titleWords.some(w => ad.includes(w)))
+                            : null;
+                        const isMultiWordDish = titleWords.length > 1;
+                        const hasDirectMenuOverride = (totals.meatOverrideItems || []).some(ov =>
+                            isMultiWordDish
+                                ? titleWords.every(w => ov.low.includes(w))
+                                : titleWords.some(w => ov.low.includes(w))
+                        );
+                        if (kw && !existing) {
+                            bucket[etCatKey].push({ ad: `Kıyma (${titleLow} - 1 kişilik)`, miktar: cardGrams, birim: 'gram' });
+                        } else if (existing && cardGrams > 0 && !hasDirectMenuOverride) {
+                            // Menüde özel gramaj yoksa kartın gerçek gramajını koru (ör. Mantar Soslu Köfte 400 gr)
+                            existing.item.miktar = cardGrams;
+                            existing.item.birim = 'gram';
+                        }
+                    }
+                });
+                // Menüde balık geçiyor ama gramaj yakalanamadıysa ve AI da atladıysa Balık ekle
+                const allMenuStr = JSON.stringify([...(planLines || []), ...(this._lastExtraMeatLines || [])]).toLocaleLowerCase('tr-TR');
+                if (/balık|çupra|levrek|alabalık/i.test(allMenuStr) && !findAcrossCategories((ad, cat) => /et|balık|tavuk/i.test(cat) && /balık|çupra|levrek|alabalık|somon/i.test(ad))) {
+                    bucket[etCatKey].push({ ad: 'Balık (çupra, levrek veya alabalık - 1 kişilik)', miktar: 200, birim: 'gram' });
+                }
+                if (/bakla unu/i.test(cardIngText)) upsertItem('Tahıl/Ekmek', ad => ad.includes('bakla unu'), { ad: 'Bakla unu', miktar: 6, birim: 'yemek kaşığı' }, false);
+                if (/lupin/i.test(cardIngText)) upsertItem('Tahıl/Ekmek', ad => ad.includes('lupin'), { ad: 'Lupin unu', miktar: 3, birim: 'yemek kaşığı' }, false);
+                if (/badem unu/i.test(cardIngText) || /badem unu/i.test(JSON.stringify(planLines))) upsertItem('Tahıl/Ekmek', ad => ad.includes('badem unu'), { ad: 'Badem unu', miktar: 3, birim: 'yemek kaşığı' }, false);
+                if (/tahin/i.test(cardIngText)) upsertItem('Diğer', ad => ad.includes('tahin'), { ad: 'Tahin', miktar: 4, birim: 'yemek kaşığı' }, false);
+                if (/sıvı krema/i.test(cardIngText)) upsertItem('Süt Ürünleri ve Kahvaltılık', ad => ad.includes('krema'), { ad: 'Sıvı krema', miktar: 1, birim: 'paket' }, false);
+                if (/hindistan cevizi yağı/i.test(cardIngText)) upsertItem('Yağlar', ad => ad.includes('hindistan cevizi yağı'), { ad: 'Hindistan cevizi yağı', miktar: 2, birim: 'yemek kaşığı' }, false);
+                upsertItem('Yağlar', ad => ad.includes('zeytinyağ'), { ad: 'Zeytinyağı', miktar: 15, birim: 'yemek kaşığı' }, false);
+
+                return parsedResult;
             },
 
             // Gün filtresine göre malzeme listesi hesapla
@@ -26520,6 +26923,12 @@ METİN:
                         // Tarif etiketini isimden ayır ama bilgisini sakla
                         const isRecipe = rawName.toLowerCase().includes('(tarif)');
                         let cleanName = rawName.replace(/\s*\(tarif\)\s*/i, '').trim();
+                        if (!/et|balık|tavuk/i.test(normalizedKategori)) {
+                            cleanName = cleanName
+                                .replace(/\s*\([^)]*\biçin\b[^)]*\)\s*/gi, ' ')
+                                .replace(/\s*\(\s*(?:\d+(?:[.,]\d+)?\s*(?:adet|gr|gram|büyük|orta|küçük|demet|dal|yaprak|avuç|yk|tk|yemek kaşığı|tatlı kaşığı|ölçek|dilim|kare)[^)]*|büyük boy|orta boy|küçük boy|küçük|orta|büyük|yarım)\s*\)\s*/gi, ' ')
+                                .trim();
+                        }
 
                         // Çoklu boşlukları temizle
                         cleanName = cleanName.replace(/\s+/g, ' ').trim();
@@ -26603,9 +27012,9 @@ METİN:
                             else if (n.includes('zeytin') && q.val >= 10) qText += ` (~${Math.round(q.val / 4.5)} adet)`;
                         } else if (u === 'kare' && n.includes('çikolata')) {
                             qText += ` (yaklaşık ${approxRound(q.val * 10)} gr)`;
-                        } else if (u === 'tatlı kaşığı' && (n.includes('yağ') || n.includes('tahin'))) {
+                        } else if (u === 'tatlı kaşığı' && (n.includes('yağ') || /\btahin\b/.test(n))) {
                             qText += ` (~${Math.round(q.val * 5)} ml)`;
-                        } else if (u === 'yemek kaşığı' && (n.includes('yağ') || n.includes('tahin'))) {
+                        } else if (u === 'yemek kaşığı' && (n.includes('yağ') || /\btahin\b/.test(n))) {
                             qText += ` (~${Math.round(q.val * 15)} ml)`;
                         } else if (u === 'yaprak' && n.includes('marul') && q.val >= 8) {
                             qText += ` (~${Math.max(1, Math.round(q.val / 15))} orta boy)`;
@@ -26654,12 +27063,12 @@ METİN:
                 Object.entries(aggregatedData).forEach(([kategori, items]) => {
                     if (!items || items.length === 0) return;
                     const icon = icons[kategori] || '📋';
-                    html += `<div style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 9px; padding: 9px 12px; break-inside: avoid;">
-                        <div style="background: #ecfdf5; color: #065f46; padding: 5px 10px; border-radius: 6px; font-weight: 700; font-size: 13px; margin-bottom: 6px; border-left: 4px solid #10b981;">
+                    html += `<div style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 9px; padding: 9px 12px;">
+                        <div class="mp-section-header" style="background: #ecfdf5; color: #065f46; padding: 5px 10px; border-radius: 6px; font-weight: 700; font-size: 13px; margin-bottom: 6px; border-left: 4px solid #10b981;">
                             ${icon} ${esc(kategori)} <span style="font-weight: 500; opacity: 0.7; font-size: 11.5px;">(${items.length})</span>
                         </div>`;
                     items.forEach(item => {
-                        html += `<div style="display: flex; justify-content: space-between; align-items: baseline; padding: 4px 4px; border-bottom: 1px dashed #e2e8f0; font-size: 12.5px; line-height: 1.4;">
+                        html += `<div class="mp-avoid-break" style="display: flex; justify-content: space-between; align-items: baseline; padding: 4px 4px; border-bottom: 1px dashed #e2e8f0; font-size: 12.5px; line-height: 1.4; break-inside: avoid; page-break-inside: avoid;">
                             <span style="color: #1f2937;">${esc(item.ad)}</span>
                             <span style="color: #059669; font-weight: 700; white-space: nowrap; margin-left: 12px;">${esc(item.quantityText || '')}</span>
                         </div>`;
@@ -28241,8 +28650,8 @@ KURALLAR:
 1. YALNIZCA verilen menüdeki yemekleri kullan; menüde olmayan yemek uydurma.
 2. GÜN SIRALAMASINA UY: Aşağıda "PAZARTESİ - ÇARŞAMBA YEMEKLERİ" ve "PERŞEMBE - PAZAR YEMEKLERİ" başlıkları altındaki günlere göre yerleştir. Pazar gününe ait bir yemeği (ör. Pazar akşamı Yumurtalı Ispanak veya Tavuk Güveç) ASLA Çarşamba akşamı hazırlığına koyma; Pazartesi-Çarşamba yemeği Pazar hazırlığında, Perşembe-Pazar yemeği Çarşamba akşamı hazırlığında yer alır!
 3. YUMURTALI YEMEK KURALI: Yumurtalı Ispanak, Menemen, Omlet gibi yumurtalı yemekleri asla günler öncesinden yumurtayla birlikte pişirtme. Ya taze yapılacaklara koy ya da sadece sebzesini önceden hazırlayıp yumurtasını yeneceği gün kırmasını yaz.
-4. EKMEK / POĞAÇA İKİLİ SAKLAMA KURALI (SAYIYLA BELİRT): Ekmek, poğaça gibi hafta boyunca yenilen ürünleri Pazar günü pişirip dilimledikten sonra menüdeki Pazartesi-Çarşamba günlerini say (ör. Pazartesi-Çarşamba arasında kaç kez Bakla Unu Ekmeği geçiyorsa o kadar dilim). İlk ifadeyi mutlaka somut adetle söyle: "Pazartesi-Çarşamba arasında tüketeceğiniz X dilimi cam kapta buzdolabına koyun; kalan dilimleri derin dondurucuya kaldırın ve Çarşamba akşamı dolaba alın."
-5. TARİF KARTI SADAKATİ VE TAMAMLAYICI DİL: EŞLEŞEN TARİF KARTLARI bölümünde gönderilen malzeme, pişirme yöntemi, derece, süre ve porsiyon/dilim sayısıyla ASLA çelişme. Ancak tarifi sıfırdan öğreten tekdüze cümleler yerine "tarif kartınızdaki gibi pişirdikten sonra...", "karttaki adımlarla hazırlayıp..." gibi doğal tamamlayıcı ifadeler kullan.
+4. EKMEK / BÖREK DİLİM VE ADET KURALI (KESİN SAYILARLA): Veri içinde "HAFTALIK EKMEK / HAMUR İŞİ DİLİM HESABI" bölümü varsa oradaki KESİN sayıları birebir kullan. Örneğin Pazartesi → Çarşamba için 2 dilim, Perşembe → Pazar için 1 dilim hesaplandıysa: "Pazartesi → Çarşamba için 2 dilimi cam kapta buzdolabına koyun; kalan dilimleri (Perşembe → Pazar için 1 dilim ve varsa artanları) aralarına yağlı kâğıt yerleştirerek derin dondurucuya kaldırın ve Çarşamba akşamı dolaba indirip çözdürün." şeklinde somut yaz.
+5. TARİF KARTI SADAKATİ VE ÇEŞİTLİ, DOĞAL ANLATIM: EŞLEŞEN TARİF KARTLARI bölümünde gönderilen malzeme, pişirme yöntemi, derece, süre ve porsiyon/dilim sayısıyla ASLA çelişme. Ancak saklama rehberindeki ("topluHazirlik") tüm kartlara aynı giriş cümlesiyle başlama; her yemek için doğrudan o yemeğe özgü mutfak gerçeğini yaz: nasıl soğutulmalı (oda sıcaklığında ılıtma, tel ızgarada buharını atma), hangi kapta saklanmalı (hava almayan cam kap, porsiyonluk kaplar, aralarına yağlı kâğıt koyma) ve tüketim anında nasıl ısıtılıp/servis edilmeli (örneğin tavada 2 dk ısıtma, fırında çıtırlaştırma, sos/yoğurdu servis anında ekleme).
 6. DİL VE SADELEŞTİRME (ÖNEMLİ): "1. dönem", "2. dönem", "baz hazırlığı", "hamur/baz" gibi mekanik/teknik ifadeler ASLA YAZMA! Hastanın günlük mutfak diliyle ("Fırın açılışı ve ekmek/börek hazırlığı", "Pazartesi-Çarşamba tencere ve fırın yemekleri", "Soğutma ve porsiyonlama") yaz.
 7. DETAY VE ÜÇ NOKTA YASAĞI: Hiçbir cümleyi "..." (üç nokta) ile yarım bırakma! Her zaman diliminde somut, tam bitmiş cümleler yaz (derece, dakika, paralel pişirme, porsiyon/dilim sayısı).
 8. "whatsappMesaji": Bu metin DOĞRUDAN haftalık ana doktor mesajının sonuna (kapanıştan hemen önce) tek kısa pratik paragraf olarak eklenecektir.
@@ -28280,7 +28689,7 @@ SADECE aşağıdaki geçerli JSON formatında yanıt ver (başka metin ekleme):
     {
       "yemek": "Yemek adı",
       "saklama": "Buzdolabı 2-3 gün / Dondurucu",
-      "nasil": "Tarif kartındaki adımlarla hazırlayıp pişirdikten sonraki porsiyonlama, soğutma ve saklama detayı."
+      "nasil": "<Doğrudan soğutma, porsiyonlama, saklama kabı ve ısıtma/servis tekniğini anlatan yemeğe özgü 1-2 cümle; her kartta aynı kalıp giriş cümlesini tekrarlama>"
     }
   ],
   "tazeYapilacaklar": [
@@ -28295,6 +28704,47 @@ SADECE aşağıdaki geçerli JSON formatında yanıt ver (başka metin ekleme):
 
 HAFTA VERİSİ:
 {{DATA}}`,
+
+            computeBakerySliceCounts: function (grouped, matchedCards = []) {
+                const bakeryKeywords = ['ekmeği', 'ekmek', 'poğaça', 'lavaş', 'börek', 'waffle', 'browni', 'kek', 'kraker', 'simit', 'çörek'];
+                const counts = {};
+                const cardTitles = (matchedCards || []).map(c => (c?.title || c?.tarifAdi || '').trim()).filter(Boolean);
+
+                const parseLineInfo = (line) => {
+                    const stripped = String(line || '').replace(/^\[[^\]]+\]\s*/, '').replace(/^\*+/, '').trim();
+                    const low = stripped.toLocaleLowerCase('tr-TR');
+                    if (!bakeryKeywords.some(k => low.includes(k))) return null;
+
+                    let qty = 1;
+                    const qtyMatch = stripped.match(/\((\d+)\s*(dilim|adet|kare|porsiyon|parça)\b/i)
+                        || stripped.match(/\b(\d+)\s*(dilim|adet|kare)\b/i);
+                    if (qtyMatch) qty = Math.max(1, parseInt(qtyMatch[1], 10) || 1);
+
+                    let unit = qtyMatch ? qtyMatch[2].toLowerCase() : (low.includes('ekmek') || low.includes('ekmeği') || low.includes('börek') || low.includes('kek') ? 'dilim' : 'adet');
+
+                    let canonical = cardTitles.find(t => low.includes(t.toLocaleLowerCase('tr-TR')));
+                    if (!canonical) {
+                        canonical = stripped.replace(/\([^)]*\)/g, '').replace(/\s{2,}/g, ' ').trim();
+                    }
+                    return { key: canonical.toLocaleLowerCase('tr-TR'), name: canonical, qty, unit };
+                };
+
+                const addPeriod = (lines, field) => {
+                    (lines || []).forEach(line => {
+                        const info = parseLineInfo(line);
+                        if (!info) return;
+                        if (!counts[info.key]) {
+                            counts[info.key] = { name: info.name, pztCars: 0, persPaz: 0, unit: info.unit };
+                        }
+                        counts[info.key][field] += info.qty;
+                    });
+                };
+
+                addPeriod(grouped?.donem1, 'pztCars');
+                addPeriod(grouped?.donem2, 'persPaz');
+
+                return Object.values(counts).filter(c => (c.pztCars + c.persPaz) >= 2 || (c.pztCars > 0 && c.persPaz > 0));
+            },
 
             collectMealPrepData: async function (haftaIndex, progressCallback, hastaObj = null) {
                 const targetHasta = hastaObj || seciliHasta;
@@ -28354,6 +28804,22 @@ HAFTA VERİSİ:
                     if (grouped.diger.length) {
                         parts.push('--- DİĞER ---');
                         grouped.diger.forEach(line => parts.push(line));
+                    }
+
+                    const allMatched = [...selectedCards, ...autoCards];
+                    const bakeryCounts = this.computeBakerySliceCounts(grouped, allMatched);
+                    if (bakeryCounts.length > 0) {
+                        parts.push('\n=== HAFTALIK EKMEK / HAMUR İŞİ DİLİM HESABI (KOD İLE HESAPLANDI) ===');
+                        bakeryCounts.forEach(item => {
+                            const total = item.pztCars + item.persPaz;
+                            if (item.pztCars > 0 && item.persPaz > 0) {
+                                parts.push(`- ${item.name}: Pazartesi → Çarşamba toplam ${item.pztCars} ${item.unit}, Perşembe → Pazar toplam ${item.persPaz} ${item.unit} (Haftalık menüde toplam: ${total} ${item.unit}). Talimat: İlk ${item.pztCars} ${item.unit}ini cam kapta buzdolabına koy; kalanları (Perşembe → Pazar için ${item.persPaz} ${item.unit} ve varsa artanları) aralarına yağlı kâğıt koyarak derin dondurucuya kaldır ve Çarşamba akşamı dolaba indirip çözdür.`);
+                            } else if (item.pztCars > 0) {
+                                parts.push(`- ${item.name}: Yalnızca Pazartesi → Çarşamba döneminde toplam ${item.pztCars} ${item.unit} tüketilecek. Talimat: ${item.pztCars} ${item.unit}i cam kapta buzdolabında sakla; tariften artan olursa derin dondurucuya kaldır.`);
+                            } else {
+                                parts.push(`- ${item.name}: Yalnızca Perşembe → Pazar döneminde toplam ${item.persPaz} ${item.unit} tüketilecek. Talimat: Pazar günü hazırladıysan tamamını aralarına yağlı kâğıt koyarak derin dondurucuya kaldır ve Çarşamba akşamı buzdolabına indirip çözdür.`);
+                            }
+                        });
                     }
                 }
 
@@ -28515,25 +28981,44 @@ HAFTA VERİSİ:
 
             buildStyledHtml: function (data, hastaObj = null, haftaIndex = 0) {
                 const esc = s => String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+                const renderPeriodBadges = (rawText) => {
+                    let safe = esc(rawText);
+                    safe = safe.replace(/Pazartesi\s*(?:→|->|-|–)\s*Çarşamba(?:\s*Yemekleri\s*ve\s*Ekmekler|\s*Yemekleri)?/gi,
+                        '<span style="display: inline-block; background: #ede9fe; color: #5b21b6; border: 1px solid #c4b5fd; padding: 2px 9px; border-radius: 999px; font-size: 11px; font-weight: 700; vertical-align: middle; margin: 0 3px;">Pazartesi → Çarşamba</span>');
+                    safe = safe.replace(/Perşembe\s*(?:→|->|-|–)\s*Pazar(?:\s*Yemekleri)?/gi,
+                        '<span style="display: inline-block; background: #ccfbf1; color: #0f766e; border: 1px solid #5eead4; padding: 2px 9px; border-radius: 999px; font-size: 11px; font-weight: 700; vertical-align: middle; margin: 0 3px;">Perşembe → Pazar</span>');
+                    return safe;
+                };
                 const targetHasta = hastaObj || seciliHasta || {};
                 const hastaAdi = targetHasta.hastaIsim || targetHasta.isim || 'Danışan';
                 const haftaNo = targetHasta?.haftalar?.[haftaIndex]?.haftaNo || ((haftaIndex || 0) + 1);
                 let html = '';
 
                 if (data.girisMesaji) {
-                    html += `<div style="background: linear-gradient(135deg, #f5f3ff, #eef2ff); border: 1px solid #ddd6fe; border-left: 5px solid #6d28d9; padding: 14px 16px; border-radius: 10px; margin-bottom: 14px;">
-                        <div style="font-weight: 700; color: #5b21b6; font-size: 13.5px; margin-bottom: 5px;">🍳 ${esc(haftaNo)}. Hafta Yemeklerini Pratik Hazırlama Rehberi</div>
+                    html += `<div class="mp-avoid-break" style="background: linear-gradient(135deg, #f5f3ff, #eef2ff); border: 1px solid #ddd6fe; border-left: 5px solid #6d28d9; padding: 14px 16px; border-radius: 10px; margin-bottom: 14px; break-inside: avoid; page-break-inside: avoid;">
+                        <div style="font-weight: 700; color: #5b21b6; font-size: 13.5px; margin-bottom: 5px;">🍳 ${esc(haftaNo)}. Hafta Pratik Mutfak Rehberiniz</div>
                         <div style="color: #1f2937; font-size: 12.5px; line-height: 1.55;">${esc(data.girisMesaji)}</div>
                     </div>`;
                 }
 
                 if (data.ozetPazar || data.ozetCarsamba || data.ozet || data.toplamSure) {
+                    const renderOzetLine = (line, isFirst) => {
+                        const badge = isFirst
+                            ? '<span style="display: inline-block; background: #ede9fe; color: #5b21b6; border: 1px solid #c4b5fd; padding: 2px 9px; border-radius: 999px; font-size: 10.5px; font-weight: 700; margin-right: 6px;">Pazartesi → Çarşamba</span>'
+                            : '<span style="display: inline-block; background: #ccfbf1; color: #0f766e; border: 1px solid #5eead4; padding: 2px 9px; border-radius: 999px; font-size: 10.5px; font-weight: 700; margin-right: 6px;">Perşembe → Pazar</span>';
+                        const cleaned = esc(line)
+                            .replace(/\(?\s*Pazartesi\s*(?:→|->|-|–)\s*Çarşamba[^)]*\)?/gi, '')
+                            .replace(/\(?\s*Perşembe\s*(?:→|->|-|–)\s*Pazar[^)]*\)?/gi, '')
+                            .replace(/:\s*$/, '')
+                            .trim();
+                        return `<div style="display: flex; align-items: center; flex-wrap: wrap; gap: 4px; ${isFirst ? '' : 'margin-top: 6px;'}">${badge}<span style="font-weight: 600; color: #1e293b;">${cleaned}</span></div>`;
+                    };
                     const ozetRows = (data.ozetPazar || data.ozetCarsamba)
-                        ? `${data.ozetPazar ? `<div>• <strong>${esc(data.ozetPazar)}</strong></div>` : ''}${data.ozetCarsamba ? `<div style="margin-top:3px;">• <strong>${esc(data.ozetCarsamba)}</strong></div>` : ''}`
-                        : `<div><strong>⏱️ Haftalık Plan Özeti:</strong> ${esc(data.ozet)}</div>`;
-                    html += `<div style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px; padding: 11px 14px; margin-bottom: 14px; display: flex; justify-content: space-between; align-items: center; gap: 10px;">
+                        ? `${data.ozetPazar ? renderOzetLine(data.ozetPazar, true) : ''}${data.ozetCarsamba ? renderOzetLine(data.ozetCarsamba, false) : ''}`
+                        : `<div><strong>⏱️ Haftalık Plan Özeti:</strong> ${renderPeriodBadges(data.ozet)}</div>`;
+                    html += `<div class="mp-avoid-break" style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px; padding: 12px 14px; margin-bottom: 14px; display: flex; justify-content: space-between; align-items: center; gap: 10px; break-inside: avoid; page-break-inside: avoid;">
                         <div style="color: #334155; font-size: 12.5px; line-height: 1.5;">${ozetRows}</div>
-                        ${data.toplamSure ? `<span style="background: #6d28d9; color: white; padding: 4px 10px; border-radius: 999px; font-size: 11px; font-weight: 700; white-space: nowrap;">${esc(data.toplamSure)}</span>` : ''}
+                        ${data.toplamSure ? `<span style="background: #6d28d9; color: white; padding: 5px 11px; border-radius: 999px; font-size: 11px; font-weight: 700; white-space: nowrap;">${esc(data.toplamSure)}</span>` : ''}
                     </div>`;
                 }
 
@@ -28542,18 +29027,24 @@ HAFTA VERİSİ:
                         const accent = fIdx === 0 ? '#6d28d9' : '#0f766e';
                         const bg = fIdx === 0 ? '#faf5ff' : '#f0fdfa';
                         const border = fIdx === 0 ? '#e9d5ff' : '#ccfbf1';
+                        const periodBadge = fIdx === 0
+                            ? '<span style="display: inline-block; background: #ede9fe; color: #5b21b6; border: 1px solid #c4b5fd; padding: 2px 9px; border-radius: 999px; font-size: 10.5px; font-weight: 700; margin-left: 6px; vertical-align: middle;">Pazartesi → Çarşamba</span>'
+                            : '<span style="display: inline-block; background: #ccfbf1; color: #0f766e; border: 1px solid #5eead4; padding: 2px 9px; border-radius: 999px; font-size: 10.5px; font-weight: 700; margin-left: 6px; vertical-align: middle;">Perşembe → Pazar</span>';
+                        const cleanTitle = esc(faz.fazBaslik)
+                            .replace(/\(\s*(?:Pazartesi|Perşembe)[^)]*\)/gi, '')
+                            .trim();
                         html += `<div style="background: ${bg}; border: 1px solid ${border}; border-radius: 10px; padding: 12px 14px; margin-bottom: 12px;">
-                            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; border-bottom: 1px solid ${border}; padding-bottom: 6px;">
-                                <div style="font-weight: 700; color: ${accent}; font-size: 13.5px;">${fIdx === 0 ? '🗓️' : '🔄'} ${esc(faz.fazBaslik)}</div>
-                                ${faz.sure ? `<span style="background: white; color: ${accent}; border: 1px solid ${border}; padding: 2px 9px; border-radius: 999px; font-size: 11px; font-weight: 700;">${esc(faz.sure)}</span>` : ''}
+                            <div class="mp-section-header" style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 6px; margin-bottom: 9px; border-bottom: 1px solid ${border}; padding-bottom: 7px;">
+                                <div style="font-weight: 700; color: ${accent}; font-size: 13.5px;">${fIdx === 0 ? '🗓️' : '🔄'} ${cleanTitle}${periodBadge}</div>
+                                ${faz.sure ? `<span style="background: white; color: ${accent}; border: 1px solid ${border}; padding: 2px 9px; border-radius: 999px; font-size: 11px; font-weight: 700; white-space: nowrap;">⏱️ ${esc(faz.sure)}</span>` : ''}
                             </div>
-                            <div style="display: grid; gap: 7px;">`;
+                            <div style="display: grid; gap: 8px;">`;
                         (faz.adimlar || []).forEach(a => {
                             const detayList = Array.isArray(a.detaylar) ? a.detaylar : (Array.isArray(a.adimlar) ? a.adimlar : null);
                             const detayHtml = detayList
-                                ? `<ul style="margin: 4px 0 0 0; padding-left: 18px; color: #374151;">${detayList.map(d => `<li style="margin-bottom: 2px;">${esc(d)}</li>`).join('')}</ul>`
-                                : `<span style="color: #374151;"> ${esc(a.detay || '')}</span>`;
-                            html += `<div style="background: white; border-radius: 7px; padding: 8px 10px; border-left: 3px solid ${accent}; font-size: 12px; line-height: 1.45;">
+                                ? `<ul style="margin: 5px 0 0 0; padding-left: 18px; color: #374151;">${detayList.map(d => `<li style="margin-bottom: 3px;">${renderPeriodBadges(d)}</li>`).join('')}</ul>`
+                                : `<span style="color: #374151;"> ${renderPeriodBadges(a.detay || '')}</span>`;
+                            html += `<div class="mp-avoid-break" style="background: white; border-radius: 8px; padding: 9px 11px; border-left: 3.5px solid ${accent}; box-shadow: 0 1px 2px rgba(15,23,42,0.04); font-size: 12px; line-height: 1.5; break-inside: avoid; page-break-inside: avoid;">
                                 <div style="font-weight: 700; color: ${accent};">${esc(a.zaman)}${a.zaman ? ' — ' : ''}${esc(a.baslik)}</div>
                                 ${detayHtml}
                             </div>`;
@@ -28561,41 +29052,47 @@ HAFTA VERİSİ:
                         html += `</div></div>`;
                     });
                 } else if (Array.isArray(data.zamanCizelgesi) && data.zamanCizelgesi.length) {
-                    html += `<h4 style="margin: 12px 0 8px 0; color: #2c3e50; font-size: 13.5px;">🕒 Adım Adım Mutfak Zaman Çizelgesi</h4><div style="display: grid; gap: 8px; margin-bottom: 12px;">`;
+                    html += `<h4 class="mp-section-header" style="margin: 12px 0 8px 0; color: #2c3e50; font-size: 13.5px;">🕒 Adım Adım Mutfak Zaman Çizelgesi</h4><div style="display: grid; gap: 8px; margin-bottom: 12px;">`;
                     data.zamanCizelgesi.forEach(z => {
-                        const adimlar = (z.adimlar || []).map(a => `<li style="margin-bottom: 3px;">${esc(a)}</li>`).join('');
-                        html += `<div style="background: #f8f9fa; border: 1px solid #dee2e6; border-radius: 8px; padding: 10px;">
+                        const adimlar = (z.adimlar || []).map(a => `<li style="margin-bottom: 3px;">${renderPeriodBadges(a)}</li>`).join('');
+                        html += `<div class="mp-avoid-break" style="background: #f8f9fa; border: 1px solid #dee2e6; border-radius: 8px; padding: 10px; break-inside: avoid; page-break-inside: avoid;">
                             <div style="font-weight: 700; color: #6c5ce7; font-size: 12.5px; margin-bottom: 4px;">${esc(z.zaman)} — ${esc(z.baslik)}</div>
-                            <ul style="margin: 0; padding-left: 18px; font-size: 12px; color: #333; line-height: 1.4;">${adimlar}</ul>
+                            <ul style="margin: 0; padding-left: 18px; font-size: 12px; color: #333; line-height: 1.45;">${adimlar}</ul>
                         </div>`;
                     });
                     html += `</div>`;
                 }
 
                 if (Array.isArray(data.topluHazirlik) && data.topluHazirlik.length) {
-                    html += `<div style="font-weight: 700; color: #166534; font-size: 13.5px; margin: 12px 0 7px 0;">📦 Saklama ve Porsiyonlama Rehberi</div>
-                        <div style="display: grid; gap: 8px; margin-bottom: 12px;">`;
+                    html += `<div class="mp-section-header" style="font-weight: 700; color: #166534; font-size: 13.5px; margin: 14px 0 8px 0; padding-bottom: 4px; border-bottom: 1.5px solid #bbf7d0;">📦 Saklama ve Porsiyonlama Rehberi</div>
+                        <div style="display: grid; gap: 8px; margin-bottom: 14px;">`;
                     data.topluHazirlik.forEach(x => {
-                        html += `<div style="background: #f0fdf4; border: 1px solid #bbf7d0; border-radius: 8px; padding: 9px 11px; font-size: 11.5px; line-height: 1.4;">
-                            <div style="font-weight: 700; color: #14532d; margin-bottom: 3px;">${esc(x.yemek)}</div>
-                            <div style="display: inline-block; background: #dcfce7; color: #166534; padding: 1px 7px; border-radius: 999px; font-size: 10.5px; font-weight: 600; margin-bottom: 4px;">${esc(x.saklama)}</div>
-                            <div style="color: #1f2937;">${esc(x.nasil)}</div>
+                        html += `<div class="mp-avoid-break" style="background: #f0fdf4; border: 1px solid #bbf7d0; border-left: 4px solid #16a34a; border-radius: 8px; padding: 10px 12px; font-size: 12px; line-height: 1.5; break-inside: avoid; page-break-inside: avoid;">
+                            <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 6px; margin-bottom: 5px;">
+                                <div style="font-weight: 700; color: #14532d; font-size: 12.5px;">${esc(x.yemek)}</div>
+                                <span style="display: inline-block; background: #dcfce7; color: #166534; border: 1px solid #86efac; padding: 2px 8px; border-radius: 999px; font-size: 10.5px; font-weight: 700; white-space: nowrap;">🧊 ${esc(x.saklama)}</span>
+                            </div>
+                            <div style="color: #1f2937;">${renderPeriodBadges(x.nasil)}</div>
                         </div>`;
                     });
                     html += `</div>`;
                 }
 
                 if (Array.isArray(data.tazeYapilacaklar) && data.tazeYapilacaklar.length) {
-                    html += `<div style="font-weight: 700; color: #92400e; font-size: 13.5px; margin: 12px 0 7px 0;">🥗 Mutlaka Günlük / Taze Hazırlanacaklar</div>
-                        <div style="display: grid; gap: 6px; margin-bottom: 12px;">`;
+                    html += `<div class="mp-section-header" style="font-weight: 700; color: #92400e; font-size: 13.5px; margin: 14px 0 8px 0; padding-bottom: 4px; border-bottom: 1.5px solid #fde68a;">🥗 Mutlaka Günlük / Taze Hazırlanacaklar</div>
+                        <div style="display: grid; gap: 8px; margin-bottom: 14px;">`;
                     data.tazeYapilacaklar.forEach(t => {
-                        html += `<div style="background: #fffbeb; border: 1px solid #fde68a; border-radius: 8px; padding: 8px 11px; font-size: 11.5px; line-height: 1.4;">
-                            <strong style="color: #78350f;">${esc(t.yemek)}:</strong> <span style="color: #451a03;">${esc(t.neden)}</span>
-                            ${t.pratikIpucu ? `<div style="color: #92400e; margin-top: 2px;">💡 <em>Pratik kolaylık:</em> ${esc(t.pratikIpucu)}</div>` : ''}
+                        html += `<div class="mp-avoid-break" style="background: #fffbeb; border: 1px solid #fde68a; border-left: 4px solid #d97706; border-radius: 8px; padding: 9px 12px; font-size: 12px; line-height: 1.5; break-inside: avoid; page-break-inside: avoid;">
+                            <div><strong style="color: #78350f;">${esc(t.yemek)}:</strong> <span style="color: #451a03;">${esc(t.neden)}</span></div>
+                            ${t.pratikIpucu ? `<div style="color: #92400e; margin-top: 4px; background: rgba(255,255,255,0.65); padding: 4px 8px; border-radius: 6px;">💡 <em>Pratik kolaylık:</em> ${esc(t.pratikIpucu)}</div>` : ''}
                         </div>`;
                     });
                     html += `</div>`;
                 }
+
+                html += `<div class="mp-avoid-break" style="background: #f8fafc; border: 1px dashed #cbd5e1; border-radius: 8px; padding: 9px 12px; font-size: 11px; color: #475569; line-height: 1.45; break-inside: avoid; page-break-inside: avoid;">
+                    🩺 <strong>Küçük Hatırlatma:</strong> Pişen yemekleri cam kaplara aktarmadan önce oda sıcaklığında ılıtmanız buharlaşmayı önler; bu sayede hem tazeliği hem de sindirim konforunu korursunuz.
+                </div>`;
 
                 return { html, hastaAdi, haftaNo };
             },
@@ -28611,13 +29108,81 @@ HAFTA VERİSİ:
                     <textarea id="mealPrepWhatsappText" style="width: 100%; min-height: 140px; padding: 10px; border: 1px solid #ced4da; border-radius: 8px; font-size: 12.5px; line-height: 1.5;">${esc(wpText)}</textarea>`;
             },
 
+            applySmartPageBreaks: function (container, pagePxH) {
+                if (!container || !pagePxH || pagePxH <= 0) return;
+                const blocks = Array.from(container.querySelectorAll('.mp-section-header, .mp-avoid-break'));
+                const containerRect = container.getBoundingClientRect();
+                for (let i = 0; i < blocks.length; i++) {
+                    const el = blocks[i];
+                    const rect = el.getBoundingClientRect();
+                    const top = rect.top - containerRect.top;
+                    const height = rect.height;
+                    if (height <= 0 || height > pagePxH * 0.88) continue;
+                    const pageIdx = Math.floor(top / pagePxH);
+                    const nextBoundary = (pageIdx + 1) * pagePxH;
+                    const isHeader = el.classList.contains('mp-section-header');
+                    const neededSpace = isHeader ? Math.max(height + 95, 130) : (height + 10);
+                    if (top + neededSpace > nextBoundary - 14) {
+                        const pushPx = Math.ceil(nextBoundary - top + 18);
+                        const curMt = parseFloat(window.getComputedStyle(el).marginTop) || 0;
+                        el.style.marginTop = (curMt + pushPx) + 'px';
+                    }
+                }
+            },
+
+            renderTempDivToPdfBlob: async function (tempDiv, allowSinglePageFit = false) {
+                const { jsPDF } = window.jspdf;
+                const pdf = new jsPDF('p', 'mm', 'a4');
+                const pageW = pdf.internal.pageSize.getWidth();
+                const pageH = pdf.internal.pageSize.getHeight();
+                const domW = tempDiv.offsetWidth || 794;
+                const pagePxH = domW * (pageH / pageW);
+
+                this.applySmartPageBreaks(tempDiv, pagePxH);
+
+                const canvas = await html2canvas(tempDiv, { scale: 2, useCORS: true, logging: false, scrollX: 0, scrollY: 0 });
+                const imgW = pageW;
+                const imgH = (canvas.height * imgW) / canvas.width;
+
+                if (imgH <= pageH) {
+                    pdf.addImage(canvas.toDataURL('image/jpeg', 0.94), 'JPEG', 0, 0, imgW, imgH);
+                    return pdf.output('blob');
+                }
+                if (allowSinglePageFit && imgH <= pageH * 1.08) {
+                    const scale = pageH / imgH;
+                    const sw = imgW * scale;
+                    pdf.addImage(canvas.toDataURL('image/jpeg', 0.94), 'JPEG', (pageW - sw) / 2, 0, sw, pageH);
+                    return pdf.output('blob');
+                }
+
+                const sliceH = Math.floor(canvas.width * (pageH / pageW));
+                let sy = 0;
+                let pageIndex = 0;
+                while (sy < canvas.height - 8) {
+                    const curH = Math.min(sliceH, canvas.height - sy);
+                    const pageCanvas = document.createElement('canvas');
+                    pageCanvas.width = canvas.width;
+                    pageCanvas.height = curH;
+                    const pCtx = pageCanvas.getContext('2d');
+                    pCtx.fillStyle = '#ffffff';
+                    pCtx.fillRect(0, 0, pageCanvas.width, pageCanvas.height);
+                    pCtx.drawImage(canvas, 0, sy, canvas.width, curH, 0, 0, canvas.width, curH);
+
+                    if (pageIndex > 0) pdf.addPage();
+                    const sliceMmH = (curH * imgW) / canvas.width;
+                    pdf.addImage(pageCanvas.toDataURL('image/jpeg', 0.94), 'JPEG', 0, 0, imgW, sliceMmH);
+                    sy += sliceH;
+                    pageIndex++;
+                }
+                return pdf.output('blob');
+            },
+
             createPdfBlob: async function (data, hastaObj = null, haftaIndex = 0) {
                 if (!data) return null;
                 if (typeof window.jspdf === 'undefined' || typeof html2canvas === 'undefined') {
                     console.warn('jsPDF veya html2canvas yüklü değil');
                     return null;
                 }
-                const { jsPDF } = window.jspdf;
                 const built = this.buildStyledHtml(data, hastaObj, haftaIndex);
 
                 const tempDiv = document.createElement('div');
@@ -28640,36 +29205,7 @@ HAFTA VERİSİ:
                 document.body.appendChild(tempDiv);
 
                 try {
-                    const canvas = await html2canvas(tempDiv, { scale: 2, useCORS: true, logging: false, scrollX: 0, scrollY: 0 });
-                    const pdf = new jsPDF('p', 'mm', 'a4');
-                    const pageW = pdf.internal.pageSize.getWidth();
-                    const pageH = pdf.internal.pageSize.getHeight();
-                    const imgW = pageW;
-                    const imgH = (canvas.height * imgW) / canvas.width;
-                    const imgData = canvas.toDataURL('image/jpeg', 0.94);
-
-                    if (imgH <= pageH) {
-                        pdf.addImage(imgData, 'JPEG', 0, 0, imgW, imgH);
-                    } else {
-                        // Çok sayfaya temiz böl (veya taşma minimal ise tek sayfaya sığdır)
-                        if (imgH <= pageH * 1.12) {
-                            const scale = pageH / imgH;
-                            const sw = imgW * scale;
-                            pdf.addImage(imgData, 'JPEG', (pageW - sw) / 2, 0, sw, pageH);
-                        } else {
-                            let heightLeft = imgH;
-                            let position = 0;
-                            pdf.addImage(imgData, 'JPEG', 0, position, imgW, imgH);
-                            heightLeft -= pageH;
-                            while (heightLeft > 5) {
-                                position = heightLeft - imgH;
-                                pdf.addPage();
-                                pdf.addImage(imgData, 'JPEG', 0, position, imgW, imgH);
-                                heightLeft -= pageH;
-                            }
-                        }
-                    }
-                    return pdf.output('blob');
+                    return await this.renderTempDivToPdfBlob(tempDiv, true);
                 } finally {
                     if (document.body.contains(tempDiv)) document.body.removeChild(tempDiv);
                 }
@@ -28678,7 +29214,6 @@ HAFTA VERİSİ:
             createCombinedPdfBlob: async function (mpData, shData, hastaObj = null, haftaIndex = 0) {
                 if (!mpData) return null;
                 if (typeof window.jspdf === 'undefined' || typeof html2canvas === 'undefined') return null;
-                const { jsPDF } = window.jspdf;
                 const built = this.buildStyledHtml(mpData, hastaObj, haftaIndex);
                 const shHtml = (shData && window.ShoppingListManager?.buildShoppingHtml)
                     ? window.ShoppingListManager.buildShoppingHtml(shData, hastaObj, haftaIndex)
@@ -28698,7 +29233,7 @@ HAFTA VERİSİ:
                     </div>
                     ${built.html}
                     ${shHtml ? `
-                        <div style="margin-top: 22px; padding-top: 16px; border-top: 2px solid #10b981;">
+                        <div class="mp-section-header" style="margin-top: 22px; padding-top: 16px; border-top: 2px solid #10b981;">
                             <div style="font-size: 17px; font-weight: 800; color: #065f46; margin-bottom: 12px;">🛒 Haftalık Alışveriş Listesi</div>
                             ${shHtml}
                         </div>
@@ -28710,29 +29245,7 @@ HAFTA VERİSİ:
                 document.body.appendChild(tempDiv);
 
                 try {
-                    const canvas = await html2canvas(tempDiv, { scale: 2, useCORS: true, logging: false, scrollX: 0, scrollY: 0 });
-                    const pdf = new jsPDF('p', 'mm', 'a4');
-                    const pageW = pdf.internal.pageSize.getWidth();
-                    const pageH = pdf.internal.pageSize.getHeight();
-                    const imgW = pageW;
-                    const imgH = (canvas.height * imgW) / canvas.width;
-                    const imgData = canvas.toDataURL('image/jpeg', 0.94);
-
-                    if (imgH <= pageH) {
-                        pdf.addImage(imgData, 'JPEG', 0, 0, imgW, imgH);
-                    } else {
-                        let heightLeft = imgH;
-                        let position = 0;
-                        pdf.addImage(imgData, 'JPEG', 0, position, imgW, imgH);
-                        heightLeft -= pageH;
-                        while (heightLeft > 5) {
-                            position = heightLeft - imgH;
-                            pdf.addPage();
-                            pdf.addImage(imgData, 'JPEG', 0, position, imgW, imgH);
-                            heightLeft -= pageH;
-                        }
-                    }
-                    return pdf.output('blob');
+                    return await this.renderTempDivToPdfBlob(tempDiv, false);
                 } finally {
                     if (document.body.contains(tempDiv)) document.body.removeChild(tempDiv);
                 }
