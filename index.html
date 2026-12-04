@@ -762,6 +762,31 @@
         .manuel-kart-ekleme-btn:hover {
             background: #218838;
         }
+        @keyframes btnGradientFly {
+            0% { background-position: 0% 50%; box-shadow: 0 2px 8px rgba(108, 92, 231, 0.35); }
+            50% { background-position: 100% 50%; box-shadow: 0 4px 16px rgba(16, 185, 129, 0.55); }
+            100% { background-position: 0% 50%; box-shadow: 0 2px 8px rgba(108, 92, 231, 0.35); }
+        }
+        .btn-preparing-fly {
+            background: linear-gradient(270deg, #6c5ce7, #00cec9, #8e44ad, #10b981, #6c5ce7) !important;
+            background-size: 300% 300% !important;
+            animation: btnGradientFly 1.6s ease infinite !important;
+            position: relative;
+            overflow: hidden;
+        }
+        .btn-preparing-fly::after {
+            content: '';
+            position: absolute;
+            top: 0; left: -120%;
+            width: 60%; height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.45), transparent);
+            transform: skewX(-20deg);
+            animation: btnShineSweep 1.2s ease-in-out infinite;
+        }
+        @keyframes btnShineSweep {
+            0% { left: -120%; }
+            100% { left: 160%; }
+        }
     </style>
 </head>
 
@@ -10626,10 +10651,22 @@ Kullanıcı 13+ hafta olan hastaları manuel olarak arşivler.
                 </div>
                 
                 <!-- Model Seçici (Inline) -->
-                <div style="margin-bottom: 12px;">
+                <div style="margin-bottom: 10px;">
                   <select id="gptModel_${i}" onchange="updateGlobalModel(this.value); updatePromptPreview(${i})" style="width: 100%; padding: 8px; border: 1px solid #ced4da; border-radius: 4px; font-size: 11px; background: white;">
                     ${getModelOptionsHtml(JSON.parse(localStorage.getItem('gptSettings') || '{}').gptModel || 'gpt-4o-mini')}
                   </select>
+                </div>
+
+                <!-- Mesajla Birlikte Üretilecek Ek Belgeler (Tikler) -->
+                <div style="display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 10px; padding: 7px 10px; background: #eef2ff; border: 1px solid #c7d2fe; border-radius: 6px;">
+                  <label style="display: flex; align-items: center; gap: 6px; font-size: 11.5px; font-weight: 600; color: #166534; cursor: pointer;">
+                    <input type="checkbox" id="genWithShopping_${i}" checked>
+                    <span>🛒 Alışveriş Listesi PDF (Kaydet)</span>
+                  </label>
+                  <label style="display: flex; align-items: center; gap: 6px; font-size: 11.5px; font-weight: 600; color: #5b21b6; cursor: pointer;">
+                    <input type="checkbox" id="genWithMealPrep_${i}" checked>
+                    <span>🍳 Hazırlık Planı PDF (Mesaja Ekle & Kaydet)</span>
+                  </label>
                 </div>
 
                 <div style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap;">
@@ -10681,8 +10718,8 @@ Kullanıcı 13+ hafta olan hastaları manuel olarak arşivler.
                   " ${hafta.kilitli ? 'disabled' : ''} title="AI ile öğün tabağı görselleri oluştur">
                     <span>🍽️</span> Öğün Görseli
                   </button>
-                  <button onclick="showShoppingListModal(${i})" style="
-                    background: linear-gradient(135deg, #28a745, #20c997);
+                  <button id="shoppingBtn_${i}" onclick="showShoppingListModal(${i})" style="
+                    background: ${hafta.shoppingList?.data ? 'linear-gradient(135deg, #28a745, #20c997)' : 'linear-gradient(135deg, #28a745, #20c997)'};
                     color: white;
                     border: none;
                     padding: 10px 15px;
@@ -10694,8 +10731,24 @@ Kullanıcı 13+ hafta olan hastaları manuel olarak arşivler.
                     align-items: center;
                     gap: 6px;
                     transition: transform 0.2s ease;
-                  " ${hafta.kilitli ? 'disabled' : ''} title="OCR + AI ile haftalık alışveriş listesi oluştur">
-                    <span>🛒</span> Alışveriş Listesi
+                  " ${hafta.kilitli ? 'disabled' : ''} title="AI ile haftalık alışveriş listesi oluştur">
+                    <span>🛒</span> Alışveriş Listesi${hafta.shoppingList?.data ? ' ✓' : ''}
+                  </button>
+                  <button id="mealPrepBtn_${i}" onclick="showMealPrepModal(${i})" style="
+                    background: linear-gradient(135deg, #8e44ad, #6c5ce7);
+                    color: white;
+                    border: none;
+                    padding: 10px 15px;
+                    border-radius: 6px;
+                    font-size: 12px;
+                    font-weight: bold;
+                    cursor: pointer;
+                    display: flex;
+                    align-items: center;
+                    gap: 6px;
+                    transition: transform 0.2s ease;
+                  " ${hafta.kilitli ? 'disabled' : ''} title="Haftalık yemekleri 2-3 saatte toplu hazırlama planı oluştur">
+                    <span>🍳</span> Hazırlık Planı${hafta.mealPrepPlan?.data ? ' ✓' : ''}
                   </button>
                 </div>
 
@@ -11462,6 +11515,19 @@ Kullanıcı 13+ hafta olan hastaları manuel olarak arşivler.
                         }
                     } catch (err) {
                         console.warn('⚠️ Alışveriş listesi ZIP\'e eklenirken hata:', err);
+                    }
+                }
+
+                // --- Haftalık Hazırlık Planı Entegrasyonu ---
+                if (window.MealPrepManager && window.MealPrepManager.getAvailableMealPrepPdf) {
+                    try {
+                        const mealPrepPdfBlob = await window.MealPrepManager.getAvailableMealPrepPdf(haftaIndex, hasta);
+                        if (mealPrepPdfBlob) {
+                            zip.file(`Hafta_${haftaNo}_Hazirlik_Plani.pdf`, mealPrepPdfBlob);
+                            console.log(`✅ ${haftaNo}. hafta hazırlık planı PDF'i ZIP'e eklendi`);
+                        }
+                    } catch (err) {
+                        console.warn('⚠️ Hazırlık planı ZIP\'e eklenirken hata:', err);
                     }
                 }
 
@@ -15765,21 +15831,41 @@ Kullanıcı 13+ hafta olan hastaları manuel olarak arşivler.
                     }
                 }
 
-                // --- Alışveriş Listesi Entegrasyonu (Otomatik) ---
-                if (window.ShoppingListManager && window.ShoppingListManager.getAvailableShoppingPdf) {
+                // --- Alışveriş Listesi & Hazırlık Planı ZIP Entegrasyonu (İkisi varsa tek birleşik mobil PDF) ---
+                const hasMealPrepZip = Boolean(seciliHasta?.haftalar?.[i]?.mealPrepPlan?.data);
+                const hasShoppingZip = Boolean(seciliHasta?.haftalar?.[i]?.shoppingList?.data);
+                if (hasMealPrepZip && hasShoppingZip && window.MealPrepManager?.getAvailableMealPrepPdf) {
                     try {
-                        console.log(`🛒 Alışveriş listesi kontrol ediliyor (Hafta Index: ${i})...`);
-                        const shoppingPdfBlob = await window.ShoppingListManager.getAvailableShoppingPdf(i); // 'i' hafta indexidir
-                        if (shoppingPdfBlob) {
-                            const shoppingFileName = `Hafta_${haftaNo}_Alisveris_Listesi.pdf`;
-                            zip.file(shoppingFileName, shoppingPdfBlob);
+                        const combinedBlob = await window.MealPrepManager.getAvailableMealPrepPdf(i, seciliHasta);
+                        if (combinedBlob) {
+                            zip.file(`Hafta_${haftaNo}_Hazirlik_ve_Alisveris_Rehberi.pdf`, combinedBlob);
                             fileCount++;
-                            console.log(`✅ ${haftaNo}. hafta alışveriş listesi ZIP'e eklendi: ${shoppingFileName}`);
-                        } else {
-                            console.log(`ℹ️ Bu hafta için hazır bir alışveriş listesi bulunamadı.`);
                         }
                     } catch (err) {
-                        console.warn('⚠️ Alışveriş listesi ZIP\'e eklenirken hata:', err);
+                        console.warn('⚠️ Birleşik rehber PDF ZIP\'e eklenirken hata:', err);
+                    }
+                } else {
+                    if (window.ShoppingListManager && window.ShoppingListManager.getAvailableShoppingPdf) {
+                        try {
+                            const shoppingPdfBlob = await window.ShoppingListManager.getAvailableShoppingPdf(i);
+                            if (shoppingPdfBlob) {
+                                zip.file(`Hafta_${haftaNo}_Alisveris_Listesi.pdf`, shoppingPdfBlob);
+                                fileCount++;
+                            }
+                        } catch (err) {
+                            console.warn('⚠️ Alışveriş listesi ZIP\'e eklenirken hata:', err);
+                        }
+                    }
+                    if (window.MealPrepManager && window.MealPrepManager.getAvailableMealPrepPdf) {
+                        try {
+                            const mealPrepPdfBlob = await window.MealPrepManager.getAvailableMealPrepPdf(i, seciliHasta);
+                            if (mealPrepPdfBlob) {
+                                zip.file(`Hafta_${haftaNo}_Hazirlik_Plani.pdf`, mealPrepPdfBlob);
+                                fileCount++;
+                            }
+                        } catch (err) {
+                            console.warn('⚠️ Hazırlık planı ZIP\'e eklenirken hata:', err);
+                        }
                     }
                 }
 
@@ -18363,6 +18449,32 @@ console.log(`  PDF URL: ${pdfUrl}`);
                                         await createAndAddEgzersizPDF(anaZip, hastaData, haftalar, `${hastaKlasorAdi}/`);
                                     } catch (error) {
                                         console.warn(`❌ ${hasta.isim} - Egzersiz planı eklenemedi:`, error);
+                                    }
+                                }
+
+                                // Haftalık Hazırlık Planı & Alışveriş Listesi PDF'i (ikisi de varsa tek birleşik mobil PDF)
+                                const enBuyukHaftaIdx = haftalar.indexOf(enBuyukHafta);
+                                if (enBuyukHaftaIdx !== -1) {
+                                    const hasMp = Boolean(enBuyukHafta?.mealPrepPlan?.data);
+                                    const hasSh = Boolean(enBuyukHafta?.shoppingList?.data);
+                                    if (hasMp && hasSh && window.MealPrepManager?.getAvailableMealPrepPdf) {
+                                        try {
+                                            const combBlob = await window.MealPrepManager.getAvailableMealPrepPdf(enBuyukHaftaIdx, hastaData);
+                                            if (combBlob) anaZip.file(`${hastaKlasorAdi}/Hafta_${enBuyukHaftaNo}_Hazirlik_ve_Alisveris_Rehberi.pdf`, combBlob);
+                                        } catch (e) { console.warn(`⚠️ ${hasta.isim} - Birleşik rehber PDF eklenemedi:`, e); }
+                                    } else {
+                                        if (hasMp && window.MealPrepManager?.getAvailableMealPrepPdf) {
+                                            try {
+                                                const mpPdfBlob = await window.MealPrepManager.getAvailableMealPrepPdf(enBuyukHaftaIdx, hastaData);
+                                                if (mpPdfBlob) anaZip.file(`${hastaKlasorAdi}/Hafta_${enBuyukHaftaNo}_Hazirlik_Plani.pdf`, mpPdfBlob);
+                                            } catch (mpErr) { console.warn(`⚠️ ${hasta.isim} - Hazırlık planı PDF eklenemedi:`, mpErr); }
+                                        }
+                                        if (hasSh && window.ShoppingListManager?.getAvailableShoppingPdf) {
+                                            try {
+                                                const shPdfBlob = await window.ShoppingListManager.getAvailableShoppingPdf(enBuyukHaftaIdx, hastaData);
+                                                if (shPdfBlob) anaZip.file(`${hastaKlasorAdi}/Hafta_${enBuyukHaftaNo}_Alisveris_Listesi.pdf`, shPdfBlob);
+                                            } catch (shErr) { console.warn(`⚠️ ${hasta.isim} - Alışveriş listesi PDF eklenemedi:`, shErr); }
+                                        }
                                     }
                                 }
 
@@ -24072,10 +24184,103 @@ Yanıtınızı Türkçe, anlaşılır ve profesyonel bir dilde verin.`;
                     await sendToGpt(finalPromptText, haftaIndex, currentSettings, gptMesajTextarea);
                 }
 
+                // Tikli ek belgeleri (Hazırlık Planı + Alışveriş Listesi) otomatik oluştur ve JSON'a kaydet
+                await runPostMessageExtras(haftaIndex);
+
             } catch (error) {
                 console.error('Prompt gönderme hatası:', error);
                 alert(`❌ Hata: ${error.message}`);
                 closeFinalPromptModal();
+            }
+        }
+
+        async function runPostMessageExtras(haftaIndex) {
+            const withMealPrep = document.getElementById(`genWithMealPrep_${haftaIndex}`)?.checked;
+            const withShopping = document.getElementById(`genWithShopping_${haftaIndex}`)?.checked;
+            if ((!withMealPrep && !withShopping) || !seciliHasta?.haftalar?.[haftaIndex]) return;
+
+            const PLACEHOLDER = '*** Hazırlık planı yapılıyor... ***';
+            const setPlaceholder = (show) => {
+                const hafta = seciliHasta?.haftalar?.[haftaIndex];
+                if (!hafta) return;
+                const anaTa = document.getElementById(`gptMesaj_${haftaIndex}`);
+                const syncTa = document.getElementById(`gptMesajSync_${haftaIndex}`);
+                let cur = (anaTa?.value || hafta.gptMesaj || '').trim();
+                if (!cur) return;
+                if (show) {
+                    if (!cur.includes(PLACEHOLDER)) {
+                        const closingRe = /(Her zaman olduğu gibi bize ulaşabilirsiniz[\s\S]*)$/i;
+                        cur = closingRe.test(cur)
+                            ? cur.replace(closingRe, '\n\n' + PLACEHOLDER + '\n\n$1').replace(/\n{3,}/g, '\n\n')
+                            : cur + '\n\n' + PLACEHOLDER;
+                    }
+                } else {
+                    cur = cur.replace(/\n*\*{3}\s*Hazırlık planı yapılıyor\.\.\.\s*\*{3}\n*/g, '\n\n').replace(/\n{3,}/g, '\n\n').trim();
+                }
+                hafta.gptMesaj = cur;
+                if (anaTa) anaTa.value = cur;
+                if (syncTa) syncTa.value = cur;
+            };
+
+            const setBtnFly = (btnId, flying, labelHtml) => {
+                const btn = document.getElementById(btnId);
+                if (!btn) return;
+                if (flying) {
+                    btn.classList.add('btn-preparing-fly');
+                    if (labelHtml) btn.innerHTML = labelHtml;
+                } else {
+                    btn.classList.remove('btn-preparing-fly');
+                    if (labelHtml) btn.innerHTML = labelHtml;
+                }
+            };
+
+            const doneParts = ['Haftalık Mesaj'];
+            if (withMealPrep && window.MealPrepManager?.generateAndSaveForHasta) {
+                setPlaceholder(true);
+                setBtnFly(`mealPrepBtn_${haftaIndex}`, true, '<span>🍳</span> Hazırlanıyor...');
+                try {
+                    if (typeof showToast === 'function') showToast('🍳 Hazırlık Planı oluşturuluyor...', 'info', 2500);
+                    const mpData = await window.MealPrepManager.generateAndSaveForHasta(seciliHasta, haftaIndex, null, true);
+                    setPlaceholder(false);
+                    if (mpData) {
+                        window.MealPrepManager.appendSummaryToGptMesaj(haftaIndex, mpData);
+                        doneParts.push('Hazırlık Planı');
+                        setBtnFly(`mealPrepBtn_${haftaIndex}`, false, '<span>🍳</span> Hazırlık Planı ✓');
+                    } else {
+                        setBtnFly(`mealPrepBtn_${haftaIndex}`, false, '<span>🍳</span> Hazırlık Planı');
+                        if (typeof showToast === 'function') showToast('⚠️ Hazırlık Planı için yeterli menü/kart bulunamadı.', 'warning', 4000);
+                    }
+                } catch (e) {
+                    setPlaceholder(false);
+                    setBtnFly(`mealPrepBtn_${haftaIndex}`, false, '<span>🍳</span> Hazırlık Planı');
+                    console.warn('⚠️ Otomatik Hazırlık Planı hatası:', e);
+                    if (typeof showToast === 'function') showToast('⚠️ Hazırlık Planı hatası: ' + e.message, 'error', 5000);
+                }
+            }
+            if (withShopping && window.ShoppingListManager?.generateAndSaveForHasta) {
+                setBtnFly(`shoppingBtn_${haftaIndex}`, true, '<span>🛒</span> Hazırlanıyor...');
+                try {
+                    if (typeof showToast === 'function') showToast('🛒 Alışveriş Listesi oluşturuluyor...', 'info', 2500);
+                    const shData = await window.ShoppingListManager.generateAndSaveForHasta(seciliHasta, haftaIndex, null, true);
+                    if (shData) {
+                        doneParts.push('Alışveriş Listesi');
+                        setBtnFly(`shoppingBtn_${haftaIndex}`, false, '<span>🛒</span> Alışveriş Listesi ✓');
+                    } else {
+                        setBtnFly(`shoppingBtn_${haftaIndex}`, false, '<span>🛒</span> Alışveriş Listesi');
+                        if (typeof showToast === 'function') showToast('⚠️ Alışveriş Listesi için yeterli menü/kart bulunamadı.', 'warning', 4000);
+                    }
+                } catch (e) {
+                    setBtnFly(`shoppingBtn_${haftaIndex}`, false, '<span>🛒</span> Alışveriş Listesi');
+                    console.warn('⚠️ Otomatik Alışveriş Listesi hatası:', e);
+                    if (typeof showToast === 'function') showToast('⚠️ Alışveriş Listesi hatası: ' + e.message, 'error', 5000);
+                }
+            }
+            if (typeof saveToStorage === 'function') saveToStorage();
+            if (typeof hastayiAyriKaydet === 'function') {
+                try { await hastayiAyriKaydet(seciliHasta); } catch (e) { console.warn('GitHub ek kayıt atlandı:', e); }
+            }
+            if (doneParts.length > 1 && typeof showToast === 'function') {
+                showToast(`✅ Kaydedildi: ${doneParts.join(' + ')}`, 'success', 4000);
             }
         }
 
@@ -25473,16 +25678,238 @@ Yanıtınızı Türkçe, anlaşılır ve profesyonel bir dilde verin.`;
         };
 
         // --- ALIŞVERİŞ LİSTESİ SİSTEMİ ---
+        // Statik tarif_metinleri.json önbelleği (Alışveriş Listesi & Hazırlık Planı için sıfır maliyetli hızlı okuma)
+        const TarifMetinleriStore = {
+            _loaded: false,
+            _loadingPromise: null,
+            _byPath: new Map(),
+            _byFilename: new Map(),
+            _byNormName: new Map(),
+
+            _normalizeKey: function (str) {
+                return (str || '')
+                    .replace(/İ/g, 'i').replace(/I/g, 'i').replace(/ı/g, 'i')
+                    .replace(/Ğ/g, 'g').replace(/ğ/g, 'g')
+                    .replace(/Ü/g, 'u').replace(/ü/g, 'u')
+                    .replace(/Ş/g, 's').replace(/ş/g, 's')
+                    .replace(/Ö/g, 'o').replace(/ö/g, 'o')
+                    .replace(/Ç/g, 'c').replace(/ç/g, 'c')
+                    .toLowerCase()
+                    .replace(/\.(jpe?g|png|webp)$/i, '')
+                    .replace(/[^a-z0-9]+/g, '');
+            },
+
+            ensureLoaded: async function () {
+                if (this._loaded) return true;
+                if (this._loadingPromise) return this._loadingPromise;
+
+                this._loadingPromise = (async () => {
+                    try {
+                        const res = await fetch('./tarif_metinleri.json?t=' + Date.now());
+                        if (!res.ok) return false;
+                        const json = await res.json();
+                        const cards = json?.cards || {};
+                        Object.entries(cards).forEach(([cardPath, entry]) => {
+                            const rec = { ...entry, cardPath };
+                            this._byPath.set(cardPath.toLowerCase(), rec);
+                            const fname = (entry.filename || cardPath.split('/').pop() || '').trim();
+                            if (fname) {
+                                this._byFilename.set(fname.toLowerCase(), rec);
+                                this._byNormName.set(this._normalizeKey(fname), rec);
+                            }
+                            if (entry.title) {
+                                this._byNormName.set(this._normalizeKey(entry.title), rec);
+                            }
+                        });
+                        this._loaded = true;
+                        console.log(`📚 tarif_metinleri.json yüklendi: ${this._byPath.size} kart`);
+                        return true;
+                    } catch (e) {
+                        console.warn('ℹ️ tarif_metinleri.json yüklenemedi, Vision fallback kullanılacak:', e.message);
+                        return false;
+                    } finally {
+                        this._loadingPromise = null;
+                    }
+                })();
+
+                return this._loadingPromise;
+            },
+
+            findByUrlOrCard: function (urlOrCard, fallbackName = '') {
+                if (!this._loaded) return null;
+                let url = '';
+                let name = fallbackName || '';
+                if (typeof urlOrCard === 'string') {
+                    url = urlOrCard;
+                } else if (urlOrCard && typeof urlOrCard === 'object') {
+                    url = urlOrCard.kartData || urlOrCard.url || urlOrCard.data || '';
+                    name = name || urlOrCard.tarifAdi || urlOrCard.kartResmi || urlOrCard.name || '';
+                    if (urlOrCard.kartResmi) {
+                        const hitK = this._byFilename.get(String(urlOrCard.kartResmi).trim().toLowerCase());
+                        if (hitK) return hitK;
+                    }
+                }
+                const cleanUrl = decodeURIComponent(String(url || '').split('?')[0]);
+                const relMatch = cleanUrl.match(/((?:tarifler|fix_kartlar)\/[^/]+)$/i);
+                if (relMatch) {
+                    const hitP = this._byPath.get(relMatch[1].toLowerCase());
+                    if (hitP) return hitP;
+                }
+                const fileOnly = cleanUrl.split('/').pop()?.trim().toLowerCase();
+                if (fileOnly && this._byFilename.has(fileOnly)) {
+                    return this._byFilename.get(fileOnly);
+                }
+                if (name) {
+                    const hitN = this._byNormName.get(this._normalizeKey(name));
+                    if (hitN) return hitN;
+                }
+                if (fileOnly) {
+                    const hitF = this._byNormName.get(this._normalizeKey(fileOnly));
+                    if (hitF) return hitF;
+                }
+                return null;
+            },
+
+            formatIngredientsAsBullets: function (ingredientsText) {
+                if (!ingredientsText) return '';
+                return String(ingredientsText)
+                    .split(/\r?\n|,/)
+                    .map(s => s.replace(/^[-•*\s]+/, '').trim())
+                    .filter(Boolean)
+                    .map(s => `- ${s}`)
+                    .join('\n');
+            },
+
+            parseRecipeServing: function (entry) {
+                if (!entry) return '';
+                const wordToNum = { bir: 1, tek: 1, iki: 2, 'üç': 3, uc: 3, 'dört': 4, dort: 4, 'beş': 5, bes: 5, 'altı': 6, alti: 6, sekiz: 8, on: 10 };
+                const rec = String(entry.recipe_text || '');
+                const ing = String(entry.ingredients || '');
+                const srv = String(entry.servings || '').trim();
+                const srvDirect = srv.match(/^(\d+|iki|üç|uc|dört|dort|beş|bes|altı|alti|sekiz|on)(?:-\d+)?\s*(kişilik|porsiyon|dilim|adet)\b/i);
+                if (srvDirect) {
+                    const n = parseInt(srvDirect[1], 10) || wordToNum[srvDirect[1].toLowerCase()] || 0;
+                    if (n > 1) return `${n} ${srvDirect[2].toLowerCase()} tarif`;
+                }
+                const combined = `${rec}\n${srv}\n${ing}`;
+
+                const m1 = combined.match(/servis\s*:\s*(\d+|iki|üç|uc|dört|dort|beş|bes|altı|alti|sekiz|on)(?:-\d+)?\s*(kişilik|porsiyon|dilim|adet)/i);
+                if (m1) {
+                    const n = parseInt(m1[1], 10) || wordToNum[m1[1].toLowerCase()] || 0;
+                    if (n > 1) return `${n} ${m1[2].toLowerCase()} tarif`;
+                }
+                const m2 = combined.match(/\((\d+|iki|üç|uc|dört|dort|beş|bes|altı|alti)\s*(kişilik|dilim)\)/i);
+                if (m2) {
+                    const n = parseInt(m2[1], 10) || wordToNum[m2[1].toLowerCase()] || 0;
+                    if (n > 1) return `${n} ${m2[2].toLowerCase()} tarif`;
+                }
+                const m3 = combined.match(/(\d+|iki|üç|uc|dört|dort|beş|bes|altı|alti)\s*porsiyon\s*(?:elde edeceksiniz|çıkar|üretir)/i);
+                if (m3) {
+                    const n = parseInt(m3[1], 10) || wordToNum[m3[1].toLowerCase()] || 0;
+                    if (n > 1) return `${n} kişilik tarif`;
+                }
+                return '';
+            },
+
+            groupWeeklyPlanByPeriod: function (tarifler) {
+                const p1Days = ['pazartesi', 'salı', 'sali', 'çarşamba', 'carsamba'];
+                const p2Days = ['perşembe', 'persembe', 'cuma', 'cumartesi', 'pazar'];
+                const donem1 = [];
+                const donem2 = [];
+                const diger = [];
+                let currentBucket = diger;
+
+                (tarifler || []).forEach(t => {
+                    if (typeof t === 'string') {
+                        const low = t.toLowerCase();
+                        if (p1Days.some(d => new RegExp(`^\\s*\\[?${d}\\b`, 'i').test(low))) currentBucket = donem1;
+                        else if (p2Days.some(d => new RegExp(`^\\s*\\[?${d}\\b`, 'i').test(low))) currentBucket = donem2;
+                        currentBucket.push(t);
+                    } else if (t && t.gun && Array.isArray(t.yemekler)) {
+                        const low = String(t.gun).toLowerCase();
+                        const target = p1Days.some(d => low.includes(d)) ? donem1 : (p2Days.some(d => low.includes(d)) ? donem2 : diger);
+                        target.push(`[${t.gun}]`);
+                        t.yemekler.forEach(y => target.push(`  - ${y}`));
+                    }
+                });
+                return { donem1, donem2, diger };
+            },
+
+            extractPlanLinesFromHafta: function (hafta) {
+                if (!hafta) return [];
+                if (Array.isArray(hafta.tarifler) && hafta.tarifler.length > 0) {
+                    return hafta.tarifler;
+                }
+                if (typeof hafta.pdf === 'string' && hafta.pdf.trim().length > 20) {
+                    return hafta.pdf.split(/\r?\n/).map(s => s.trim()).filter(Boolean);
+                }
+                return [];
+            },
+
+            findCardsInPlanLines: function (planLines, alreadyMatchedCards = []) {
+                if (!this._loaded || !Array.isArray(planLines) || planLines.length === 0) return [];
+                const seenPaths = new Set();
+                (alreadyMatchedCards || []).forEach(c => {
+                    const hit = this.findByUrlOrCard(c, c?.tarifAdi || c?.kartResmi || '');
+                    if (hit?.cardPath) seenPaths.add(hit.cardPath);
+                });
+
+                const extraHits = [];
+                planLines.forEach(item => {
+                    const rawLines = typeof item === 'string' ? [item] : (Array.isArray(item?.yemekler) ? item.yemekler : []);
+                    rawLines.forEach(line => {
+                        let clean = String(line || '')
+                            .replace(/^[-•*\s]+/, '')
+                            .replace(/\([^)]*\)/g, ' ')
+                            .replace(/\b\d+\s*(gr|gram|adet|dilim|porsiyon|yk|yemek kaşığı|tk|tatlı kaşığı|ölçek)\b\.?/gi, ' ')
+                            .replace(/\s+/g, ' ')
+                            .trim();
+                        if (clean.length < 4 || /^(pazartesi|salı|çarşamba|perşembe|cuma|cumartesi|pazar|öğle|akşam|her sabah|ara öğün)/i.test(clean)) return;
+                        const normLine = this._normalizeKey(clean);
+                        if (normLine.length < 5) return;
+                        let hit = this._byNormName.get(normLine);
+                        if (!hit) {
+                            // Exact title containment for unambiguous longer recipe names (>= 9 chars)
+                            for (const [k, rec] of this._byNormName.entries()) {
+                                if (k.length >= 9 && (normLine === k || normLine.includes(k))) {
+                                    hit = rec;
+                                    break;
+                                }
+                            }
+                        }
+                        if (hit && hit.cardPath && !seenPaths.has(hit.cardPath)) {
+                            seenPaths.add(hit.cardPath);
+                            extraHits.push(hit);
+                        }
+                    });
+                });
+                return extraHits;
+            }
+        };
+        window.TarifMetinleriStore = TarifMetinleriStore;
+
         const ShoppingListManager = {
             ocrCache: new Map(), // OCR sonuçlarını cache'le
             currentData: null,   // AI'dan dönen veri
 
-            // AI Vision ile tarif kartından malzeme listesi çıkar
+            // AI Vision ile tarif kartından malzeme listesi çıkar (önce hazır tarif_metinleri.json'a bakar)
             extractIngredientsFromImage: async function (imageUrl, progressCallback) {
                 // Cache kontrolü
                 if (this.ocrCache.has(imageUrl)) {
                     console.log('📦 Vision cache kullanıldı:', imageUrl.substring(0, 50));
                     return this.ocrCache.get(imageUrl);
+                }
+
+                // Hızlı yol: statik tarif_metinleri.json içinde varsa Vision API çağırma
+                await TarifMetinleriStore.ensureLoaded();
+                const staticCard = TarifMetinleriStore.findByUrlOrCard(imageUrl);
+                if (staticCard && staticCard.ingredients) {
+                    const formatted = TarifMetinleriStore.formatIngredientsAsBullets(staticCard.ingredients);
+                    if (formatted) {
+                        this.ocrCache.set(imageUrl, formatted);
+                        console.log(`⚡ Hazır tarif metni kullanıldı (${staticCard.title})`);
+                        return formatted;
+                    }
                 }
 
                 try {
@@ -25629,15 +26056,17 @@ SADECE malzemeleri listele, başka bir şey yazma.`;
             },
 
             // Seçili tarif kartlarından ve eşleşmeyen tariflerden veri topla
-            collectShoppingData: async function (haftaIndex, progressCallback) {
-                if (!seciliHasta || !seciliHasta.haftalar || !seciliHasta.haftalar[haftaIndex]) {
+            collectShoppingData: async function (haftaIndex, progressCallback, hastaObj = null) {
+                const targetHasta = hastaObj || seciliHasta;
+                if (!targetHasta || !targetHasta.haftalar || !targetHasta.haftalar[haftaIndex]) {
                     throw new Error('Hafta verisi bulunamadı');
                 }
 
-                const hafta = seciliHasta.haftalar[haftaIndex];
+                const hafta = targetHasta.haftalar[haftaIndex];
                 let allText = '';
+                await TarifMetinleriStore.ensureLoaded();
 
-                // 1. Seçili tarif kartlarından OCR
+                // 1. Seçili tarif kartlarından OCR / hazır metin
                 const tarifKartlari = hafta.tarifKartlar || [];
                 const selectedCards = tarifKartlari.filter(k => k.selected !== false);
 
@@ -25659,20 +26088,36 @@ SADECE malzemeleri listele, başka bir şey yazma.`;
                             cardUrl = `https://raw.githubusercontent.com/lipodemmerkezi/zip/main/tarifler/${card.kartResmi}`;
                         }
 
-                        console.log(`🔍 Tarif kartı ${i + 1}:`, {
-                            name: cardName,
-                            url: cardUrl ? cardUrl.substring(0, 80) + '...' : 'YOK',
-                            hasUrl: !!cardUrl
-                        });
+                        const staticEntry = TarifMetinleriStore.findByUrlOrCard(card, cardName);
+                        const servingNote = staticEntry ? TarifMetinleriStore.parseRecipeServing(staticEntry) : '';
+                        const servingTag = servingNote ? ` [TARİF SERVİSİ: ${servingNote}]` : ' [1 kişilik]';
 
-                        if (cardUrl) {
-                            const text = await this.extractIngredientsFromImage(cardUrl, progressCallback);
-                            console.log(`📄 AI Vision sonucu (${cardName}):`, text ? text.substring(0, 200) + '...' : 'BOŞ');
-                            allText += `--- ${cardName} ---\n${text}\n\n`;
+                        if (cardUrl || staticEntry) {
+                            const text = staticEntry?.ingredients
+                                ? TarifMetinleriStore.formatIngredientsAsBullets(staticEntry.ingredients)
+                                : await this.extractIngredientsFromImage(cardUrl, progressCallback);
+                            allText += `--- ${cardName}${servingTag} ---\n${text}\n\n`;
                         } else {
                             console.warn(`⚠️ Tarif kartı URL bulunamadı:`, card);
                         }
                     }
+                }
+
+                // 1b. PDF/menü satırlarından tarif_metinleri.json ile otomatik yakalanan ek kartlar
+                const planLinesForCards = TarifMetinleriStore.extractPlanLinesFromHafta(hafta);
+                const autoCards = TarifMetinleriStore.findCardsInPlanLines(planLinesForCards, selectedCards);
+                if (autoCards.length > 0) {
+                    if (!allText.includes('=== EŞLEŞMİŞ TARİF KARTLARI ===')) {
+                        allText += '=== EŞLEŞMİŞ TARİF KARTLARI ===\n\n';
+                    }
+                    autoCards.forEach(entry => {
+                        const sNote = TarifMetinleriStore.parseRecipeServing(entry);
+                        const sTag = sNote ? ` [TARİF SERVİSİ: ${sNote}]` : ' [1 kişilik]';
+                        const ingText = TarifMetinleriStore.formatIngredientsAsBullets(entry.ingredients);
+                        if (ingText) {
+                            allText += `--- ${entry.title}${sTag} ---\n${ingText}\n\n`;
+                        }
+                    });
                 }
 
                 // 2. Eşleşmeyen tarifleri ekle (PDF'den)
@@ -25687,8 +26132,8 @@ SADECE malzemeleri listele, başka bir şey yazma.`;
                     });
                 }
 
-                // 3. PDF'den parse edilen yemek listesi (varsa)
-                const tarifler = hafta.tarifler || [];
+                // 3. PDF'den parse edilen yemek listesi (varsa, yoksa ham hafta.pdf)
+                const tarifler = planLinesForCards;
                 if (tarifler.length > 0) {
                     allText += '\n=== HAFTALIK YEMEK PLANI ===\n\n';
                     tarifler.forEach(tarif => {
@@ -25703,105 +26148,113 @@ SADECE malzemeleri listele, başka bir şey yazma.`;
 
                 console.log('📋 Toplanan veri uzunluğu:', allText.length, 'karakter');
 
-                // Açıklama/öneri satırlarını filtrele (AI'a göndermeden önce)
-                const filteredText = allText.split('\n').filter(line => {
+                // Açıklama/öneri satırlarını filtrele (yemek adlarının başındaki * işaretini silme, sadece dipnotları ele)
+                const filteredText = allText.split('\n').map(line => {
                     const trimmed = line.trim();
-                    // * ile başlayan satırları atla
-                    if (trimmed.startsWith('*')) return false;
-                    // Öneri/açıklama içeren satırları atla
-                    if (/önerilir|tüketebilirsiniz|ekleyebilirsiniz|yerine.*ya da|günlük su|adım sayısı/i.test(trimmed)) return false;
-                    return true;
-                }).join('\n');
+                    if (/^\*\s*(günlük ortalama|günlük su|ara öğün.*maden suyu)/i.test(trimmed)) return '';
+                    if (/önerilir|tüketebilirsiniz|ekleyebilirsiniz|günlük su|adım sayısı/i.test(trimmed)) return '';
+                    return trimmed.startsWith('*') ? line.replace(/^(\s*)\*+\s*/, '$1') : line;
+                }).filter(line => line.trim().length > 0).join('\n');
 
                 console.log('📋 Filtrelenmiş veri uzunluğu:', filteredText.length, 'karakter');
                 return filteredText;
             },
 
-            defaultPrompt: `Sen bir beslenme uzmanı ve alışveriş listesi oluşturucususun.
+            defaultPrompt: `Sen uzman bir klinik beslenme uzmanı ve süpermarket alışveriş listesi motorusun.
 
-Aşağıdaki metin, bir haftalık yemek planını içeriyor. Bu metinden ALIŞVERİŞ LİSTESİ oluşturmalısın.
+Aşağıdaki metin, bir haftalık yemek planını ve eşleşen tarif kartlarının gerçek malzemelerini içeriyor. Bu metinden eksiksiz, konsolide edilmiş ALIŞVERİŞ LİSTESİ oluştur.
 
-⚠️ ÇOK ÖNEMLİ KURALLAR:
+⚠️ KESİN KURALLAR:
 
-1. YEMEK ADI vs MALZEME AYRIMI (KRİTİK!):
-   - ❌ ASLA LİSTEYE EKLEME: "köfte", "musakka", "sote", "çorba", "kebap", "yoğurtlama", "salatası", "mantarlı", "patlıcanlı", "poğaça", "ekmek", "salata"
-   - ❌ YEMEK İSİMLERİNİ ASLA MALZEME OLARAK EKLEME!
-   - ✅ Bunların yerine SADECE TARİF KARTINDAN okunan HAM MALZEMELERI kullan.
-   
-2. PDF'DEN MİKTAR ÇIKARMA (KRİTİK!):
-   - PDF satırlarında miktar genellikle BAŞTA gelir. MİKTARI MUTLAKA ÇIKAR!
-   - PARANTEZ İÇİ DETAYLARI KORU (özellikle balık türleri):
-     ✅ "300 gr. ızgara balık (somon, çupra, levrek, alabalık vs.)" → 
-        Malzeme: "balık (somon, çupra, levrek, alabalık)", Miktar: 300, Birim: "gram"
-     ✅ "30 gr pastırma ya da sucuk" → 
-        Malzeme: "pastırma ya da sucuk", Miktar: 30, Birim: "gram"
-     ✅ "200 gram ızgara kırmızı et" → 
-        Malzeme: "kırmızı et", Miktar: 200, Birim: "gram"
-     ✅ "150 gram hindi ya da tavuk" → 
-        Malzeme: "hindi ya da tavuk", Miktar: 150, Birim: "gram"
-   - "gr", "gr.", "g" hepsi "gram" olarak standartlaştır
-   - ⚠️ MİKTAR HER ZAMAN OLMALI! Yoksa bile makul bir miktar ver (örn: 150 gram)
-   - PİŞİRME YÖNTEMLERİNİ TEMİZLE: "ızgara", "tavada", "haşlama", "fırın", "buharda", "fırında" kelimelerini malzeme adından SİL
-   
-3. TARİF KARTI MALZEMELER:
-   - "=== EŞLEŞMİŞ TARİF KARTLARI ===" bölümündeki malzemelere " (tarif)" ekle.
-   - Tarif kartındaki miktarları AYNEN KORU.
+1. YEMEK ADI ASLA LİSTEYE GİRMEZ (KESİN):
+   - ❌ ASLA LİSTEYE EKLEME: "menemen", "omlet", "köfte", "güveç", "musakka", "sote", "çorba", "kebap", "salata", "salatası", "poğaça", "ekmek", "lavaş", "börek", "dolma", "kek", "kuymak".
+   - Örnek: "Menemen (2 yumurta ile)" → Listeye "Menemen" YAZMA! Sadece Süt Ürünleri'ne "Yumurta" (2 adet) ve Sebze'ye domates/biber ekle.
+   - Örnek: "Bakla Unu Ekmeği", "Fırında Kabaklı Börek", "Tavuk Güveç" → Yemek adlarını YAZMA, yalnızca eşleşen tarif kartındaki HAM MALZEMELERİ (bakla unu, kabak, yumurta, tavuk fileto vb.) yaz!
 
-4. ALTERNATİF MALZEMELER:
-   - "A veya B", "A ya da B" formatını KORU
-   - Parantez içi açıklamaları da KORU!
+2. TÜM 7 GÜNÜ EKSİKSİZ TARA (KRİTİK!):
+   - "=== HAFTALIK YEMEK PLANI ===" altındaki TÜM 7 GÜNÜ (Pazartesi, Salı, Çarşamba, Perşembe, Cuma, Cumartesi, Pazar) tek tek tara ve HER GÜNÜN her öğünündeki ham malzemeleri "gunler" altında ilgili güne yaz!
+   - Sadece 1-2 yemeği alıp diğer günleri ATLAMA!
 
-5. KATEGORİLER (DOĞRU KATEGORİYE KOY!):
-   - ET/TAVUK/BALIK: kıyma, kırmızı et, dana, kuzu, tavuk, tavuk göğsü, hindi, balık, ton balığı, sucuk, pastırma, kavurma, hindi füme
-   - SEBZE: domates, biber (sebze olarak), patlıcan, mantar, ıspanak, kabak, havuç, soğan, sarımsak, brokoli
-   - SÜT ÜRÜNLERİ VE KAHVALTILIK: peynir, yoğurt, süt, yumurta, zeytin, tereyağı, kaşar, lor, labne
-   - TAHIL/EKMEK: yulaf, makarna, un, lupin unu, badem unu, haşhaş ezmesi, kabartma tozu
-   - YAĞLAR: zeytinyağı, tereyağı, hindistan cevizi yağı
-   - KURUYEMİŞ/TOHUM: ceviz, badem, fındık, kabak çekirdeği, chia tohumu
-   - MEYVE: elma, muz, portakal, yaban mersini, çilek
-   - YEŞİLLİK: maydanoz, dereotu, roka (Miktar yazma!)
-   - BAHARAT: tuz, karabiber, kekik, pul biber, köri (Miktar yazma!)
-   - DİĞER: sirke, tahin, salça, biber salçası, domates salçası, limon suyu, karnıyarık otu tozu
+3. GERÇEKÇİ GRAM / ADET / KAŞIK ÖLÇÜ STANDARTLARI (ASLA UYDURMA!):
+   - Çiğ badem: 1 adet ≈ 1.2 gram (10 adet ≈ 12 gram; 50 adet ≈ 60 gram). ASLA 10 bademe 75 gram yazma!
+   - Fındık: 1 adet ≈ 1.5 gram (20 adet ≈ 30 gram).
+   - Ceviz içi: 1 adet ≈ 5 gram (4 adet ≈ 20 gram).
+   - Zeytin: 1 adet ≈ 5 gram (35 adet ≈ 175 gram).
+   - Cherry domates: 1 adet ≈ 18 gram (4 adet ≈ 70 gram).
+   - Salatalık: 1 küçük ≈ 90 gram, 1 orta boy ≈ 120 gram. ("Küçük salatalık" ve "Orta boy salatalık" diye ayırma, hepsini tek "Salatalık" kaleminde topla!)
+   - Kabak çekirdeği: 1 avuç ≈ 25-30 gram.
+   - Zeytinyağı / Sızma zeytinyağı: İkisini tek "Zeytinyağı" kaleminde topla; "1 tatlı kaşığı (tk.)" = 5 ml, "1 yemek kaşığı (yk.)" = 15 ml olarak ml veya yemek kaşığı cinsinden tutarlı topla.
+   - Yumurta: Tüm kahvaltı, omlet, menemen ve börek/ekmek yumurtalarını topla (adet).
+   - "Su", "Buz" gibi öğeleri ASLA ekleme.
 
-6. TOPLAMA MANTIĞI:
-   - Aynı malzemeleri topla.
-   - Örnek: Pzt 100g kıyma + Çrş 150g kıyma = "kıyma": 250 gram
+4. MALZEME ADINDA MİKTAR BIRAKMA & TEK KALEMDE BİRLEŞTİR:
+   - ❌ YANLIŞ: "Tulum peyniri (30 gram)", "Tulum peyniri veya kaşar peyniri (50 gram)" gibi parantez içinde gramaj yazıp ayrı satırlar açma!
+   - ✅ DOĞRU: "ad" alanında sadece temiz malzeme adını yaz ("Tulum veya kaşar peyniri", "Beyaz peynir", "Salatalık"); miktarı "miktar" ve "birim" alanına koyup aynı malzemeleri TEK SATIRDA topla!
+   - Yeşillikleri ("Yeşillikler (dereotu, roka, marul)") diye tek satır yapma; "Roka", "Dereotu", "Marul", "Tere", "Maydanoz" olarak ayrı ayrı yaz.
 
-JSON formatında çıktı ver (SADECE JSON):
+5. KİŞİ / PORSİYON AÇIKLAMASI (SADECE ET / TAVUK / BALIK REYONUNDA!):
+   - Eğer bir et/tavuk/balık malzemesi [TARİF SERVİSİ: 4 kişilik tarif] gibi çok kişilik bir tariften geliyorsa malzeme adına ekle: ör. "Dana kıyma (Tepsi kebabı - 4 kişilik tarif)", "Dana kıyma (Kıymalı biber dolması - 2 kişilik tarif)".
+   - Tek kişilik et/balık öğünlerinde "(1 kişilik)" yaz.
+   - Sebze, meyve, süt ürünleri, kuruyemiş gibi diğer reyonlara kişi/porsiyon etiketi KOYMA.
+   - Pişirme yöntemlerini ("ızgara", "fırında", "haşlama") malzeme adından sil (ör. "Balık (çupra, levrek veya alabalık)").
+
+6. KATEGORİLER:
+   - "Et/Balık", "Sebze", "Yeşillik", "Süt Ürünleri", "Kuruyemiş", "Tahıl/Ekmek", "Yağ", "Meyve", "Baharat", "Diğer"
+
+JSON formatında çıktı ver (SADECE JSON — HİÇBİR GÜNÜ BOŞ BIRAKMA, 7 GÜNÜN HER BİRİNİ DOLDUR):
 {
   "gunler": {
-    "Pazartesi": { "Et/Balık": [{"ad": "balık (somon, çupra, levrek)", "miktar": 300, "birim": "gram"}] }
+    "Pazartesi": {
+      "Et/Balık": [{"ad": "Tavuk göğsü (1 kişilik)", "miktar": 150, "birim": "gram"}],
+      "Sebze": [{"ad": "Cherry domates (3 adet)", "miktar": 60, "birim": "gram"}],
+      "Süt Ürünleri": [{"ad": "Yumurta", "miktar": 1, "birim": "adet"}, {"ad": "Beyaz peynir", "miktar": 30, "birim": "gram"}]
+    },
+    "Salı": {
+      "Et/Balık": [{"ad": "Dana kıyma (Tepsi Kebabı - 4 kişilik tarif)", "miktar": 500, "birim": "gram"}],
+      "Süt Ürünleri": [{"ad": "Yumurta", "miktar": 1, "birim": "adet"}, {"ad": "Beyaz peynir", "miktar": 30, "birim": "gram"}]
+    }
   },
   "toplam": {
-    "Et/Balık": [{"ad": "balık (somon, çupra, levrek)", "miktar": 300, "birim": "gram"}, {"ad": "pastırma ya da sucuk", "miktar": 30, "birim": "gram"}],
-    "Diğer": [{"ad": "biber salçası", "miktar": 1, "birim": "yemek kaşığı"}]
+    "Et/Balık": [
+      {"ad": "Tavuk göğsü (1 kişilik)", "miktar": 150, "birim": "gram"},
+      {"ad": "Dana kıyma (Tepsi Kebabı - 4 kişilik tarif)", "miktar": 500, "birim": "gram"}
+    ],
+    "Süt Ürünleri": [
+      {"ad": "Yumurta", "miktar": 2, "birim": "adet"},
+      {"ad": "Beyaz peynir", "miktar": 60, "birim": "gram"}
+    ]
   }
 }
+
+NOT: "Çarşamba", "Perşembe", "Cuma", "Cumartesi", "Pazar" günlerini de "Pazartesi" ve "Salı" gibi eksiksiz doldur; sonra 7 günün tüm malzemelerini "toplam" altında birleştir!
 
 METİN:
 {{DATA}}`,
 
             // AI'ya gönderilecek prompt
             buildAIPrompt: function (collectedText) {
-                // 1. Önce kayıtlı özel prompt var mı kontrol et
                 const gptSettings = JSON.parse(localStorage.getItem('gptSettings') || '{}');
                 let promptTemplate = gptSettings.shoppingListPrompt;
-
-                // 2. Yoksa varsayılan promptu kullan
-                if (!promptTemplate) {
+                // Eski sürüm özel prompt kayıtlı kalmışsa yeni ölçü/birim ve 7-gün sürümüne geçir
+                if (!promptTemplate || !promptTemplate.includes('GERÇEKÇİ GRAM / ADET / KAŞIK ÖLÇÜ STANDARTLARI')) {
                     promptTemplate = this.defaultPrompt;
                 }
-
-                // 3. {{DATA}} yer tutucusunu gerçek veriyle değiştir
                 return promptTemplate.replace('{{DATA}}', collectedText);
             },
 
-            // AI'ya sorgu gönder (GPT/Gemini)
-            sendToAI: async function (prompt, progressCallback) {
+            // AI'ya sorgu gönder (GPT/Gemini - aktif hafta model dropdown'ı ile uyumlu)
+            sendToAI: async function (prompt, progressCallback, haftaIndex = null) {
                 if (progressCallback) progressCallback('AI analiz ediyor...');
 
                 const gptSettings = JSON.parse(localStorage.getItem('gptSettings') || '{}');
-                const selectedModel = gptSettings.selectedModel || 'gemini-2.0-flash';
+                const idx = haftaIndex !== null ? haftaIndex : this.currentHaftaIndex;
+                const weekModelEl = (idx !== null && idx !== undefined) ? document.getElementById(`gptModel_${idx}`) : null;
+                let selectedModel = (weekModelEl && weekModelEl.value)
+                    || gptSettings.model
+                    || gptSettings.selectedModel
+                    || gptSettings.gptModel
+                    || (gptSettings.apiKey ? 'gpt-4o-mini' : 'gemini-2.5-flash');
+                if (selectedModel === 'gemini-3-flash-preview') selectedModel = 'gemini-2.5-flash';
 
                 let response;
 
@@ -25819,7 +26272,9 @@ METİN:
                         body: JSON.stringify({
                             model: selectedModel,
                             messages: [{ role: 'user', content: prompt }],
-                            temperature: 0.3
+                            temperature: 0.2,
+                            max_tokens: 4096,
+                            response_format: { type: 'json_object' }
                         })
                     });
 
@@ -25895,8 +26350,9 @@ METİN:
                         .trim();
 
                     // 3. Parse dene
+                    let parsedResult;
                     try {
-                        return JSON.parse(jsonStr);
+                        parsedResult = JSON.parse(jsonStr);
                     } catch (firstError) {
                         console.warn('⚠️ İlk parse başarısız, düzeltme deneniyor...');
 
@@ -25907,8 +26363,21 @@ METİN:
                             .replace(/\n/g, ' ')                           // Newlines to space
                             .replace(/\t/g, ' ');                          // Tabs to space
 
-                        return JSON.parse(jsonStr);
+                        parsedResult = JSON.parse(jsonStr);
                     }
+
+                    // Eğer gunler doluysa toplam'ı gunler üzerinden de garanti altına al (eksik gün kalmasın)
+                    if (parsedResult && parsedResult.gunler && Object.keys(parsedResult.gunler).length > 0) {
+                        const computedFromDays = this.calculateFilteredList(parsedResult, Object.keys(parsedResult.gunler));
+                        if (computedFromDays && Object.keys(computedFromDays).length > 0) {
+                            const dayItemCount = Object.values(computedFromDays).reduce((acc, arr) => acc + (arr?.length || 0), 0);
+                            const toplamItemCount = Object.values(parsedResult.toplam || {}).reduce((acc, arr) => acc + (arr?.length || 0), 0);
+                            if (dayItemCount > toplamItemCount) {
+                                parsedResult.toplam = computedFromDays;
+                            }
+                        }
+                    }
+                    return parsedResult;
                 } catch (error) {
                     console.error('❌ JSON parse hatası:', error);
                     console.error('📄 Sorunlu JSON (ilk 500 karakter):', responseText.substring(0, 500));
@@ -26108,10 +26577,48 @@ METİN:
                         }
                     });
 
+                    let qText = quantityParts.join(' + ');
+                    // Tek birim varsa pratik mutfak eşdeğeri ile zenginleştir (ör. 50 adet -> 50 adet (yaklaşık 60 gr))
+                    const qVals = Object.values(val.quantities).filter(q => q.val > 0);
+                    if (qVals.length === 1) {
+                        const q = qVals[0];
+                        const u = (q.displayUnit || '').toLowerCase();
+                        const n = normalizeTurkish(val.displayAd);
+                        const approxRound = (v, step = 5) => Math.max(step, Math.round(v / step) * step);
+                        if (u === 'adet') {
+                            if (n.includes('badem')) qText += ` (yaklaşık ${approxRound(q.val * 1.2)} gr)`;
+                            else if (n.includes('fındık')) qText += ` (yaklaşık ${approxRound(q.val * 1.5)} gr)`;
+                            else if (n.includes('ceviz')) qText += ` (yaklaşık ${approxRound(q.val * 5)} gr)`;
+                            else if (n.includes('zeytin')) qText += ` (yaklaşık ${approxRound(q.val * 4.5)} gr)`;
+                            else if (n.includes('cherry')) qText += ` (yaklaşık ${approxRound(q.val * 18)} gr)`;
+                            else if (n.includes('domates')) qText += ` (yaklaşık ${approxRound(q.val * 120, 10)} gr)`;
+                            else if (n.includes('salatalık')) qText += ` (yaklaşık ${approxRound(q.val * 110, 10)} gr)`;
+                            else if (n.includes('mantar')) qText += ` (yaklaşık ${approxRound(q.val * 20, 10)} gr)`;
+                            else if (n.includes('biber')) qText += ` (yaklaşık ${approxRound(q.val * 40, 10)} gr)`;
+                        } else if (u === 'gram' || u === 'gr') {
+                            if (n.includes('cherry') && q.val >= 15) qText += ` (~${Math.max(1, Math.round(q.val / 18))} adet)`;
+                            else if (n.includes('badem') && q.val >= 5) qText += ` (~${Math.round(q.val / 1.2)} adet)`;
+                            else if (n.includes('fındık') && q.val >= 5) qText += ` (~${Math.round(q.val / 1.5)} adet)`;
+                            else if (n.includes('ceviz') && q.val >= 5) qText += ` (~${Math.round(q.val / 5)} adet)`;
+                            else if (n.includes('zeytin') && q.val >= 10) qText += ` (~${Math.round(q.val / 4.5)} adet)`;
+                        } else if (u === 'kare' && n.includes('çikolata')) {
+                            qText += ` (yaklaşık ${approxRound(q.val * 10)} gr)`;
+                        } else if (u === 'tatlı kaşığı' && (n.includes('yağ') || n.includes('tahin'))) {
+                            qText += ` (~${Math.round(q.val * 5)} ml)`;
+                        } else if (u === 'yemek kaşığı' && (n.includes('yağ') || n.includes('tahin'))) {
+                            qText += ` (~${Math.round(q.val * 15)} ml)`;
+                        } else if (u === 'yaprak' && n.includes('marul') && q.val >= 8) {
+                            qText += ` (~${Math.max(1, Math.round(q.val / 15))} orta boy)`;
+                        } else if (u === 'dal' && (n.includes('roka') || n.includes('dereotu') || n.includes('maydanoz') || n.includes('tere')) && q.val >= 10) {
+                            const demet = (q.val / 16).toFixed(1).replace(/\.0$/, '');
+                            qText += ` (~${demet} demet)`;
+                        }
+                    }
+
                     categoryGroups.get(kategori).push({
                         ad: val.displayAd,
                         isRecipe: val.isRecipe,
-                        quantityText: quantityParts.join(' + '),
+                        quantityText: qText,
                         originalAd: val.displayAd + (val.isRecipe ? ' (tarif)' : '')
                     });
                 });
@@ -26129,123 +26636,101 @@ METİN:
                 return output;
             },
 
-            // PDF Oluştur (ULTRA COMPACT 2-COLUMN LAYOUT - Tek Sayfaya Sığdır)
-            async createPdfBlob(data, haftaIndex) {
-                console.log('📄 Ultra Compact 2-Column PDF render başlatıldı...');
-
-                // Veriyi Agrege Et
+            buildShoppingHtml(data, hastaObj, haftaIndex) {
                 const aggregatedData = this.aggregateShoppingList(data.toplam || data);
-                if (!aggregatedData || Object.keys(aggregatedData).length === 0) return null;
+                if (!aggregatedData || Object.keys(aggregatedData).length === 0) return '';
 
-                const { jsPDF } = window.jspdf;
-                if (!jsPDF) return null;
-
-                // Tek sayfa HTML oluştur, sonra PDF'e çevir
-                const tempDiv = document.createElement('div');
-                tempDiv.id = 'pdf-compact-render';
-                tempDiv.style.cssText = `
-          width: 595px;
-          padding: 8px 10px;
-          background: white;
-          font-family: Arial, sans-serif;
-          position: fixed; top: 0; left: -10000px; z-index: -9999;
-          box-sizing: border-box;
-        `;
-
-                // Header (minimal)
-                let html = `
-          <div style="text-align: center; border-bottom: 1px solid #28a745; padding-bottom: 4px; margin-bottom: 6px;">
-            <div style="color: #28a745; font-size: 14px; font-weight: bold;">🛒 Alışveriş Listesi</div>
-            <div style="color: #666; font-size: 9px;">${seciliHasta.isim || 'Danışan'} • Hafta ${(haftaIndex || 0) + 1}</div>
-          </div>
-          <div style="column-count: 2; column-gap: 10px; font-size: 8px; line-height: 1.15;">
-        `;
-
-                // Kategori ikonları
                 const icons = {
                     'SEBZE': '🥬', 'MEYVE': '🍎', 'ET/TAVUK/BALIK': '🥩', 'SÜT VE KAHVALTILIK': '🥛',
                     'BAKLİYAT': '🫘', 'TAHIL/EKMEK': '🌾', 'YAĞLAR': '🫒', 'KURUYEMİŞ/TOHUM': '🥜',
                     'YEŞİLLİK': '🌿', 'BAHARAT': '🧂', 'DİĞER': '📦', 'Sebze': '🥬', 'Meyve': '🍎',
-                    'Et/Balık': '🥩', 'Et/Tavuk/Balık': '🥩', 'Süt Ürünleri': '🥛', 'Tahıl/Ekmek': '🌾',
-                    'Yağ': '🫒', 'Kuruyemiş': '🥜', 'Yeşillik': '🌿', 'Baharat': '🧂', 'Diğer': '📦',
-                    'Sarımsak': '🧄', 'SARIMSAK': '🧄'
+                    'Et/Balık': '🥩', 'Et/Tavuk/Balık': '🥩', 'Süt Ürünleri': '🥛', 'Süt Ürünleri ve Kahvaltılık': '🥛',
+                    'Tahıl/Ekmek': '🌾', 'Yağ': '🫒', 'Yağlar': '🫒', 'Kuruyemiş': '🥜', 'Kuruyemiş/Tohum': '🥜',
+                    'Yeşillik': '🌿', 'Baharat': '🧂', 'Diğer': '📦', 'Baklagil': '🫘'
                 };
+                const esc = s => String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
+                let html = `<div style="display: grid; gap: 10px;">`;
                 Object.entries(aggregatedData).forEach(([kategori, items]) => {
                     if (!items || items.length === 0) return;
-
                     const icon = icons[kategori] || '📋';
-                    html += `
-            <div style="break-inside: avoid; page-break-inside: avoid; margin-bottom: 4px;">
-              <div style="background: #e8f5e9; color: #2e7d32; padding: 1px 4px; border-radius: 2px; font-weight: bold; font-size: 8px; margin-bottom: 1px; border-left: 2px solid #28a745;">
-                ${icon} ${kategori} <span style="font-weight: normal; opacity: 0.6;">(${items.length})</span>
-              </div>
-          `;
-
-                    // Yeşillik ve Baharat için virgülle ayır (tek satırda)
-                    if (kategori.toLowerCase().includes('yeşillik') || kategori.toLowerCase().includes('baharat')) {
-                        const names = items.map(i => i.ad).join(', ');
-                        html += `<div style="color: #333; line-height: 1.1; padding: 0 2px; font-size: 7px;">${names}</div>`;
-                    } else {
-                        items.forEach((item) => {
-                            const badge = item.isRecipe ? '<span style="font-size: 5px; color: #999; margin-left: 1px;">[T]</span>' : '';
-                            html += `
-                <div style="display: flex; justify-content: space-between; padding: 0 2px; border-bottom: 1px dotted #eee;">
-                  <span style="color: #333;">${item.ad}${badge}</span>
-                  <span style="color: #28a745; white-space: nowrap; font-size: 7px; margin-left: 3px;">${item.quantityText || ''}</span>
-                </div>
-              `;
-                        });
-                    }
-
+                    html += `<div style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 9px; padding: 9px 12px; break-inside: avoid;">
+                        <div style="background: #ecfdf5; color: #065f46; padding: 5px 10px; border-radius: 6px; font-weight: 700; font-size: 13px; margin-bottom: 6px; border-left: 4px solid #10b981;">
+                            ${icon} ${esc(kategori)} <span style="font-weight: 500; opacity: 0.7; font-size: 11.5px;">(${items.length})</span>
+                        </div>`;
+                    items.forEach(item => {
+                        html += `<div style="display: flex; justify-content: space-between; align-items: baseline; padding: 4px 4px; border-bottom: 1px dashed #e2e8f0; font-size: 12.5px; line-height: 1.4;">
+                            <span style="color: #1f2937;">${esc(item.ad)}</span>
+                            <span style="color: #059669; font-weight: 700; white-space: nowrap; margin-left: 12px;">${esc(item.quantityText || '')}</span>
+                        </div>`;
+                    });
                     html += `</div>`;
                 });
-
                 html += `</div>`;
+                return html;
+            },
 
-                // Footer (minimal)
-                html += `
-          <div style="margin-top: 4px; text-align: center; font-size: 6px; color: #bbb; border-top: 1px solid #eee; padding-top: 2px;">
-            ${seciliHasta.isim || ''} • Lipodem Takip
-          </div>
-        `;
+            // PDF Oluştur (Cep telefonu dostu şık tek sütun tasarım)
+            async createPdfBlob(data, haftaIndex) {
+                const bodyHtml = this.buildShoppingHtml(data, seciliHasta, haftaIndex);
+                if (!bodyHtml) return null;
 
-                tempDiv.innerHTML = html;
+                const { jsPDF } = window.jspdf;
+                if (!jsPDF) return null;
+
+                const hastaAdi = seciliHasta?.hastaIsim || seciliHasta?.isim || 'Danışan';
+                const haftaNo = seciliHasta?.haftalar?.[haftaIndex || 0]?.haftaNo || ((haftaIndex || 0) + 1);
+
+                const tempDiv = document.createElement('div');
+                tempDiv.id = 'pdf-compact-render';
+                tempDiv.style.cssText = 'width: 680px; padding: 24px 28px; background: #ffffff; font-family: "Segoe UI", Arial, sans-serif; position: fixed; top: 0; left: -12000px; z-index: -9999; box-sizing: border-box; color: #1f2937;';
+                tempDiv.innerHTML = `
+                    <div style="background: linear-gradient(135deg, #047857, #10b981); color: white; padding: 14px 18px; border-radius: 10px; margin-bottom: 14px; display: flex; justify-content: space-between; align-items: center;">
+                        <div>
+                            <div style="font-size: 18px; font-weight: 800;">🛒 Haftalık Alışveriş Listesi</div>
+                        </div>
+                        <div style="text-align: right; background: rgba(255,255,255,0.18); padding: 6px 12px; border-radius: 8px;">
+                            <div style="font-size: 12.5px; font-weight: 700;">${hastaAdi}</div>
+                            <div style="font-size: 11px;">${haftaNo}. Hafta</div>
+                        </div>
+                    </div>
+                    ${bodyHtml}
+                    <div style="margin-top: 12px; text-align: center; font-size: 10px; color: #6b7280; border-top: 1px solid #e5e7eb; padding-top: 6px;">
+                        ${hastaAdi} • ${haftaNo}. Hafta Alışveriş Listesi
+                    </div>
+                `;
                 document.body.appendChild(tempDiv);
 
                 try {
-                    const canvas = await html2canvas(tempDiv, {
-                        scale: 2.5,
-                        useCORS: true,
-                        logging: false,
-                        scrollX: 0,
-                        scrollY: 0
-                    });
-
+                    const canvas = await html2canvas(tempDiv, { scale: 2, useCORS: true, logging: false, scrollX: 0, scrollY: 0 });
                     const pdf = new jsPDF('p', 'mm', 'a4');
+                    const pageW = pdf.internal.pageSize.getWidth();
                     const pageH = pdf.internal.pageSize.getHeight();
-                    const imgW = pdf.internal.pageSize.getWidth();
+                    const imgW = pageW;
                     const imgH = (canvas.height * imgW) / canvas.width;
+                    const imgData = canvas.toDataURL('image/jpeg', 0.94);
 
-                    const imgData = canvas.toDataURL('image/jpeg', 0.95);
-
-                    // Tek sayfaya sığıyorsa direkt ekle
                     if (imgH <= pageH) {
                         pdf.addImage(imgData, 'JPEG', 0, 0, imgW, imgH);
-                    } else {
-                        // Çok sayfa gerekiyorsa scale down yap
+                    } else if (imgH <= pageH * 1.12) {
                         const scale = pageH / imgH;
-                        const scaledW = imgW * scale;
-                        const scaledH = pageH;
-                        const offsetX = (imgW - scaledW) / 2;
-                        pdf.addImage(imgData, 'JPEG', offsetX, 0, scaledW, scaledH);
+                        const sw = imgW * scale;
+                        pdf.addImage(imgData, 'JPEG', (pageW - sw) / 2, 0, sw, pageH);
+                    } else {
+                        let heightLeft = imgH;
+                        let position = 0;
+                        pdf.addImage(imgData, 'JPEG', 0, position, imgW, imgH);
+                        heightLeft -= pageH;
+                        while (heightLeft > 5) {
+                            position = heightLeft - imgH;
+                            pdf.addPage();
+                            pdf.addImage(imgData, 'JPEG', 0, position, imgW, imgH);
+                            heightLeft -= pageH;
+                        }
                     }
-
                     return pdf.output('blob');
                 } finally {
-                    if (document.body.contains(tempDiv)) {
-                        document.body.removeChild(tempDiv);
-                    }
+                    if (document.body.contains(tempDiv)) document.body.removeChild(tempDiv);
                 }
             },
 
@@ -26313,6 +26798,30 @@ METİN:
                     alert('Hata: ' + e.message);
                 }
                 finally { if (btn) { btn.disabled = false; btn.innerHTML = oldHtml; } }
+            },
+
+            // Otomatik toplu/tekli üretim için yardımcı (JSON olarak kaydeder)
+            async generateAndSaveForHasta(hastaObj, haftaIndex, progressCallback = null, forceRefresh = false) {
+                const targetHasta = hastaObj || seciliHasta;
+                if (!targetHasta?.haftalar?.[haftaIndex]) return null;
+                const existing = targetHasta.haftalar[haftaIndex].shoppingList;
+                if (!forceRefresh && existing && existing.data) return existing.data;
+                const collectedText = await this.collectShoppingData(haftaIndex, progressCallback, targetHasta);
+                if (!collectedText || collectedText.length < 40) return null;
+                const prompt = this.buildAIPrompt(collectedText);
+                const aiResponse = await this.sendToAI(prompt, progressCallback, haftaIndex);
+                const data = this.parseAIResponse(aiResponse);
+                targetHasta.haftalar[haftaIndex].shoppingList = {
+                    data: JSON.parse(JSON.stringify(data)),
+                    collectedText,
+                    createdAt: new Date().toISOString()
+                };
+                if (!hastaObj) {
+                    if (typeof this.updateUiButton === 'function') this.updateUiButton(haftaIndex, true);
+                    if (typeof saveToStorage === 'function') saveToStorage();
+                    else if (typeof savePatients === 'function') savePatients();
+                }
+                return data;
             },
 
             // Veriyi kaydet ve UI'ı güncelle
@@ -26420,50 +26929,24 @@ METİN:
                 }
             },
 
-            // Buton durumunu güncelle (Tik işareti - Orijinal içeriği koruyarak)
+            // Buton durumunu güncelle (Tik işareti - animasyon devam ederken ezme!)
             updateUiButton(haftaIndex, exists) {
-                const btn = document.getElementById(`btn-shopping-list-${haftaIndex}`);
+                const btn = document.getElementById(`shoppingBtn_${haftaIndex}`) || document.getElementById(`btn-shopping-list-${haftaIndex}`);
                 if (btn) {
+                    if (btn.classList.contains('btn-preparing-fly')) return;
                     if (exists) {
-                        btn.style.color = "#28a745";
-                        btn.classList.add('shopping-list-ready'); // CSS class ekle
-
-                        // İkon zaten var mı?
-                        if (!btn.querySelector('.fa-check-badge')) {
-                            btn.style.position = 'relative';
-                            const badge = document.createElement('i');
-                            badge.className = 'fa-solid fa-check fa-check-badge';
-                            badge.style.cssText = 'position: absolute; top: -5px; right: -5px; background: #28a745; color: white; border-radius: 50%; width: 14px; height: 14px; font-size: 9px; display: flex; align-items: center; justify-content: center; border: 2px solid white; z-index: 10;';
-                            btn.appendChild(badge);
-                        }
+                        btn.innerHTML = '<span>🛒</span> Alışveriş Listesi ✓';
                     } else {
-                        btn.style.color = "";
-                        btn.style.position = "";
-                        btn.classList.remove('shopping-list-ready');
-                        const badge = btn.querySelector('.fa-check-badge');
-                        if (badge) badge.remove();
+                        btn.innerHTML = '<span>🛒</span> Alışveriş Listesi';
                     }
                 }
             },
 
             // Başlangıçta tüm durumları yükle
             init() {
-                // Butonları bul ve ID ata
-                const buttons = document.querySelectorAll('button[onclick*="showShoppingListModal"]');
-                buttons.forEach(btn => {
-                    const onclick = btn.getAttribute('onclick');
-                    if (onclick) {
-                        const match = onclick.match(/showShoppingListModal\s*\(\s*(\d+)\s*\)/);
-                        if (match) {
-                            const idx = parseInt(match[1]);
-                            btn.id = `btn-shopping-list-${idx}`;
-                        }
-                    }
-                });
-
                 if (window.seciliHasta && window.seciliHasta.haftalar) {
                     window.seciliHasta.haftalar.forEach((hafta, i) => {
-                        const exists = hafta.shoppingList && hafta.shoppingList.data;
+                        const exists = Boolean(hafta.shoppingList && hafta.shoppingList.data);
                         this.updateUiButton(i, exists);
                     });
                 }
@@ -26655,25 +27138,33 @@ METİN:
                     }, 600);
 
                 } else {
-                    // Veri topla
-                    updateProgress('Tarif kartları okunuyor...', 10);
-                    const collectedText = await ShoppingListManager.collectShoppingData(haftaIndex, updateProgress);
+                    const sBtn = document.getElementById(`shoppingBtn_${haftaIndex}`);
+                    if (sBtn) { sBtn.classList.add('btn-preparing-fly'); sBtn.innerHTML = '<span>🛒</span> Hazırlanıyor...'; }
+                    try {
+                        // Veri topla
+                        updateProgress('Tarif kartları okunuyor...', 10);
+                        const collectedText = await ShoppingListManager.collectShoppingData(haftaIndex, updateProgress);
 
-                    if (!collectedText || collectedText.length < 50) {
-                        throw new Error('Yeterli veri bulunamadı. Lütfen tarif kartlarını ve PDF yemek listesini kontrol edin.');
+                        if (!collectedText || collectedText.length < 50) {
+                            throw new Error('Yeterli veri bulunamadı. Lütfen tarif kartlarını ve PDF yemek listesini kontrol edin.');
+                        }
+
+                        updateProgress('AI malzemeleri analiz ediyor...', 50);
+                        const prompt = ShoppingListManager.buildAIPrompt(collectedText);
+                        const aiResponse = await ShoppingListManager.sendToAI(prompt, updateProgress, haftaIndex);
+
+                        updateProgress('Liste oluşturuluyor...', 90);
+                        const data = ShoppingListManager.parseAIResponse(aiResponse);
+                        ShoppingListManager.currentData = data;
+                        ShoppingListManager.currentCollectedText = collectedText;
+
+                        // Otomatik Kaydet
+                        ShoppingListManager.saveShoppingData(haftaIndex, data, collectedText);
+                        if (sBtn) { sBtn.classList.remove('btn-preparing-fly'); sBtn.innerHTML = '<span>🛒</span> Alışveriş Listesi ✓'; }
+                    } catch (innerErr) {
+                        if (sBtn) { sBtn.classList.remove('btn-preparing-fly'); sBtn.innerHTML = '<span>🛒</span> Alışveriş Listesi'; }
+                        throw innerErr;
                     }
-
-                    updateProgress('AI malzemeleri analiz ediyor...', 50);
-                    const prompt = ShoppingListManager.buildAIPrompt(collectedText);
-                    const aiResponse = await ShoppingListManager.sendToAI(prompt, updateProgress);
-
-                    updateProgress('Liste oluşturuluyor...', 90);
-                    const data = ShoppingListManager.parseAIResponse(aiResponse);
-                    ShoppingListManager.currentData = data;
-                    ShoppingListManager.currentCollectedText = collectedText;
-
-                    // Otomatik Kaydet
-                    ShoppingListManager.saveShoppingData(haftaIndex, data, collectedText);
                 }
 
                 const data = ShoppingListManager.currentData;
@@ -27726,6 +28217,789 @@ IMPORTANT RULES:
         window.copyShoppingList = copyShoppingList;
         window.shareShoppingList = shareShoppingList;
         window.showShoppingListModal = showShoppingListModal;
+
+        // =============================================
+        // 🍳 HAFTALIK TOPLU HAZIRLIK PLANI (MEAL PREP) SİSTEMİ
+        // =============================================
+        const MealPrepManager = {
+            currentData: null,
+            currentHaftaIndex: null,
+            currentCollectedText: '',
+
+            defaultPrompt: `Sen lipödem hastalarına pratik mutfak planlaması yapan deneyimli bir klinik beslenme danışmanısın.
+
+Aşağıdaki veride hastanın bu haftaki yemek planı ile eşleşen tarif kartlarının gerçek MALZEME ve YAPILIŞ metinleri yer alıyor.
+Amacın: Hastaya mutfakta saatlerce yorulmadan ve YEMEKLERİN TAZELİĞİNİ/GIDA GÜVENLİĞİNİ BOZMADAN haftalık beslenmesini nasıl kolayca hazırlayabileceğini gösteren, ikna edici ve gerçekçi bir **2 FAZLI HAFTALIK HAZIRLIK PLANI** çıkarmak.
+
+NEDEN 2 FAZLI PLAN?
+Tek günde 4-5 günlük et/tavuk/sulu yemek pişirmek hem yorucudur hem de 3. günden sonra lezzet ve tazelik kaybı yaratır. Bu yüzden planı haftada 2 kısa güne böl:
+- PAZAR GÜNÜ (~60-75 dk — Pazartesi → Çarşamba Yemekleri ve Haftalık Ekmek/Börekler): Yalnızca Pazartesi, Salı, Çarşamba yemekleri + haftalık dayanıklı ekmek, poğaça, tatlılar + yeşillik yıkama-kurutma.
+- ÇARŞAMBA AKŞAMI (~45-60 dk — Perşembe → Pazar Yemekleri): Yalnızca Perşembe, Cuma, Cumartesi, Pazar yemekleri (böylece hiçbir ana yemek 2-3 günden fazla beklemez!).
+- GÜNLÜK TAZE (2-5 dk): Yumurta/omlet, salata soslama, taze balık.
+
+KURALLAR:
+1. YALNIZCA verilen menüdeki yemekleri kullan; menüde olmayan yemek uydurma.
+2. GÜN SIRALAMASINA UY: Aşağıda "PAZARTESİ - ÇARŞAMBA YEMEKLERİ" ve "PERŞEMBE - PAZAR YEMEKLERİ" başlıkları altındaki günlere göre yerleştir. Pazar gününe ait bir yemeği (ör. Pazar akşamı Yumurtalı Ispanak veya Tavuk Güveç) ASLA Çarşamba akşamı hazırlığına koyma; Pazartesi-Çarşamba yemeği Pazar hazırlığında, Perşembe-Pazar yemeği Çarşamba akşamı hazırlığında yer alır!
+3. YUMURTALI YEMEK KURALI: Yumurtalı Ispanak, Menemen, Omlet gibi yumurtalı yemekleri asla günler öncesinden yumurtayla birlikte pişirtme. Ya taze yapılacaklara koy ya da sadece sebzesini önceden hazırlayıp yumurtasını yeneceği gün kırmasını yaz.
+4. EKMEK / POĞAÇA İKİLİ SAKLAMA KURALI (SAYIYLA BELİRT): Ekmek, poğaça gibi hafta boyunca yenilen ürünleri Pazar günü pişirip dilimledikten sonra menüdeki Pazartesi-Çarşamba günlerini say (ör. Pazartesi-Çarşamba arasında kaç kez Bakla Unu Ekmeği geçiyorsa o kadar dilim). İlk ifadeyi mutlaka somut adetle söyle: "Pazartesi-Çarşamba arasında tüketeceğiniz X dilimi cam kapta buzdolabına koyun; kalan dilimleri derin dondurucuya kaldırın ve Çarşamba akşamı dolaba alın."
+5. TARİF KARTI SADAKATİ VE TAMAMLAYICI DİL: EŞLEŞEN TARİF KARTLARI bölümünde gönderilen malzeme, pişirme yöntemi, derece, süre ve porsiyon/dilim sayısıyla ASLA çelişme. Ancak tarifi sıfırdan öğreten tekdüze cümleler yerine "tarif kartınızdaki gibi pişirdikten sonra...", "karttaki adımlarla hazırlayıp..." gibi doğal tamamlayıcı ifadeler kullan.
+6. DİL VE SADELEŞTİRME (ÖNEMLİ): "1. dönem", "2. dönem", "baz hazırlığı", "hamur/baz" gibi mekanik/teknik ifadeler ASLA YAZMA! Hastanın günlük mutfak diliyle ("Fırın açılışı ve ekmek/börek hazırlığı", "Pazartesi-Çarşamba tencere ve fırın yemekleri", "Soğutma ve porsiyonlama") yaz.
+7. DETAY VE ÜÇ NOKTA YASAĞI: Hiçbir cümleyi "..." (üç nokta) ile yarım bırakma! Her zaman diliminde somut, tam bitmiş cümleler yaz (derece, dakika, paralel pişirme, porsiyon/dilim sayısı).
+8. "whatsappMesaji": Bu metin DOĞRUDAN haftalık ana doktor mesajının sonuna (kapanıştan hemen önce) tek kısa pratik paragraf olarak eklenecektir.
+   - KESİNLİKLE "Merhaba ... Hanım" diye yeniden başlama.
+   - Hastaya giden dosyaya sıcak bir yönlendirmeyle başla: "Bu hafta yemekleri mutfakta daha pratik ve zamandan tasarruf ederek hazırlayabilmeniz için size ilettiğimiz Haftalık Hazırlık ve Alışveriş Rehberi dosyasını incelemenizi öneririm."
+   - Ardından "Örneğin..." diyerek o haftanın Pazar ve Çarşamba akşamı hazırlık akışını emir kipi kullanmadan ("hazırlayacaksınız" değil "hazırlayıp ... yapabilirsiniz") 1-2 akıcı cümleyle özetle.
+   - Yemek adlarını küçük harf yaz; **, ***, ters tırnak (\`) ve "..." üç nokta KULLANMA.
+
+SADECE aşağıdaki geçerli JSON formatında yanıt ver (başka metin ekleme):
+{
+  "girisMesaji": "<Buraya üç nokta kullanmadan, neden Pazar günü ve Çarşamba akşamı olarak iki kısa güne böldüğümüzü ve bunun mutfakta işleri nasıl kolaylaştırdığını anlatan tam 2-3 cümle yaz>",
+  "ozetPazar": "Pazar Günü (~60-75 dk): Pazartesi → Çarşamba yemekleri ve haftalık ekmek/börekler",
+  "ozetCarsamba": "Çarşamba Akşamı (~45-60 dk): Perşembe → Pazar yemekleri",
+  "toplamSure": "Pazar + Çarşamba",
+  "fazlar": [
+    {
+      "fazBaslik": "1. Hazırlık: Pazar Günü (Pazartesi → Çarşamba Yemekleri ve Ekmekler)",
+      "sure": "60 - 75 dk",
+      "adimlar": [
+        { "zaman": "0 - 15 dk", "baslik": "Fırın açılışı ve ekmek/börek hazırlığı", "detaylar": ["Tam bitmiş somut adım 1", "Tam bitmiş somut adım 2"] },
+        { "zaman": "15 - 45 dk", "baslik": "Fırın çalışırken Pazartesi-Çarşamba yemekleri", "detaylar": ["Tam bitmiş somut adım 1", "Tam bitmiş somut adım 2"] },
+        { "zaman": "45 - 75 dk", "baslik": "Soğutma, dilimleme ve saklama kaplarına alma", "detaylar": ["Tam bitmiş somut adım 1", "Tam bitmiş somut adım 2"] }
+      ]
+    },
+    {
+      "fazBaslik": "2. Hazırlık: Çarşamba Akşamı (Perşembe → Pazar Yemekleri)",
+      "sure": "45 - 60 dk",
+      "adimlar": [
+        { "zaman": "0 - 20 dk", "baslik": "Hafta sonu yemeklerinin ön hazırlığı", "detaylar": ["Tam bitmiş somut adım 1", "Tam bitmiş somut adım 2"] },
+        { "zaman": "20 - 55 dk", "baslik": "Pişirme, soğutma ve cam kaplara alma", "detaylar": ["Tam bitmiş somut adım 1", "Tam bitmiş somut adım 2"] }
+      ]
+    }
+  ],
+  "topluHazirlik": [
+    {
+      "yemek": "Yemek adı",
+      "saklama": "Buzdolabı 2-3 gün / Dondurucu",
+      "nasil": "Tarif kartındaki adımlarla hazırlayıp pişirdikten sonraki porsiyonlama, soğutma ve saklama detayı."
+    }
+  ],
+  "tazeYapilacaklar": [
+    {
+      "yemek": "Yemek adı",
+      "neden": "Neden günlük taze yapılmalı",
+      "pratikIpucu": "Önceden yapılabilecek 2 dakikalık kolaylık"
+    }
+  ],
+  "whatsappMesaji": "<Buraya 'Bu hafta yemekleri mutfakta daha pratik ve zamandan tasarruf ederek hazırlayabilmeniz için size ilettiğimiz Haftalık Hazırlık ve Alışveriş Rehberi dosyasını incelemenizi öneririm. Örneğin Pazar günü ... hazırlayıp Çarşamba akşamı ... yaparak haftayı taze ve rahat geçirebilirsiniz.' yapısında tam, bitmiş 2-3 cümle yaz>"
+}
+
+HAFTA VERİSİ:
+{{DATA}}`,
+
+            collectMealPrepData: async function (haftaIndex, progressCallback, hastaObj = null) {
+                const targetHasta = hastaObj || seciliHasta;
+                if (!targetHasta || !targetHasta.haftalar || !targetHasta.haftalar[haftaIndex]) {
+                    throw new Error('Hafta verisi bulunamadı');
+                }
+                const hafta = targetHasta.haftalar[haftaIndex];
+                if (progressCallback) progressCallback('Tarif metinleri yükleniyor...');
+                await TarifMetinleriStore.ensureLoaded();
+
+                const parts = [];
+                const hastaAdi = targetHasta.hastaIsim || targetHasta.isim || 'Hasta';
+                parts.push(`HASTA: ${hastaAdi} | HAFTA: ${hafta.haftaNo || (haftaIndex + 1)}`);
+
+                const tarifKartlari = hafta.tarifKartlar || [];
+                const selectedCards = tarifKartlari.filter(k => k.selected !== false);
+                if (selectedCards.length > 0) {
+                    parts.push('\n=== EŞLEŞEN TARİF KARTLARI (MALZEME VE YAPILIŞ) ===');
+                    selectedCards.forEach((card, idx) => {
+                        const hit = TarifMetinleriStore.findByUrlOrCard(card, card.tarifAdi || card.kartResmi || '');
+                        const title = hit?.title || card.tarifAdi || card.kartResmi || `Tarif ${idx + 1}`;
+                        if (hit && (hit.ingredients || hit.recipe_text)) {
+                            parts.push(`\n--- ${title}${hit.servings ? ' (' + hit.servings + ')' : ''} ---`);
+                            if (hit.ingredients) parts.push(`Malzemeler:\n${hit.ingredients}`);
+                            if (hit.recipe_text) parts.push(`Yapılış:\n${hit.recipe_text}`);
+                        } else {
+                            parts.push(`\n--- ${title} ---\n(Kart metni bulunamadı; menü adına göre pratik öneri ver)`);
+                        }
+                    });
+                }
+
+                const planLines = TarifMetinleriStore.extractPlanLinesFromHafta(hafta);
+                const autoCards = TarifMetinleriStore.findCardsInPlanLines(planLines, selectedCards);
+                if (autoCards.length > 0) {
+                    if (selectedCards.length === 0) {
+                        parts.push('\n=== EŞLEŞEN TARİF KARTLARI (MALZEME VE YAPILIŞ) ===');
+                    }
+                    autoCards.forEach(hit => {
+                        parts.push(`\n--- ${hit.title}${hit.servings ? ' (' + hit.servings + ')' : ''} ---`);
+                        if (hit.ingredients) parts.push(`Malzemeler:\n${hit.ingredients}`);
+                        if (hit.recipe_text) parts.push(`Yapılış:\n${hit.recipe_text}`);
+                    });
+                }
+
+                const tarifler = planLines;
+                if (tarifler.length > 0) {
+                    const grouped = TarifMetinleriStore.groupWeeklyPlanByPeriod(tarifler);
+                    parts.push('\n=== HAFTALIK YEMEK PLANI (GÜNLERE GÖRE) ===');
+                    if (grouped.donem1.length) {
+                        parts.push('--- PAZARTESİ - ÇARŞAMBA YEMEKLERİ ---');
+                        grouped.donem1.forEach(line => parts.push(line));
+                    }
+                    if (grouped.donem2.length) {
+                        parts.push('--- PERŞEMBE - PAZAR YEMEKLERİ ---');
+                        grouped.donem2.forEach(line => parts.push(line));
+                    }
+                    if (grouped.diger.length) {
+                        parts.push('--- DİĞER ---');
+                        grouped.diger.forEach(line => parts.push(line));
+                    }
+                }
+
+                const eslesmeyenler = hafta.eslesmeyenTarifler || [];
+                if (eslesmeyenler.length > 0) {
+                    parts.push('\n=== KARTI OLMAYAN DİĞER MENÜ ÖĞELERİ ===');
+                    eslesmeyenler.forEach(item => {
+                        const gun = item.gun || item.day || '';
+                        const ad = item.ad || item.name || item;
+                        parts.push(`${gun ? '[' + gun + '] ' : ''}${ad}`);
+                    });
+                }
+
+                return parts.join('\n');
+            },
+
+            buildAIPrompt: function (collectedText) {
+                const gptSettings = JSON.parse(localStorage.getItem('gptSettings') || '{}');
+                const tpl = gptSettings.mealPrepPrompt || this.defaultPrompt;
+                return tpl.replace('{{DATA}}', collectedText);
+            },
+
+            sendToAI: async function (prompt, progressCallback, haftaIndex = null) {
+                if (progressCallback) progressCallback('AI toplu hazırlık planını oluşturuyor...');
+                const gptSettings = JSON.parse(localStorage.getItem('gptSettings') || '{}');
+                const idx = haftaIndex !== null ? haftaIndex : this.currentHaftaIndex;
+                const weekModelEl = (idx !== null && idx !== undefined) ? document.getElementById(`gptModel_${idx}`) : null;
+                let selectedModel = (weekModelEl && weekModelEl.value)
+                    || gptSettings.model
+                    || gptSettings.gptModel
+                    || gptSettings.selectedModel
+                    || (gptSettings.apiKey ? 'gpt-4o-mini' : 'gemini-2.5-flash');
+                if (selectedModel === 'gemini-3-flash-preview') selectedModel = 'gemini-2.5-flash';
+
+                if (selectedModel.startsWith('gpt') || selectedModel.startsWith('o1') || selectedModel.startsWith('o3')) {
+                    const apiKey = gptSettings.apiKey;
+                    if (!apiKey) throw new Error('OpenAI API anahtarı bulunamadı.');
+                    const res = await fetch('https://api.openai.com/v1/chat/completions', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${apiKey}` },
+                        body: JSON.stringify({
+                            model: selectedModel,
+                            messages: [{ role: 'user', content: prompt }],
+                            temperature: 0.3
+                        })
+                    });
+                    const data = await res.json();
+                    if (!res.ok) throw new Error(data.error?.message || 'OpenAI API hatası');
+                    return data.choices[0].message.content;
+                } else if (selectedModel.startsWith('claude')) {
+                    const apiKey = gptSettings.claudeApiKey;
+                    if (!apiKey) throw new Error('Claude API anahtarı bulunamadı.');
+                    const res = await fetch('https://api.anthropic.com/v1/messages', {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json',
+                            'x-api-key': apiKey,
+                            'anthropic-version': '2023-06-01',
+                            'anthropic-dangerous-direct-browser-access': 'true'
+                        },
+                        body: JSON.stringify({
+                            model: selectedModel,
+                            max_tokens: 4096,
+                            messages: [{ role: 'user', content: prompt }]
+                        })
+                    });
+                    const data = await res.json();
+                    if (!res.ok) throw new Error(data.error?.message || 'Claude API hatası');
+                    return data.content[0].text;
+                } else {
+                    const apiKey = gptSettings.geminiApiKey || localStorage.getItem('geminiApiKey');
+                    if (!apiKey) throw new Error('Gemini API anahtarı bulunamadı.');
+                    const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${selectedModel}:generateContent?key=${apiKey}`, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({
+                            contents: [{ parts: [{ text: prompt }] }],
+                            generationConfig: { temperature: 0.3, responseMimeType: 'application/json' }
+                        })
+                    });
+                    const data = await res.json();
+                    if (!res.ok) throw new Error(data.error?.message || 'Gemini API hatası');
+                    return data.candidates?.[0]?.content?.parts?.[0]?.text || '';
+                }
+            },
+
+            parseAIResponse: function (responseText) {
+                try {
+                    return ShoppingListManager.parseAIResponse(responseText);
+                } catch (e) {
+                    return {
+                        ozet: 'Hazırlık planı oluşturuldu.',
+                        toplamSure: '',
+                        topluHazirlik: [],
+                        zamanCizelgesi: [],
+                        tazeYapilacaklar: [],
+                        whatsappMesaji: sanitizeAiMessageFormatting(responseText || '')
+                    };
+                }
+            },
+
+            savePlan: function (haftaIndex, data, collectedText, hastaObj = null) {
+                const targetHasta = hastaObj || seciliHasta;
+                if (targetHasta && targetHasta.haftalar && targetHasta.haftalar[haftaIndex]) {
+                    targetHasta.haftalar[haftaIndex].mealPrepPlan = {
+                        data,
+                        collectedText,
+                        createdAt: new Date().toISOString()
+                    };
+                    if (!hastaObj) {
+                        if (typeof saveToStorage === 'function') saveToStorage();
+                        else if (typeof savePatients === 'function') savePatients();
+                    }
+                }
+            },
+
+            generateAndSaveForHasta: async function (hastaObj, haftaIndex, progressCallback = null, forceRefresh = false) {
+                if (!hastaObj?.haftalar?.[haftaIndex]) return null;
+                const existing = hastaObj.haftalar[haftaIndex].mealPrepPlan;
+                if (!forceRefresh && existing && existing.data) return existing.data;
+                const collectedText = await this.collectMealPrepData(haftaIndex, progressCallback, hastaObj);
+                if (!collectedText || collectedText.length < 40) return null;
+                const prompt = this.buildAIPrompt(collectedText);
+                const aiRes = await this.sendToAI(prompt, progressCallback, haftaIndex);
+                const data = this.parseAIResponse(aiRes);
+                this.savePlan(haftaIndex, data, collectedText, hastaObj);
+                return data;
+            },
+
+            formatWhatsAppText: function (data) {
+                if (data?.whatsappMesaji && data.whatsappMesaji.trim()) {
+                    return sanitizeAiMessageFormatting(data.whatsappMesaji.trim());
+                }
+                const lines = [];
+                if (data?.girisMesaji) lines.push(data.girisMesaji);
+                if (data?.ozet) lines.push(data.ozet);
+                if (Array.isArray(data?.fazlar) && data.fazlar.length) {
+                    data.fazlar.forEach(f => {
+                        lines.push(`\n${f.fazBaslik} (${f.sure || ''}):`);
+                        (f.adimlar || []).forEach(a => lines.push(`- ${a.zaman ? a.zaman + ' ' : ''}${a.baslik}: ${a.detay}`));
+                    });
+                } else if (Array.isArray(data?.zamanCizelgesi) && data.zamanCizelgesi.length) {
+                    lines.push('\nMUTFAK ZAMAN ÇİZELGESİ:');
+                    data.zamanCizelgesi.forEach(z => {
+                        lines.push(`${z.zaman} - ${z.baslik}:`);
+                        (z.adimlar || []).forEach(a => lines.push(`  • ${a}`));
+                    });
+                }
+                if (Array.isArray(data?.topluHazirlik) && data.topluHazirlik.length) {
+                    lines.push('\nSAKLAMA VE PORSİYONLAMA:');
+                    data.topluHazirlik.forEach(x => lines.push(`- ${x.yemek} (${x.saklama}): ${x.nasil}`));
+                }
+                if (Array.isArray(data?.tazeYapilacaklar) && data.tazeYapilacaklar.length) {
+                    lines.push('\nGÜNLÜK TAZE YAPILACAKLAR:');
+                    data.tazeYapilacaklar.forEach(t => lines.push(`- ${t.yemek}: ${t.pratikIpucu || t.neden}`));
+                }
+                return sanitizeAiMessageFormatting(lines.join('\n'));
+            },
+
+            buildStyledHtml: function (data, hastaObj = null, haftaIndex = 0) {
+                const esc = s => String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+                const targetHasta = hastaObj || seciliHasta || {};
+                const hastaAdi = targetHasta.hastaIsim || targetHasta.isim || 'Danışan';
+                const haftaNo = targetHasta?.haftalar?.[haftaIndex]?.haftaNo || ((haftaIndex || 0) + 1);
+                let html = '';
+
+                if (data.girisMesaji) {
+                    html += `<div style="background: linear-gradient(135deg, #f5f3ff, #eef2ff); border: 1px solid #ddd6fe; border-left: 5px solid #6d28d9; padding: 14px 16px; border-radius: 10px; margin-bottom: 14px;">
+                        <div style="font-weight: 700; color: #5b21b6; font-size: 13.5px; margin-bottom: 5px;">🍳 ${esc(haftaNo)}. Hafta Yemeklerini Pratik Hazırlama Rehberi</div>
+                        <div style="color: #1f2937; font-size: 12.5px; line-height: 1.55;">${esc(data.girisMesaji)}</div>
+                    </div>`;
+                }
+
+                if (data.ozetPazar || data.ozetCarsamba || data.ozet || data.toplamSure) {
+                    const ozetRows = (data.ozetPazar || data.ozetCarsamba)
+                        ? `${data.ozetPazar ? `<div>• <strong>${esc(data.ozetPazar)}</strong></div>` : ''}${data.ozetCarsamba ? `<div style="margin-top:3px;">• <strong>${esc(data.ozetCarsamba)}</strong></div>` : ''}`
+                        : `<div><strong>⏱️ Haftalık Plan Özeti:</strong> ${esc(data.ozet)}</div>`;
+                    html += `<div style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px; padding: 11px 14px; margin-bottom: 14px; display: flex; justify-content: space-between; align-items: center; gap: 10px;">
+                        <div style="color: #334155; font-size: 12.5px; line-height: 1.5;">${ozetRows}</div>
+                        ${data.toplamSure ? `<span style="background: #6d28d9; color: white; padding: 4px 10px; border-radius: 999px; font-size: 11px; font-weight: 700; white-space: nowrap;">${esc(data.toplamSure)}</span>` : ''}
+                    </div>`;
+                }
+
+                if (Array.isArray(data.fazlar) && data.fazlar.length) {
+                    data.fazlar.forEach((faz, fIdx) => {
+                        const accent = fIdx === 0 ? '#6d28d9' : '#0f766e';
+                        const bg = fIdx === 0 ? '#faf5ff' : '#f0fdfa';
+                        const border = fIdx === 0 ? '#e9d5ff' : '#ccfbf1';
+                        html += `<div style="background: ${bg}; border: 1px solid ${border}; border-radius: 10px; padding: 12px 14px; margin-bottom: 12px;">
+                            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; border-bottom: 1px solid ${border}; padding-bottom: 6px;">
+                                <div style="font-weight: 700; color: ${accent}; font-size: 13.5px;">${fIdx === 0 ? '🗓️' : '🔄'} ${esc(faz.fazBaslik)}</div>
+                                ${faz.sure ? `<span style="background: white; color: ${accent}; border: 1px solid ${border}; padding: 2px 9px; border-radius: 999px; font-size: 11px; font-weight: 700;">${esc(faz.sure)}</span>` : ''}
+                            </div>
+                            <div style="display: grid; gap: 7px;">`;
+                        (faz.adimlar || []).forEach(a => {
+                            const detayList = Array.isArray(a.detaylar) ? a.detaylar : (Array.isArray(a.adimlar) ? a.adimlar : null);
+                            const detayHtml = detayList
+                                ? `<ul style="margin: 4px 0 0 0; padding-left: 18px; color: #374151;">${detayList.map(d => `<li style="margin-bottom: 2px;">${esc(d)}</li>`).join('')}</ul>`
+                                : `<span style="color: #374151;"> ${esc(a.detay || '')}</span>`;
+                            html += `<div style="background: white; border-radius: 7px; padding: 8px 10px; border-left: 3px solid ${accent}; font-size: 12px; line-height: 1.45;">
+                                <div style="font-weight: 700; color: ${accent};">${esc(a.zaman)}${a.zaman ? ' — ' : ''}${esc(a.baslik)}</div>
+                                ${detayHtml}
+                            </div>`;
+                        });
+                        html += `</div></div>`;
+                    });
+                } else if (Array.isArray(data.zamanCizelgesi) && data.zamanCizelgesi.length) {
+                    html += `<h4 style="margin: 12px 0 8px 0; color: #2c3e50; font-size: 13.5px;">🕒 Adım Adım Mutfak Zaman Çizelgesi</h4><div style="display: grid; gap: 8px; margin-bottom: 12px;">`;
+                    data.zamanCizelgesi.forEach(z => {
+                        const adimlar = (z.adimlar || []).map(a => `<li style="margin-bottom: 3px;">${esc(a)}</li>`).join('');
+                        html += `<div style="background: #f8f9fa; border: 1px solid #dee2e6; border-radius: 8px; padding: 10px;">
+                            <div style="font-weight: 700; color: #6c5ce7; font-size: 12.5px; margin-bottom: 4px;">${esc(z.zaman)} — ${esc(z.baslik)}</div>
+                            <ul style="margin: 0; padding-left: 18px; font-size: 12px; color: #333; line-height: 1.4;">${adimlar}</ul>
+                        </div>`;
+                    });
+                    html += `</div>`;
+                }
+
+                if (Array.isArray(data.topluHazirlik) && data.topluHazirlik.length) {
+                    html += `<div style="font-weight: 700; color: #166534; font-size: 13.5px; margin: 12px 0 7px 0;">📦 Saklama ve Porsiyonlama Rehberi</div>
+                        <div style="display: grid; gap: 8px; margin-bottom: 12px;">`;
+                    data.topluHazirlik.forEach(x => {
+                        html += `<div style="background: #f0fdf4; border: 1px solid #bbf7d0; border-radius: 8px; padding: 9px 11px; font-size: 11.5px; line-height: 1.4;">
+                            <div style="font-weight: 700; color: #14532d; margin-bottom: 3px;">${esc(x.yemek)}</div>
+                            <div style="display: inline-block; background: #dcfce7; color: #166534; padding: 1px 7px; border-radius: 999px; font-size: 10.5px; font-weight: 600; margin-bottom: 4px;">${esc(x.saklama)}</div>
+                            <div style="color: #1f2937;">${esc(x.nasil)}</div>
+                        </div>`;
+                    });
+                    html += `</div>`;
+                }
+
+                if (Array.isArray(data.tazeYapilacaklar) && data.tazeYapilacaklar.length) {
+                    html += `<div style="font-weight: 700; color: #92400e; font-size: 13.5px; margin: 12px 0 7px 0;">🥗 Mutlaka Günlük / Taze Hazırlanacaklar</div>
+                        <div style="display: grid; gap: 6px; margin-bottom: 12px;">`;
+                    data.tazeYapilacaklar.forEach(t => {
+                        html += `<div style="background: #fffbeb; border: 1px solid #fde68a; border-radius: 8px; padding: 8px 11px; font-size: 11.5px; line-height: 1.4;">
+                            <strong style="color: #78350f;">${esc(t.yemek)}:</strong> <span style="color: #451a03;">${esc(t.neden)}</span>
+                            ${t.pratikIpucu ? `<div style="color: #92400e; margin-top: 2px;">💡 <em>Pratik kolaylık:</em> ${esc(t.pratikIpucu)}</div>` : ''}
+                        </div>`;
+                    });
+                    html += `</div>`;
+                }
+
+                return { html, hastaAdi, haftaNo };
+            },
+
+            renderData: function (data, hastaObj = null, haftaIndex = 0) {
+                const container = document.getElementById('mealPrepContent');
+                if (!container || !data) return;
+                const esc = s => String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+                const built = this.buildStyledHtml(data, hastaObj, haftaIndex);
+                const wpText = this.formatWhatsAppText(data);
+                container.innerHTML = built.html + `
+                    <h4 style="margin: 14px 0 8px 0; color: #075e54; font-size: 13.5px;">💬 Hastaya Gönderilecek WhatsApp Metni</h4>
+                    <textarea id="mealPrepWhatsappText" style="width: 100%; min-height: 140px; padding: 10px; border: 1px solid #ced4da; border-radius: 8px; font-size: 12.5px; line-height: 1.5;">${esc(wpText)}</textarea>`;
+            },
+
+            createPdfBlob: async function (data, hastaObj = null, haftaIndex = 0) {
+                if (!data) return null;
+                if (typeof window.jspdf === 'undefined' || typeof html2canvas === 'undefined') {
+                    console.warn('jsPDF veya html2canvas yüklü değil');
+                    return null;
+                }
+                const { jsPDF } = window.jspdf;
+                const built = this.buildStyledHtml(data, hastaObj, haftaIndex);
+
+                const tempDiv = document.createElement('div');
+                tempDiv.style.cssText = 'width: 794px; padding: 26px 30px; background: #ffffff; font-family: "Segoe UI", Arial, sans-serif; position: fixed; top: 0; left: -12000px; z-index: -9999; box-sizing: border-box; color: #1f2937;';
+                tempDiv.innerHTML = `
+                    <div style="background: linear-gradient(135deg, #5b21b6, #7c3aed); color: white; padding: 16px 20px; border-radius: 12px; margin-bottom: 16px; display: flex; justify-content: space-between; align-items: center;">
+                        <div>
+                            <div style="font-size: 19px; font-weight: 800;">🍳 Haftalık Pratik Hazırlık Planı</div>
+                        </div>
+                        <div style="text-align: right; background: rgba(255,255,255,0.16); padding: 7px 13px; border-radius: 8px;">
+                            <div style="font-size: 13px; font-weight: 700;">${built.hastaAdi}</div>
+                            <div style="font-size: 11px; opacity: 0.95;">${built.haftaNo}. Hafta Rehberi</div>
+                        </div>
+                    </div>
+                    ${built.html}
+                    <div style="margin-top: 14px; padding-top: 8px; border-top: 1px solid #e5e7eb; display: flex; justify-content: flex-end; font-size: 10px; color: #6b7280;">
+                        <span>${built.hastaAdi} • ${built.haftaNo}. Hafta</span>
+                    </div>
+                `;
+                document.body.appendChild(tempDiv);
+
+                try {
+                    const canvas = await html2canvas(tempDiv, { scale: 2, useCORS: true, logging: false, scrollX: 0, scrollY: 0 });
+                    const pdf = new jsPDF('p', 'mm', 'a4');
+                    const pageW = pdf.internal.pageSize.getWidth();
+                    const pageH = pdf.internal.pageSize.getHeight();
+                    const imgW = pageW;
+                    const imgH = (canvas.height * imgW) / canvas.width;
+                    const imgData = canvas.toDataURL('image/jpeg', 0.94);
+
+                    if (imgH <= pageH) {
+                        pdf.addImage(imgData, 'JPEG', 0, 0, imgW, imgH);
+                    } else {
+                        // Çok sayfaya temiz böl (veya taşma minimal ise tek sayfaya sığdır)
+                        if (imgH <= pageH * 1.12) {
+                            const scale = pageH / imgH;
+                            const sw = imgW * scale;
+                            pdf.addImage(imgData, 'JPEG', (pageW - sw) / 2, 0, sw, pageH);
+                        } else {
+                            let heightLeft = imgH;
+                            let position = 0;
+                            pdf.addImage(imgData, 'JPEG', 0, position, imgW, imgH);
+                            heightLeft -= pageH;
+                            while (heightLeft > 5) {
+                                position = heightLeft - imgH;
+                                pdf.addPage();
+                                pdf.addImage(imgData, 'JPEG', 0, position, imgW, imgH);
+                                heightLeft -= pageH;
+                            }
+                        }
+                    }
+                    return pdf.output('blob');
+                } finally {
+                    if (document.body.contains(tempDiv)) document.body.removeChild(tempDiv);
+                }
+            },
+
+            createCombinedPdfBlob: async function (mpData, shData, hastaObj = null, haftaIndex = 0) {
+                if (!mpData) return null;
+                if (typeof window.jspdf === 'undefined' || typeof html2canvas === 'undefined') return null;
+                const { jsPDF } = window.jspdf;
+                const built = this.buildStyledHtml(mpData, hastaObj, haftaIndex);
+                const shHtml = (shData && window.ShoppingListManager?.buildShoppingHtml)
+                    ? window.ShoppingListManager.buildShoppingHtml(shData, hastaObj, haftaIndex)
+                    : '';
+
+                const tempDiv = document.createElement('div');
+                tempDiv.style.cssText = 'width: 720px; padding: 26px 28px; background: #ffffff; font-family: "Segoe UI", Arial, sans-serif; position: fixed; top: 0; left: -12000px; z-index: -9999; box-sizing: border-box; color: #1f2937;';
+                tempDiv.innerHTML = `
+                    <div style="background: linear-gradient(135deg, #5b21b6, #7c3aed); color: white; padding: 16px 20px; border-radius: 12px; margin-bottom: 16px; display: flex; justify-content: space-between; align-items: center;">
+                        <div>
+                            <div style="font-size: 19px; font-weight: 800;">🍳 Haftalık Hazırlık & Alışveriş Rehberi</div>
+                        </div>
+                        <div style="text-align: right; background: rgba(255,255,255,0.16); padding: 7px 13px; border-radius: 8px;">
+                            <div style="font-size: 13px; font-weight: 700;">${built.hastaAdi}</div>
+                            <div style="font-size: 11px; opacity: 0.95;">${built.haftaNo}. Hafta</div>
+                        </div>
+                    </div>
+                    ${built.html}
+                    ${shHtml ? `
+                        <div style="margin-top: 22px; padding-top: 16px; border-top: 2px solid #10b981;">
+                            <div style="font-size: 17px; font-weight: 800; color: #065f46; margin-bottom: 12px;">🛒 Haftalık Alışveriş Listesi</div>
+                            ${shHtml}
+                        </div>
+                    ` : ''}
+                    <div style="margin-top: 14px; padding-top: 8px; border-top: 1px solid #e5e7eb; display: flex; justify-content: flex-end; font-size: 10px; color: #6b7280;">
+                        <span>${built.hastaAdi} • ${built.haftaNo}. Hafta</span>
+                    </div>
+                `;
+                document.body.appendChild(tempDiv);
+
+                try {
+                    const canvas = await html2canvas(tempDiv, { scale: 2, useCORS: true, logging: false, scrollX: 0, scrollY: 0 });
+                    const pdf = new jsPDF('p', 'mm', 'a4');
+                    const pageW = pdf.internal.pageSize.getWidth();
+                    const pageH = pdf.internal.pageSize.getHeight();
+                    const imgW = pageW;
+                    const imgH = (canvas.height * imgW) / canvas.width;
+                    const imgData = canvas.toDataURL('image/jpeg', 0.94);
+
+                    if (imgH <= pageH) {
+                        pdf.addImage(imgData, 'JPEG', 0, 0, imgW, imgH);
+                    } else {
+                        let heightLeft = imgH;
+                        let position = 0;
+                        pdf.addImage(imgData, 'JPEG', 0, position, imgW, imgH);
+                        heightLeft -= pageH;
+                        while (heightLeft > 5) {
+                            position = heightLeft - imgH;
+                            pdf.addPage();
+                            pdf.addImage(imgData, 'JPEG', 0, position, imgW, imgH);
+                            heightLeft -= pageH;
+                        }
+                    }
+                    return pdf.output('blob');
+                } finally {
+                    if (document.body.contains(tempDiv)) document.body.removeChild(tempDiv);
+                }
+            },
+
+            getAvailableMealPrepPdf: async function (haftaIndex, hastaObj = null) {
+                const targetHasta = hastaObj || seciliHasta;
+                const hafta = targetHasta?.haftalar?.[haftaIndex];
+                if (!hafta || !hafta.mealPrepPlan || !hafta.mealPrepPlan.data) return null;
+                if (hafta.shoppingList && hafta.shoppingList.data) {
+                    return await this.createCombinedPdfBlob(hafta.mealPrepPlan.data, hafta.shoppingList.data, targetHasta, haftaIndex);
+                }
+                return await this.createPdfBlob(hafta.mealPrepPlan.data, targetHasta, haftaIndex);
+            },
+
+            downloadPdf: async function () {
+                if (!this.currentData) return;
+                const btn = document.getElementById('mealPrepPdfBtn');
+                const oldText = btn ? btn.innerHTML : '';
+                if (btn) { btn.disabled = true; btn.innerHTML = '⏳ PDF Hazırlanıyor...'; }
+                try {
+                    const blob = await this.createPdfBlob(this.currentData, seciliHasta, this.currentHaftaIndex || 0);
+                    if (!blob) throw new Error('PDF oluşturulamadı.');
+                    const hastaAdi = (seciliHasta?.hastaIsim || seciliHasta?.isim || 'Hasta').replace(/[^a-zA-Z0-9ğüşıöçĞÜŞİÖÇ_-]/g, '_');
+                    const haftaNo = seciliHasta?.haftalar?.[this.currentHaftaIndex || 0]?.haftaNo || ((this.currentHaftaIndex || 0) + 1);
+                    const url = URL.createObjectURL(blob);
+                    const a = document.createElement('a');
+                    a.href = url;
+                    a.download = `${hastaAdi}_Hafta_${haftaNo}_Hazirlik_Plani.pdf`;
+                    document.body.appendChild(a);
+                    a.click();
+                    document.body.removeChild(a);
+                    URL.revokeObjectURL(url);
+                } catch (e) {
+                    alert('❌ PDF indirilemedi: ' + e.message);
+                } finally {
+                    if (btn) { btn.disabled = false; btn.innerHTML = oldText; }
+                }
+            },
+
+            downloadCombinedPdf: async function () {
+                const idx = this.currentHaftaIndex || 0;
+                const hafta = seciliHasta?.haftalar?.[idx];
+                const mpData = this.currentData || hafta?.mealPrepPlan?.data;
+                const shData = hafta?.shoppingList?.data;
+                if (!mpData) { alert('Önce Hazırlık Planı oluşturulmalıdır.'); return; }
+                if (!shData) { alert('Ortak PDF için bu haftanın Alışveriş Listesi de oluşturulmuş olmalıdır. (Şimdi yalnızca Hazırlık PDF indirilebilir.)'); return; }
+                const btn = document.getElementById('mealPrepCombinedPdfBtn');
+                const oldText = btn ? btn.innerHTML : '';
+                if (btn) { btn.disabled = true; btn.innerHTML = '⏳ Ortak PDF...'; }
+                try {
+                    const blob = await this.createCombinedPdfBlob(mpData, shData, seciliHasta, idx);
+                    if (!blob) throw new Error('Ortak PDF oluşturulamadı.');
+                    const hastaAdi = (seciliHasta?.hastaIsim || seciliHasta?.isim || 'Hasta').replace(/[^a-zA-Z0-9ğüşıöçĞÜŞİÖÇ_-]/g, '_');
+                    const haftaNo = hafta?.haftaNo || (idx + 1);
+                    const url = URL.createObjectURL(blob);
+                    const a = document.createElement('a');
+                    a.href = url;
+                    a.download = `${hastaAdi}_Hafta_${haftaNo}_Hazirlik_ve_Alisveris_Rehberi.pdf`;
+                    document.body.appendChild(a);
+                    a.click();
+                    document.body.removeChild(a);
+                    URL.revokeObjectURL(url);
+                } catch (e) {
+                    alert('❌ Ortak PDF indirilemedi: ' + e.message);
+                } finally {
+                    if (btn) { btn.disabled = false; btn.innerHTML = oldText; }
+                }
+            },
+
+            appendSummaryToGptMesaj: function (haftaIndex, data = null, hastaObj = null) {
+                const targetHasta = hastaObj || seciliHasta;
+                const d = data || targetHasta?.haftalar?.[haftaIndex]?.mealPrepPlan?.data || this.currentData;
+                if (!targetHasta?.haftalar?.[haftaIndex] || !d) return false;
+                let wp = this.formatWhatsAppText(d);
+                if (!wp) return false;
+                // Başta yanlışlıkla Merhaba ... Hanım, varsa ve placeholder varsa temizle
+                wp = wp.replace(/^Merhaba\s+[^\n,!.?]+(?:Hanım|Bey)[,.:!\s]*/i, '').trim();
+                if (!wp) return false;
+                wp = wp.charAt(0).toUpperCase() + wp.slice(1);
+
+                const curMsg = (targetHasta.haftalar[haftaIndex].gptMesaj || '')
+                    .replace(/\n*\*{3}\s*Hazırlık planı yapılıyor\.\.\.\s*\*{3}\n*/g, '\n\n')
+                    .trim();
+                if (!curMsg) return false;
+                if (curMsg.includes(wp.slice(0, 45))) return false; // Zaten eklenmiş
+
+                const closingRe = /(Her zaman olduğu gibi bize ulaşabilirsiniz[\s\S]*)$/i;
+                let updated;
+                if (closingRe.test(curMsg)) {
+                    updated = curMsg.replace(closingRe, '\n\n' + wp + '\n\n$1').replace(/\n{3,}/g, '\n\n');
+                } else {
+                    updated = curMsg + '\n\n' + wp;
+                }
+                targetHasta.haftalar[haftaIndex].gptMesaj = updated;
+
+                if (!hastaObj) {
+                    const anaTa = document.getElementById(`gptMesaj_${haftaIndex}`);
+                    const syncTa = document.getElementById(`gptMesajSync_${haftaIndex}`);
+                    if (anaTa) anaTa.value = updated;
+                    if (syncTa) syncTa.value = updated;
+                    if (typeof saveToStorage === 'function') saveToStorage();
+                    else if (typeof savePatients === 'function') savePatients();
+                }
+                return true;
+            },
+
+            copyText: function () {
+                const ta = document.getElementById('mealPrepWhatsappText');
+                const txt = ta ? ta.value : this.formatWhatsAppText(this.currentData);
+                navigator.clipboard.writeText(txt).then(() => {
+                    alert('✅ Hazırlık planı panoya kopyalandı!');
+                }).catch(() => alert('Kopyalama başarısız oldu.'));
+            },
+
+            shareWhatsApp: function () {
+                const ta = document.getElementById('mealPrepWhatsappText');
+                const txt = ta ? ta.value : this.formatWhatsAppText(this.currentData);
+                window.open('https://wa.me/?text=' + encodeURIComponent(txt), '_blank');
+            },
+
+            printPdf: function () {
+                const content = document.getElementById('mealPrepContent')?.innerHTML || '';
+                const hastaAdi = seciliHasta?.hastaIsim || seciliHasta?.isim || 'Hasta';
+                const w = window.open('', '_blank', 'width=850,height=900');
+                if (!w) { alert('Açılır pencere engellendi.'); return; }
+                w.document.write(`<!DOCTYPE html><html lang="tr"><head><meta charset="UTF-8"><title>Haftalık Hazırlık Planı - ${hastaAdi}</title>
+                    <style>body{font-family:Arial,sans-serif;padding:24px;color:#222} textarea{display:none}</style></head>
+                    <body><h2>🍳 Haftalık Toplu Hazırlık Planı — ${hastaAdi}</h2>${content}</body></html>`);
+                w.document.close();
+                setTimeout(() => w.print(), 300);
+            },
+
+            openPromptSettings: function () {
+                const gptSettings = JSON.parse(localStorage.getItem('gptSettings') || '{}');
+                const currentPrompt = gptSettings.mealPrepPrompt || this.defaultPrompt;
+                const html = `
+                    <div id="mealPrepPromptModal" style="position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.55); z-index: 10000001; display: flex; justify-content: center; align-items: center;">
+                        <div style="background: white; border-radius: 12px; width: 90%; max-width: 800px; max-height: 90vh; display: flex; flex-direction: column;">
+                            <div style="padding: 15px 20px; border-bottom: 1px solid #eee; display: flex; justify-content: space-between; align-items: center;">
+                                <h3 style="margin: 0; font-size: 17px;">⚙️ Hazırlık Planı Prompt Ayarları</h3>
+                                <button onclick="document.getElementById('mealPrepPromptModal').remove()" style="background: none; border: none; font-size: 20px; cursor: pointer;">×</button>
+                            </div>
+                            <div style="padding: 16px 20px; flex: 1; display: flex; flex-direction: column;">
+                                <div style="font-size: 12px; color: #666; margin-bottom: 8px;"><code>{{DATA}}</code> yer tutucusunu silmeyin.</div>
+                                <textarea id="mealPrepPromptInput" style="flex: 1; width: 100%; min-height: 360px; padding: 10px; border: 1px solid #ddd; border-radius: 8px; font-family: monospace; font-size: 12px;">${currentPrompt.replace(/</g, '&lt;')}</textarea>
+                            </div>
+                            <div style="padding: 12px 20px; border-top: 1px solid #eee; display: flex; justify-content: flex-end; gap: 10px;">
+                                <button onclick="MealPrepManager.resetPrompt()" style="padding: 8px 14px; background: #e2e6ea; border: 1px solid #dae0e5; border-radius: 6px; cursor: pointer; margin-right: auto;">🔄 Varsayılana Dön</button>
+                                <button onclick="document.getElementById('mealPrepPromptModal').remove()" style="padding: 8px 14px; background: white; border: 1px solid #ddd; border-radius: 6px; cursor: pointer;">İptal</button>
+                                <button onclick="MealPrepManager.savePrompt()" style="padding: 8px 18px; background: #8e44ad; color: white; border: none; border-radius: 6px; cursor: pointer;">💾 Kaydet</button>
+                            </div>
+                        </div>
+                    </div>`;
+                document.body.insertAdjacentHTML('beforeend', html);
+            },
+
+            savePrompt: function () {
+                const val = document.getElementById('mealPrepPromptInput')?.value || '';
+                if (!val.includes('{{DATA}}')) { alert('HATA: {{DATA}} yer tutucusu bulunamadı!'); return; }
+                const gptSettings = JSON.parse(localStorage.getItem('gptSettings') || '{}');
+                gptSettings.mealPrepPrompt = val;
+                localStorage.setItem('gptSettings', JSON.stringify(gptSettings));
+                document.getElementById('mealPrepPromptModal')?.remove();
+                alert('✅ Hazırlık planı promptu kaydedildi.');
+            },
+
+            resetPrompt: function () {
+                if (!confirm('Varsayılan hazırlık planı promptuna dönülsün mü?')) return;
+                const gptSettings = JSON.parse(localStorage.getItem('gptSettings') || '{}');
+                delete gptSettings.mealPrepPrompt;
+                localStorage.setItem('gptSettings', JSON.stringify(gptSettings));
+                const inp = document.getElementById('mealPrepPromptInput');
+                if (inp) inp.value = this.defaultPrompt;
+            }
+        };
+
+        async function showMealPrepModal(haftaIndex) {
+            const existing = document.getElementById('mealPrepModal');
+            if (existing) existing.remove();
+
+            const modalHtml = `
+                <div id="mealPrepModal" style="position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.7); z-index: 9999999; display: flex; justify-content: center; align-items: center;">
+                    <div style="background: white; border-radius: 16px; width: 95%; max-width: 920px; max-height: 90vh; overflow: hidden; display: flex; flex-direction: column;">
+                        <div style="background: linear-gradient(135deg, #8e44ad, #6c5ce7); color: white; padding: 18px 20px; display: flex; justify-content: space-between; align-items: center;">
+                            <h3 style="margin: 0; font-size: 19px;">🍳 Haftalık Toplu Hazırlık Planı - Hafta ${haftaIndex + 1}</h3>
+                            <button onclick="document.getElementById('mealPrepModal').remove()" style="background: none; border: none; color: white; font-size: 24px; cursor: pointer;">×</button>
+                        </div>
+                        <div id="mealPrepProgress" style="padding: 30px 20px; text-align: center;">
+                            <div style="font-size: 42px; margin-bottom: 12px;">⏳</div>
+                            <div id="mealPrepProgressText" style="color: #555; font-size: 14px;">Tarif metinleri ve menü hazırlanıyor...</div>
+                        </div>
+                        <div id="mealPrepContent" style="display: none; flex: 1; overflow-y: auto; padding: 20px;"></div>
+                        <div id="mealPrepFooter" style="display: none; padding: 14px 20px; border-top: 1px solid #dee2e6; background: #f8f9fa; gap: 10px; justify-content: flex-end; flex-wrap: wrap;">
+                            <button onclick="MealPrepManager.openPromptSettings()" style="padding: 9px 14px; background: #eaeff2; color: #444; border: 1px solid #d1d9e0; border-radius: 8px; cursor: pointer; font-size: 13px; margin-right: auto;">⚙️ Prompt Ayarları</button>
+                            <button id="mealPrepRegenBtn" style="padding: 9px 14px; background: #fff3cd; color: #856404; border: 1px solid #ffeeba; border-radius: 8px; cursor: pointer; font-size: 13px;">🔄 Yeniden Oluştur</button>
+                            <button id="mealPrepPdfBtn" onclick="MealPrepManager.downloadPdf()" style="padding: 9px 16px; background: #dc3545; color: white; border: none; border-radius: 8px; cursor: pointer; font-size: 13px; font-weight: bold;">📥 Şık PDF İndir</button>
+                            <button id="mealPrepCombinedPdfBtn" onclick="MealPrepManager.downloadCombinedPdf()" style="padding: 9px 14px; background: #0f766e; color: white; border: none; border-radius: 8px; cursor: pointer; font-size: 13px; font-weight: bold;" title="Hazırlık Planı + Alışveriş Listesi tek mobil PDF">📥 Ortak PDF</button>
+                            <button onclick="if(MealPrepManager.appendSummaryToGptMesaj(MealPrepManager.currentHaftaIndex)) { alert('✅ Hazırlık özeti haftalık ana mesaja (kapanıştan hemen önce) eklendi!'); } else { alert('ℹ️ Ana mesaj henüz boş veya özet zaten eklenmiş.'); }" style="padding: 9px 14px; background: #0d6efd; color: white; border: none; border-radius: 8px; cursor: pointer; font-size: 13px; font-weight: bold;">✨ Ana Mesaja Ekle</button>
+                            <button onclick="MealPrepManager.copyText()" style="padding: 9px 16px; background: #6c757d; color: white; border: none; border-radius: 8px; cursor: pointer; font-size: 13px;">📋 Kopyala</button>
+                            <button onclick="MealPrepManager.shareWhatsApp()" style="padding: 9px 16px; background: #25d366; color: white; border: none; border-radius: 8px; cursor: pointer; font-size: 13px;">📤 WhatsApp</button>
+                        </div>
+                    </div>
+                </div>`;
+            document.body.insertAdjacentHTML('beforeend', modalHtml);
+
+            const regenBtn = document.getElementById('mealPrepRegenBtn');
+            if (regenBtn) {
+                regenBtn.onclick = () => {
+                    if (confirm('Mevcut hazırlık planını silip AI ile yeniden oluşturmak istiyor musunuz?')) {
+                        if (seciliHasta?.haftalar?.[haftaIndex]) {
+                            delete seciliHasta.haftalar[haftaIndex].mealPrepPlan;
+                            if (typeof saveToStorage === 'function') saveToStorage();
+                        }
+                        document.getElementById('mealPrepModal')?.remove();
+                        showMealPrepModal(haftaIndex);
+                    }
+                };
+            }
+
+            const setProg = msg => {
+                const el = document.getElementById('mealPrepProgressText');
+                if (el) el.textContent = msg;
+            };
+
+            try {
+                MealPrepManager.currentHaftaIndex = haftaIndex;
+                const saved = seciliHasta?.haftalar?.[haftaIndex]?.mealPrepPlan;
+                let data;
+                if (saved && saved.data) {
+                    data = saved.data;
+                } else {
+                    const mpBtn = document.getElementById(`mealPrepBtn_${haftaIndex}`);
+                    if (mpBtn) { mpBtn.classList.add('btn-preparing-fly'); mpBtn.innerHTML = '<span>🍳</span> Hazırlanıyor...'; }
+                    try {
+                        const collectedText = await MealPrepManager.collectMealPrepData(haftaIndex, setProg);
+                        if (!collectedText || collectedText.length < 40) {
+                            throw new Error('Bu hafta için menü veya tarif kartı bulunamadı.');
+                        }
+                        const prompt = MealPrepManager.buildAIPrompt(collectedText);
+                        const aiRes = await MealPrepManager.sendToAI(prompt, setProg, haftaIndex);
+                        data = MealPrepManager.parseAIResponse(aiRes);
+                        MealPrepManager.currentCollectedText = collectedText;
+                        MealPrepManager.savePlan(haftaIndex, data, collectedText);
+                        if (mpBtn) { mpBtn.classList.remove('btn-preparing-fly'); mpBtn.innerHTML = '<span>🍳</span> Hazırlık Planı ✓'; }
+                    } catch (innerErr) {
+                        if (mpBtn) { mpBtn.classList.remove('btn-preparing-fly'); mpBtn.innerHTML = '<span>🍳</span> Hazırlık Planı'; }
+                        throw innerErr;
+                    }
+                }
+
+                MealPrepManager.currentData = data;
+                MealPrepManager.renderData(data, seciliHasta, haftaIndex);
+                document.getElementById('mealPrepProgress').style.display = 'none';
+                document.getElementById('mealPrepContent').style.display = 'block';
+                document.getElementById('mealPrepFooter').style.display = 'flex';
+            } catch (err) {
+                console.error('❌ Hazırlık planı hatası:', err);
+                const p = document.getElementById('mealPrepProgress');
+                if (p) {
+                    p.innerHTML = `<div style="color: #dc3545; font-size: 15px; margin-bottom: 10px;">❌ ${err.message}</div>
+                        <button onclick="document.getElementById('mealPrepModal').remove()" style="padding: 8px 18px; background: #dc3545; color: white; border: none; border-radius: 6px; cursor: pointer;">Kapat</button>`;
+                }
+            }
+        }
+        window.MealPrepManager = MealPrepManager;
+        window.showMealPrepModal = showMealPrepModal;
 
         // Alışveriş Listesi Buton Kontrolü (Sayfa Yüklenince + Periyodik)
         // Dinamik içerik değişimlerinde butonların tik durumunu güncellemek için
@@ -30466,6 +31740,8 @@ IMPORTANT RULES:
                                 <label style="cursor:pointer;display:flex;align-items:center;gap:5px;font-weight:bold;"><input type="checkbox" id="bgpt_hafta" checked style="width:16px;height:16px;"> Hafta Teması</label>
                                 <label style="cursor:pointer;display:flex;align-items:center;gap:5px;font-weight:bold;"><input type="checkbox" id="bgpt_hasta" checked style="width:16px;height:16px;"> Hasta Bilgileri</label>
                                 <label style="cursor:pointer;display:flex;align-items:center;gap:5px;font-weight:bold;color:#0c5460;"><input type="checkbox" id="bgpt_aciklama" checked style="width:16px;height:16px;"> Açıklamalar (Aktif + Azalan Geçmiş)</label>
+                                <label style="cursor:pointer;display:flex;align-items:center;gap:5px;font-weight:bold;color:#6d28d9;"><input type="checkbox" id="bgpt_mealprep" style="width:16px;height:16px;"> 🍳 Hazırlık Planı PDF (Otomatik Üret)</label>
+                                <label style="cursor:pointer;display:flex;align-items:center;gap:5px;font-weight:bold;color:#166534;"><input type="checkbox" id="bgpt_shopping" style="width:16px;height:16px;"> 🛒 Alışveriş Listesi PDF (Otomatik Üret)</label>
                                 <label style="cursor:pointer;display:flex;align-items:center;gap:5px;font-weight:bold;color:#000;"><input type="checkbox" id="bgpt_onceki" checked style="width:16px;height:16px;"> Önceki Haftalar (Kapsamlı)</label>
                             </div>
                             <div style="margin-bottom:15px;">
@@ -30553,6 +31829,8 @@ IMPORTANT RULES:
                 hafta: document.getElementById('bgpt_hafta').checked,
                 hasta: document.getElementById('bgpt_hasta').checked,
                 aciklama: document.getElementById('bgpt_aciklama')?.checked ?? true,
+                mealPrep: document.getElementById('bgpt_mealprep')?.checked ?? false,
+                shopping: document.getElementById('bgpt_shopping')?.checked ?? false,
                 onceki: document.getElementById('bgpt_onceki').checked,
                 ekNot: document.getElementById('bgpt_ekNot').value.trim(),
                 model: document.getElementById('bgpt_model').value
@@ -30648,6 +31926,27 @@ IMPORTANT RULES:
                     
                     statusDiv.innerHTML = `⏳ Kaydediliyor...`;
                     hastaData.haftalar[hedefHaftaIndeks].gptMesaj = mesaj;
+
+                    if (ayarlar.mealPrep && window.MealPrepManager && window.MealPrepManager.generateAndSaveForHasta) {
+                        try {
+                            statusDiv.innerHTML = `⏳ Hazırlık Planı...`;
+                            const mpData = await window.MealPrepManager.generateAndSaveForHasta(hastaData, hedefHaftaIndeks);
+                            if (mpData) {
+                                window.MealPrepManager.appendSummaryToGptMesaj(hedefHaftaIndeks, mpData, hastaData);
+                            }
+                        } catch (mpErr) {
+                            console.warn(`${isim} hazırlık planı üretilemedi:`, mpErr);
+                        }
+                    }
+
+                    if (ayarlar.shopping && window.ShoppingListManager && window.ShoppingListManager.generateAndSaveForHasta) {
+                        try {
+                            statusDiv.innerHTML = `⏳ Alışveriş Listesi...`;
+                            await window.ShoppingListManager.generateAndSaveForHasta(hastaData, hedefHaftaIndeks);
+                        } catch (shErr) {
+                            console.warn(`${isim} alışveriş listesi üretilemedi:`, shErr);
+                        }
+                    }
                     
                     if(typeof hastayiAyriKaydet === 'function') {
                         await hastayiAyriKaydet(hastaData);
