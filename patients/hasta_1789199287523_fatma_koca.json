@@ -2,7 +2,7 @@
   "id": 1789199287523,
   "isim": "FATMA KOCA",
   "not": "",
-  "arsiv": false,
+  "arsiv": true,
   "haftalar": [
     {
       "haftaNo": 1,
@@ -3471,6 +3471,6 @@
   ],
   "olusturmaTarihi": "2026-09-12T07:48:07.523Z",
   "yeniSistem": true,
-  "sonGuncelleme": "2026-12-03T06:36:22.172Z",
+  "sonGuncelleme": "2026-12-04T06:09:44.340Z",
   "githubKaydedildi": true
 }
