@@ -2,7 +2,7 @@
   "id": 1788847246554,
   "isim": "ATFİYE SEDA ALTIN",
   "not": "",
-  "arsiv": false,
+  "arsiv": true,
   "haftalar": [
     {
       "haftaNo": 1,
@@ -4059,6 +4059,6 @@
   ],
   "olusturmaTarihi": "2026-09-08T06:00:46.554Z",
   "yeniSistem": true,
-  "sonGuncelleme": "2026-12-03T06:34:59.598Z",
+  "sonGuncelleme": "2026-12-04T06:10:20.011Z",
   "githubKaydedildi": true
 }
