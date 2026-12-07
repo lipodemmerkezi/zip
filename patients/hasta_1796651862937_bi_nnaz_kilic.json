@@ -121,7 +121,7 @@
         "günlük su tüketimi 2 litrenin üzerinde olması önerilir",
         "yeşillikler için sevdiklerinizle değiştirebilirsiniz."
       ],
-      "gptMesaj": "Merhaba Binnaz Hanım, ben Dr. Mustafa. Nasılsınız? Umarım her şey yolundadır. Pazartesi günü itibarıyla programımızda birinci haftaya başlıyoruz.\n\nBu hafta menümüzde fırında domates soslu sebze kızartması var. Kabak, yeşil biber ve patlıcan gibi sebzelerle zenginleştirilen bu yemek, lif alımınızı artırırken aynı zamanda vitamin ve mineral desteği de sağlar. Ayrıca, sahanda yumurta da menünüzde yer alıyor. Yumurtanın yüksek protein içeriği, kas yapımına katkıda bulunur ve günlük enerjinizi destekler.\n\nHafta boyunca ceviz ve çiğ badem gibi sağlıklı yağ kaynaklarına da yer vereceksiniz. Ceviz, omega-3 yağ asitleri açısından zengin olduğu için kalp sağlığınıza olumlu katkılar sunabilir. Ara öğünlerde mevsim yeşillikleri ile hazırlayacağınız salatalar, hem ferahlatıcı hem de besleyici olacaktır. \n\nHafta sonu sabah aç karnına güncel ölçümlerinizi gönderirseniz gidişatı değerlendirip süreçle ilgili size daha net geri bildirim verebiliriz. Her zaman yanınızdayım. \n\nBu hafta yemekleri mutfakta daha pratik ve zamandan tasarruf ederek hazırlayabilmeniz için size ilettiğimiz Haftalık Hazırlık ve Alışveriş Rehberi dosyasını incelemenizi öneririm. Örneğin Pazar günü haşhaş ezmesi ekmeği ve kıymalı taze fasulye hazırlayıp Çarşamba akşamı tavuk güveç ve sulu köfte yaparak haftayı taze ve rahat geçirebilirsiniz.\n\nHer zaman olduğu gibi bize ulaşabilirsiniz. Gözlemlerinizi ve yorumlarınızı da merak ediyorum.  \nDr. Mustafa",
+      "gptMesaj": "Merhaba Binnaz Hanım, ben Dr. Mustafa. Nasılsınız? Umarım her şey yolundadır. Çarşamba günü itibarıyla programımızda birinci haftaya başlıyoruz.\n\nBu hafta menümüzde fırında domates soslu sebze kızartması var. Kabak, yeşil biber ve patlıcan gibi sebzelerle zenginleştirilen bu yemek, lif alımınızı artırırken aynı zamanda vitamin ve mineral desteği de sağlar. Ayrıca, sahanda yumurta da menünüzde yer alıyor. Yumurtanın yüksek protein içeriği, kas yapımına katkıda bulunur ve günlük enerjinizi destekler.\n\nHafta boyunca ceviz ve çiğ badem gibi sağlıklı yağ kaynaklarına da yer vereceksiniz. Ceviz, omega-3 yağ asitleri açısından zengin olduğu için kalp sağlığınıza olumlu katkılar sunabilir. Ara öğünlerde mevsim yeşillikleri ile hazırlayacağınız salatalar, hem ferahlatıcı hem de besleyici olacaktır. \n\nHafta sonu sabah aç karnına güncel ölçümlerinizi gönderirseniz gidişatı değerlendirip süreçle ilgili size daha net geri bildirim verebiliriz. Her zaman yanınızdayım. \n\nBu hafta yemekleri mutfakta daha pratik ve zamandan tasarruf ederek hazırlayabilmeniz için size ilettiğimiz Haftalık Hazırlık ve Alışveriş Rehberi dosyasını incelemenizi öneririm. Örneğin Pazar günü haşhaş ezmesi ekmeği ve kıymalı taze fasulye hazırlayıp Çarşamba akşamı tavuk güveç ve sulu köfte yaparak haftayı taze ve rahat geçirebilirsiniz.\n\nHer zaman olduğu gibi bize ulaşabilirsiniz. Gözlemlerinizi ve yorumlarınızı da merak ediyorum.  \nDr. Mustafa",
       "kilitli": false,
       "ozelTabFormat": false,
       "pdfFile": {},
@@ -804,6 +804,6 @@
   ],
   "olusturmaTarihi": "2026-12-07T13:57:42.937Z",
   "yeniSistem": true,
-  "sonGuncelleme": "2026-12-07T14:00:30.686Z",
+  "sonGuncelleme": "2026-12-07T14:01:16.681Z",
   "githubKaydedildi": true
 }
