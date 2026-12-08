@@ -3,9 +3,27 @@
   "isim": "ENİSE GÖNEN",
   "not": "",
   "arsiv": false,
-  "haftalar": [],
+  "haftalar": [
+    {
+      "haftaNo": 1,
+      "baslangic": "2026-12-06",
+      "bitis": "2026-12-12",
+      "aciklama": "",
+      "pdf": null,
+      "pdfName": null,
+      "pdfOrijinalIsim": null,
+      "pdfYolu": null,
+      "githubUrl": null,
+      "indirmeUrl": null,
+      "kayitTarihi": null,
+      "tarifKartlar": [],
+      "tarifler": [],
+      "gptMesaj": "",
+      "kilitli": false
+    }
+  ],
   "olusturmaTarihi": "2026-12-07T14:02:23.875Z",
   "yeniSistem": true,
-  "sonGuncelleme": "2026-12-07T14:02:23.875Z",
+  "sonGuncelleme": "2026-12-08T06:34:50.891Z",
   "githubKaydedildi": true
 }
