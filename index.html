@@ -20666,27 +20666,25 @@ console.log(`  PDF URL: ${pdfUrl}`);
                     console.warn('Genel promptlar yüklenemedi:', err);
                 }
 
-                // Haftalık promptları yükle (hem dizi [...] hem { promptlar: [...] } formatını destekler)
+                // Haftalık promptları yükle (localhost'ta önce yerel dosyayı dener, canlıda GitHub'dan çeker)
                 try {
-                    const haftalikResponse = await fetch(`https://api.github.com/repos/${owner}/${repo}/contents/promptlar/haftalik_promptlar.json?ref=${branch}&t=${cacheTs}`, {
-                        headers: token ? {
-                            'Authorization': `token ${token}`,
-                            'Accept': 'application/vnd.github.v3+json'
-                        } : {
-                            'Accept': 'application/vnd.github.v3+json'
-                        }
-                    });
+                    const isLocalHost = ['localhost', '127.0.0.1'].includes(window.location.hostname);
+                    const haftalikResponse = isLocalHost
+                        ? await fetch(`./promptlar/haftalik_promptlar.json?t=${cacheTs}`)
+                        : await fetch(`https://api.github.com/repos/${owner}/${repo}/contents/promptlar/haftalik_promptlar.json?ref=${branch}&t=${cacheTs}`, {
+                            headers: token ? {
+                                'Authorization': `token ${token}`,
+                                'Accept': 'application/vnd.github.v3+json'
+                            } : {
+                                'Accept': 'application/vnd.github.v3+json'
+                            }
+                        });
 
                     if (haftalikResponse.ok) {
                         const haftalikData = await haftalikResponse.json();
-                        // Türkçe karakter desteği ile decode et
-                        const haftalikContent = base64DecodeUnicode(haftalikData.content);
-
-                        // JSON parse et
-                        const haftalikObj = JSON.parse(haftalikContent);
-
-                        // Eğer içerik tekrar JSON string ise bir kez daha parse et
-                        const finalHaftalikObj = typeof haftalikObj === 'string' ? JSON.parse(haftalikObj) : haftalikObj;
+                        const finalHaftalikObj = (haftalikData && typeof haftalikData.content === 'string')
+                            ? JSON.parse(base64DecodeUnicode(haftalikData.content))
+                            : haftalikData;
                         const haftalikList = Array.isArray(finalHaftalikObj)
                             ? finalHaftalikObj
                             : (Array.isArray(finalHaftalikObj?.promptlar) ? finalHaftalikObj.promptlar : null);
@@ -21971,6 +21969,19 @@ Style Requirements:
         }
 
         async function ensurePromptlarLoadedFromGithubIfEmpty() {
+            const isLocalHost = ['localhost', '127.0.0.1'].includes(window.location.hostname);
+            if (isLocalHost) {
+                try {
+                    const localRes = await fetch(`./promptlar/haftalik_promptlar.json?t=${Date.now()}`);
+                    if (localRes.ok) {
+                        const localList = await localRes.json();
+                        if (Array.isArray(localList) && localList.length > 0) {
+                            localStorage.setItem(HAFTALIK_PROMPTLAR_KEY, JSON.stringify(localList));
+                            console.log('✅ Yerel haftalik_promptlar.json localStorage\'a yüklendi:', localList.length, 'hafta');
+                        }
+                    }
+                } catch (e) { console.warn('Yerel haftalık prompt yüklenemedi:', e); }
+            }
             const g = JSON.parse(localStorage.getItem(GENEL_PROMPTLAR_KEY) || '[]');
             const h = JSON.parse(localStorage.getItem(HAFTALIK_PROMPTLAR_KEY) || '[]');
             if ((!Array.isArray(g) || g.length === 0 || !Array.isArray(h) || h.length === 0) && typeof loadPromptlarFromGithub === 'function') {
