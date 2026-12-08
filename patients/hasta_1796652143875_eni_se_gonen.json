@@ -6,24 +6,27 @@
   "haftalar": [
     {
       "haftaNo": 1,
-      "baslangic": "2026-12-06",
-      "bitis": "2026-12-12",
+      "baslangic": "2026-12-09",
+      "bitis": "2026-12-13",
       "aciklama": "",
       "pdf": null,
-      "pdfName": null,
-      "pdfOrijinalIsim": null,
-      "pdfYolu": null,
-      "githubUrl": null,
-      "indirmeUrl": null,
-      "kayitTarihi": null,
+      "pdfName": "ENİSE GÖNEN 9-13 ARALIK 1. HAFTA.pdf",
+      "pdfOrijinalIsim": "ENİSE GÖNEN 9-13 ARALIK 1. HAFTA.pdf",
+      "pdfYolu": "pdfs/ENİSE GÖNEN 9-13 ARALIK 1. HAFTA.pdf",
+      "githubUrl": "https://github.com/lipodemmerkezi/zip/blob/main/pdfs/ENİSE GÖNEN 9-13 ARALIK 1. HAFTA.pdf",
+      "indirmeUrl": "https://raw.githubusercontent.com/lipodemmerkezi/zip/main/pdfs/ENİSE GÖNEN 9-13 ARALIK 1. HAFTA.pdf",
+      "kayitTarihi": "2026-12-08T06:35:05.176Z",
       "tarifKartlar": [],
       "tarifler": [],
       "gptMesaj": "",
-      "kilitli": false
+      "kilitli": false,
+      "ozelTabFormat": false,
+      "pdfFile": {},
+      "manuelKartlar": []
     }
   ],
   "olusturmaTarihi": "2026-12-07T14:02:23.875Z",
   "yeniSistem": true,
-  "sonGuncelleme": "2026-12-08T06:34:50.891Z",
+  "sonGuncelleme": "2026-12-08T06:35:05.177Z",
   "githubKaydedildi": true
 }
