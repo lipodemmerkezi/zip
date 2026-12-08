@@ -23018,6 +23018,10 @@ Yanıtınızı Türkçe, anlaşılır ve profesyonel bir dilde verin.`;
             if (hasAciklama) {
                 rules.push('8. KİMLİK, ZAMAN, SÖNÜMLENDİRME VE İNCE KİŞİSELLİK: "Mustafa:" olarak zaten cevapladığın bir soruyu sıfırdan yeniden anlatma. 2-3 hafta önce başlayan uygulamaya "yeni başladığınız" veya 18 gün önceki mesaja "geçtiğimiz günlerde" deme. Çözülmüş konuları tamamen sönümlendir; yalnızca bugün hâlâ devam eden gerçek bir süreç varsa geri okuma yapmadan, doğal akışta 1 kısa samimi dokunuş ekle.');
             }
+            const auditHaftaNo = parseInt(options.hasta?.haftalar?.[options.haftaIndex]?.haftaNo, 10) || ((options.haftaIndex || 0) + 1);
+            if (auditHaftaNo === 7) {
+                rules.push('9. 7. HAFTA TAKVİYE KURALI (KESİN): Bu hafta mesajın başında mutlaka "programımızda başlangıçta ve 3. haftada kullanmaya başladığınız takviyelerin etkilerini ele alacağız, bu konuda bilgilendirme yapmak istiyorum" anlamını ver; ekte gönderilen bilgilendirme kartlarının yeni bir ürün listesi değil mevcut düzeninizdeki destekleri açıkladığını belirt. Hasta kaydında/menüsünde yalnızca kollajen yazsa bile, programımızın temel destekleri olan Boswellia, Kurkumin, Bromelain, Koenzim Q10 ve Astaksantin/Resveratrol arasından mutlaka 2–4 tanesini adıyla anarak etkilerini ve sınırlarını anlat; genel D vitamini, B12, magnezyum, çinko dersine sapma!');
+            }
             return (olcumBlock ? olcumBlock + '\n\n' : '') + rules.join('\n');
         }
 
@@ -28874,7 +28878,8 @@ HAFTA VERİSİ:
                         body: JSON.stringify({
                             model: selectedModel,
                             messages: [{ role: 'user', content: prompt }],
-                            temperature: 0.3
+                            temperature: 0.3,
+                            response_format: { type: 'json_object' }
                         })
                     });
                     const data = await res.json();
@@ -28918,16 +28923,42 @@ HAFTA VERİSİ:
             },
 
             parseAIResponse: function (responseText) {
+                const raw = String(responseText || '');
                 try {
-                    return ShoppingListManager.parseAIResponse(responseText);
+                    let jsonStr = raw;
+                    const jsonMatch = raw.match(/```json\s*([\s\S]*?)\s*```/i);
+                    if (jsonMatch) {
+                        jsonStr = jsonMatch[1];
+                    } else {
+                        const s = raw.indexOf('{');
+                        const e = raw.lastIndexOf('}');
+                        if (s !== -1 && e !== -1) jsonStr = raw.substring(s, e + 1);
+                    }
+                    jsonStr = jsonStr
+                        .replace(/,\s*}/g, '}')
+                        .replace(/,\s*]/g, ']')
+                        .replace(/[\x00-\x09\x0B\x0C\x0E-\x1F\x7F]/g, '')
+                        .trim();
+                    try {
+                        return JSON.parse(jsonStr);
+                    } catch (firstErr) {
+                        const fixed = jsonStr
+                            .replace(/(^|[{,]\s*)([A-Za-z_]\w*)(\s*:)/gm, '$1"$2"$3')
+                            .replace(/\r?\n/g, ' ');
+                        return JSON.parse(fixed);
+                    }
                 } catch (e) {
+                    const wpMatch = raw.match(/"whatsappMesaji"\s*:\s*"((?:[^"\\]|\\.)*)"/);
+                    const safeWp = wpMatch
+                        ? wpMatch[1].replace(/\\"/g, '"').replace(/\\n/g, ' ')
+                        : (raw.trim().startsWith('{') ? '' : raw);
                     return {
                         ozet: 'Hazırlık planı oluşturuldu.',
                         toplamSure: '',
                         topluHazirlik: [],
                         zamanCizelgesi: [],
                         tazeYapilacaklar: [],
-                        whatsappMesaji: sanitizeAiMessageFormatting(responseText || '')
+                        whatsappMesaji: sanitizeAiMessageFormatting(safeWp)
                     };
                 }
             },
