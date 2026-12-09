@@ -1501,7 +1501,7 @@
         "günlük ortalama 5000 adım önerilir",
         "günlük su tüketimi 2 litrenin üzerinde olması önerilir"
       ],
-      "gptMesaj": "Merhaba İpek Hanım, ben Dr. Mustafa. Nasılsınız? Umarım her şey yolundadır. Pazartesi günü itibarıyla programımızda altıncı haftaya başlıyoruz.\n\nBu hafta menünüzde mikrobesinlerin önemine odaklanıyoruz. Mikrobesinler, vücudumuzun sağlıklı işleyişi için gereken vitaminler ve minerallerden oluşur. Özellikle bu süreçte D vitamini, B12 vitamini, çinko, magnezyum ve C vitamini gibi mikrobesinler büyük rol oynar. Örneğin, tavuklu salata ve yoğurtlu kırmızı pancar salatası gibi öğünler, hem lezzetli hem de bu önemli besinleri almanıza yardımcı olacak. \n\nAyrıca, menünüzde yer alan ızgara ya da fırında balık, omega-3 yağ asitleriyle zengin bir protein kaynağıdır. Bu haftaki menümüzdeki sebze ve kuruyemişler de lif ve sağlıklı yağlar açısından zengin olup, vücut sağlığınıza katkı sağlayacaktır. \n\nGözlemleriniz ve hissettikleriniz bu süreçte önemli. Bu haftaki yemeklerinizi deneyimlerken, vücudunuzun tepkilerini gözlemlemenizi öneriyorum. Hem bedeninizi hem de ruhunuzu nasıl hissettiğinizi paylaşmayı unutmayın.\n\nHer zaman olduğu gibi bize ulaşabilirsiniz. Gözlemlerinizi ve yorumlarınızı da merak ediyorum.\n\nDr. Mustafa",
+      "gptMesaj": "Merhaba İpek Hanım, ben Dr. Mustafa. Nasılsınız? Umarım her şey yolundadır. Pazartesi günü itibarıyla programımızda altıncı haftaya başlıyoruz.\n\nBu hafta menünüzde mikrobesinlerin önemine odaklanıyoruz. Mikrobesinler, vücudumuzun sağlıklı işleyişi için gereken vitaminler ve minerallerden oluşur. Özellikle bu süreçte D vitamini, B12 vitamini, çinko, magnezyum ve C vitamini gibi mikrobesinler büyük rol oynar. Örneğin, tavuklu salata ve yoğurtlu kırmızı pancar salatası gibi öğünler, hem lezzetli hem de bu önemli besinleri almanıza yardımcı olacak. \n\nAyrıca, menünüzde yer alan ızgara ya da fırında balık, omega-3 yağ asitleriyle zengin bir protein kaynağıdır. Bu haftaki menümüzdeki sebze ve kuruyemişler de lif ve sağlıklı yağlar açısından zengin olup, vücut sağlığınıza katkı sağlayacaktır. \n\nGözlemleriniz ve hissettikleriniz bu süreçte önemli. Bu haftaki yemeklerinizi deneyimlerken, vücudunuzun tepkilerini gözlemlemenizi öneriyorum. Hem bedeninizi hem de ruhunuzu nasıl hissettiğinizi paylaşmayı unutmayın.\n\nBu hafta yemekleri mutfakta daha pratik ve zamandan tasarruf ederek hazırlayabilmeniz için size ilettiğimiz Haftalık Hazırlık ve Alışveriş Rehberi dosyasını incelemenizi öneririm. Örneğin Pazar günü ketojenik simidi ve ıspanaklı böreği hazırlayıp Çarşamba akşamı tavuklu bamya ve tavuklu domates çorbasını yaparak haftayı taze ve rahat geçirebilirsiniz.\n\nHer zaman olduğu gibi bize ulaşabilirsiniz. Gözlemlerinizi ve yorumlarınızı da merak ediyorum.\n\nDr. Mustafa",
       "kilitli": false,
       "ozelTabFormat": false,
       "pdfFile": {},
@@ -1595,11 +1595,125 @@
         "günlük ortalama 5000 adım önerilir",
         "günlük su tüketimi 2 litrenin üzerinde olması önerilir"
       ],
-      "ekNotlar": ""
+      "ekNotlar": "",
+      "mealPrepPlan": {
+        "data": {
+          "girisMesaji": "Pazar günü ve Çarşamba akşamı olarak iki kısa güne bölmek, mutfakta işleri daha pratik hale getirir ve yemeklerin tazeliğini korur. Bu sayede, her gün taze ve lezzetli yemekler hazırlamak için daha az zaman harcarsınız.",
+          "ozetPazar": "Pazar Günü (~60-75 dk): Pazartesi → Çarşamba yemekleri ve haftalık ekmek/börekler",
+          "ozetCarsamba": "Çarşamba Akşamı (~45-60 dk): Perşembe → Pazar yemekleri",
+          "toplamSure": "Pazar + Çarşamba",
+          "fazlar": [
+            {
+              "fazBaslik": "1. Hazırlık: Pazar Günü (Pazartesi → Çarşamba Yemekleri ve Ekmekler)",
+              "sure": "60 - 75 dk",
+              "adimlar": [
+                {
+                  "zaman": "0 - 15 dk",
+                  "baslik": "Fırın açılışı ve ekmek/börek hazırlığı",
+                  "detaylar": [
+                    "Ketojenik simidi hazırlamak için mozzarella ve krem peynirini kısık ateşte eritin. Diğer malzemeleri ekleyip yoğurun ve simit şekli verin. 180 derecede 15-20 dakika pişirin.",
+                    "Lifli ekmek hamurunu hazırlayın ve yağlı kağıt üzerinde ekmek şekli verin. 175 derecede 60 dakika pişirin."
+                  ]
+                },
+                {
+                  "zaman": "15 - 45 dk",
+                  "baslik": "Fırın çalışırken Pazartesi-Çarşamba yemekleri",
+                  "detaylar": [
+                    "Köfte malzemelerini bir kapta yoğurun ve buzdolabında dinlendirin. Ardından şekil verip pişirin.",
+                    "Ispanaklı börek için ıspanağı zeytinyağında soteleyin, soğutun ve diğer malzemelerle karıştırarak fırında pişirin."
+                  ]
+                },
+                {
+                  "zaman": "45 - 75 dk",
+                  "baslik": "Soğutma, dilimleme ve saklama kaplarına alma",
+                  "detaylar": [
+                    "Pişen köfteyi oda sıcaklığında soğutun, ardından hava almayan cam kaplara alın.",
+                    "Ispanaklı böreği de soğutun ve dilimleyerek saklayın."
+                  ]
+                }
+              ]
+            },
+            {
+              "fazBaslik": "2. Hazırlık: Çarşamba Akşamı (Perşembe → Pazar Yemekleri)",
+              "sure": "45 - 60 dk",
+              "adimlar": [
+                {
+                  "zaman": "0 - 20 dk",
+                  "baslik": "Hafta sonu yemeklerinin ön hazırlığı",
+                  "detaylar": [
+                    "Tavuklu bamya için tavukları doğrayın ve pişirin. Diğer malzemeleri ekleyip pişirmeye devam edin.",
+                    "Tavuklu domates çorbası için tereyağında un kavurun ve diğer malzemeleri ekleyin."
+                  ]
+                },
+                {
+                  "zaman": "20 - 55 dk",
+                  "baslik": "Pişirme, soğutma ve cam kaplara alma",
+                  "detaylar": [
+                    "Fırınlanmış peynirli taze fasulyeyi hazırlayın ve fırında pişirin.",
+                    "Çıtır tavuk için tavukları baharatlarla karıştırıp fırında pişirin. Soğutun ve saklayın."
+                  ]
+                }
+              ]
+            }
+          ],
+          "topluHazirlik": [
+            {
+              "yemek": "Ketojenik Simit",
+              "saklama": "Buzdolabı 2-3 gün / Dondurucu",
+              "nasil": "Soğuduktan sonra hava almayan cam kapta buzdolabında saklayın. Kalan simidi aralarına yağlı kâğıt koyarak derin dondurucuya kaldırın. Tüketmeden önce buzdolabında çözdürün."
+            },
+            {
+              "yemek": "Ispanaklı Börek",
+              "saklama": "Buzdolabı 2-3 gün",
+              "nasil": "Soğuduktan sonra dilimleyip hava almayan cam kapta saklayın. Tüketmeden önce fırında ısıtabilirsiniz."
+            },
+            {
+              "yemek": "Köfte",
+              "saklama": "Buzdolabı 2-3 gün / Dondurucu",
+              "nasil": "Soğuduktan sonra hava almayan cam kapta buzdolabında saklayın. Dondurucuya kaldırdığınız köfteleri, tüketmeden önce fırında veya tavada ısıtabilirsiniz."
+            },
+            {
+              "yemek": "Tavuklu Bamya",
+              "saklama": "Buzdolabı 2-3 gün",
+              "nasil": "Soğuduktan sonra hava almayan cam kapta saklayın. Tüketmeden önce ocakta ısıtabilirsiniz."
+            },
+            {
+              "yemek": "Tavuklu Domates Çorbası",
+              "saklama": "Buzdolabı 2-3 gün",
+              "nasil": "Soğuduktan sonra hava almayan cam kapta saklayın. Tüketmeden önce ocakta ısıtabilirsiniz."
+            },
+            {
+              "yemek": "Fırınlanmış Peynirli Taze Fasulye",
+              "saklama": "Buzdolabı 2-3 gün",
+              "nasil": "Soğuduktan sonra hava almayan cam kapta saklayın. Tüketmeden önce fırında ısıtabilirsiniz."
+            },
+            {
+              "yemek": "Çıtır Tavuk",
+              "saklama": "Buzdolabı 2-3 gün",
+              "nasil": "Soğuduktan sonra hava almayan cam kapta saklayın. Tüketmeden önce fırında ısıtabilirsiniz."
+            }
+          ],
+          "tazeYapilacaklar": [
+            {
+              "yemek": "Yumurta/Omlet",
+              "neden": "Yumurta günlük taze yapılmalı çünkü lezzeti ve besin değeri en yüksek seviyede olur.",
+              "pratikIpucu": "Yumurtaları pişirmeden önce sadece sebzeleri doğrayıp hazırlayabilirsiniz."
+            },
+            {
+              "yemek": "Izgara veya Fırında Balık",
+              "neden": "Balık taze yapılmalı çünkü en iyi lezzeti ve besin değerini korur.",
+              "pratikIpucu": "Balığı marine edip buzdolabında bekletebilir, pişirme gününde sadece fırına verebilirsiniz."
+            }
+          ],
+          "whatsappMesaji": "Bu hafta yemekleri mutfakta daha pratik ve zamandan tasarruf ederek hazırlayabilmeniz için size ilettiğimiz Haftalık Hazırlık ve Alışveriş Rehberi dosyasını incelemenizi öneririm. Örneğin Pazar günü ketojenik simidi ve ıspanaklı böreği hazırlayıp Çarşamba akşamı tavuklu bamya ve tavuklu domates çorbasını yaparak haftayı taze ve rahat geçirebilirsiniz."
+        },
+        "collectedText": "HASTA: İPEK ÖZCAN | HAFTA: 6\n\n=== EŞLEŞEN TARİF KARTLARI (MALZEME VE YAPILIŞ) ===\n\n--- Tavuk Salatası (porsiyon) ---\nMalzemeler:\n200 gram Tavuk göğsü, 5 yaprak marul, 1 adet küçük salatalık, 2 adet cherry domates, Yarım avokado, Ketojenik sos (zeytinyağı ve limon)\nYapılış:\n200 gram Tavuk göğsünü uzun dilimler şeklinde doğrayıp ızgarada veya tavada pişirin. Ardından, marul, salatalık ve domatesleri doğrayıp üzerine zeytinyağı ve biraz limon sıkın. Salatanın üzerine tavukları dizerek tabağınızın yanına yarım avokado dilimleyin. afiyet olsun\n(Servis: 1 kişi)\n\n--- Ketojenik Simit (porsiyon) ---\nMalzemeler:\n2 su bardağı rendelenmiş mozzarella, peyniri, 2 yemek kaşığı krem peynir, 1,5 su bardağı badem unu, 1 adet yumurta, 1 çay kaşığı kabartma tozu, 1 çay kaşığı tuz, Üzeri için:, 1 adet yumurta sarısı, 2 yemek kaşığı susam\nYapılış:\nKısık ateşte mozzarella ve krem peynirini eritin. Susam hariç diğer malzemeleri ekleyip yoğurun. Ele yapışmayan yumuşak bir hamur olsun. Elinizi hafif ıslatarak hamuru dörde bölün. Simit şekli verin. Üzerine yumurta sarısı sürüp, susam serpin. 180 derece fırında 15-20 dakika kızarıncaya kadar kontrollü pişirin. Afiyet olsun!\n(Servis: 4 adet simit)\n\n--- Keto Köfte (porsiyon) ---\nMalzemeler:\n500 gr kıyma, 1 adet küçük boy soğan, 1/2 (50 gr) su bardağı badem unu, 1 adet yumurta, 5-6 dal maydanoz, 2 çay kaşığı tuz, 1 çay kaşığı karabiber, 1 çay kaşığı kimyon, 1 çay kaşığı pulbiber, 1 yemek kaşığı zeytinyağı, 2 çay kaşığı sarımsak tozu ya da 2 diş sarımsak\nYapılış:\nSoğanları blendırda çekin. Maydanozları küçük küçük doğrayın. Listedeki tüm malzemeleri bir kaseye koyup yoğurun. Yarım saat buzdolabında dinlendirin. Arından şekil vererek fırında veya tavada pişirebilirsiniz. Afiyet olsun!\n(Servis: 3 kişilik)\n\n--- Ispanaklı Börek (porsiyon) ---\nMalzemeler:\n200 gr taze ıspanak, doğranmış, 30 gr beyaz peynir, ufalanmış, 2 yumurta, 2 yemek kaşığı badem unu, 30 gr rendelenmiş parmesan ya da, kaşar peyniri, 2 yemek kaşığı krema krema, 1 çay kaşığı tuz, 1/2 çay kaşığı karabiber, 1 yemek kaşığı zeytinyağı, değerleri:\nYapılış:\nFırını önceden (175°C) ısıtın. Bir tavada zeytinyağını orta ateşte ısıtın. Ispanağı ekleyin ve solana kadar pişirin. Soğumaya bırakın ve fazla nemini sıkın. Bir kasede yumurta, badem unu, parmesan peyniri, krema, tuz ve karabiberi çırpın. Pişmiş ıspanağı ve ufalanmış beyaz peyniri karıştırın. Unlu karışımı börek tabanı olacak şekilde fırın kabına yayın ve 10 dakika pişirin. ardından ıspanaklı karşımı üzerine yayın. 15 dakika daha pişirin. Servis etmeden önce biraz soğumasını bekleyin. Afiyet olsun!\n(Servis: etmeden önce biraz soğumasını bekleyin. Afiyet)\n\n--- Tavuklu Bamya (1 porsiyon) (porsiyon) ---\nMalzemeler:\n500g tavuk göğsü, 5 yemek kaşığı zeytinyağı, 1 adet soğan, 3 adet yeşil biber, 1 adet domates, 1 yemek kaşığı domates salçası, Tuz, Karabiber, Pul biber, 500g bamya, 1 adet limon suyu, 6 su bardağı sıcak su\nYapılış:\nTencereye kuşbaşı şeklinde doğranmış tavuk göğsünü alın. Tavukları suyunu salıp çekinceye kadar pişirin. Zeytinyağı, doğranmış soğan ve yeşil biberi ekleyip kavurmaya devam edin. Doğranmış domates, domates salçası, tuz, karabiber ve pul biberi ekleyerek 2-3 dakika kavurun. Temizlenmiş taze bamyayı ilave edip 5 dakika daha kavurun. Eğer dondurulmuş bamya kullanacaksanız daha fazla kavurmanıza gerek yok. Limon suyu ve sıcak suyu ekleyerek karıştırın. Bamyaları ezmeden ara ara karıştırarak kontrollü bir şekilde yumuşayıncaya kadar pişirin. Tavuklu bamya yemeğiniz servise hazır. Afiyet olsun!\n(Servis: 4 kişilik)\n\n--- Yoğurtlu Pancar Salatası (porsiyon) ---\nMalzemeler:\n100 gram kırmızı pancar, 1 yemek kaşığı zeytinyağı, 2 yemek kaşığı ev yoğurdu, Tuz ve dilediğiniz baharatlar, 1 ceviz içi, 2-3 dal dereotu\nYapılış:\n100 gram pancarın kabuklarını soyalım. Ardından rendelerek 1 yemek kaşığı zeytinyağı ile birlikte, bir tavaya alıp orta kısık ateşte diriliklerini kaybedene kadar soteleyin. Daha sonra soğumaya bırakın. 2 yemek kaşığı yoğurt ile karıştırın. Tuz ve dilediğiniz baharatları ekleyerek servis tabağına alın. Tabağınızın üzerini semizotu ve ceviz içi ile süsleyebilirsiniz. Afiyet olsun.\n(Servis: tabağına)\n\n--- Domates çorbası (porsiyon) ---\nMalzemeler:\n3 yemek kaşığı tereyağı, 3 yemek kaşığı bakla unu, 1,5 su bardağı domates püresi, 1 tatlı kaşığı domates salçası, 1 litre su ya da tavuk suyu, tuz, 1 tatlı kaşığı toz kırmızı biber, 1 çay kaşığı karabiber, Üzeri için, 50 gram kaşar peyniri rendesi\nYapılış:\nTereyağını tencereye alın. Üzerine unu ekleyip kavurun. Un kokusu gidince domates püresi ve salçayı ekleyin. Biraz daha kavurun. tuzu ve biberleri ekleyin. Üzerine suyu ekleyin ve kaynatın. Kıvamı koyu olursa biraz daha su ekleyebilirsiniz. Servis aşamasında rendelenmiş kaşar peyniri ekleyin. Afiyet olsun!\n(Servis: aşamasında)\n\n--- Fırınlanmış Peynirli Taze Fasulye Graten (porsiyon) ---\nMalzemeler:\n150 gram taze fasulye, 100 gram beyaz peynir, 1 çay bardağı sıvı krema, 2 adet yumurta, 1 yemek kaşığı zeytinyağı, 1 diş sarımsak (isteğe bağlı), Tuz, karabiber, pul biber, üzeri için 50 gram kaşar peyniri\nYapılış:\nTaze fasulyeleri temizleyip istediğiniz boyda kırın. Kaynar tuzlu suda yumuşayana kadar (5-6 dakika) haşlayın ve suyunu süzün. Ayrı bir kapta beyaz peynir, yumurta, krema ve baharatları karıştırın. Fasulyeleri fırın kabına alın, karışımı üzerine dökün. Üzerine kaşarı serpip 180°C’de 20-25 dakika fırınlayın.\n(Servis: 2 kişilik)\n\n--- Cevizli Browni Kek (porsiyon) ---\nMalzemeler:\n3 yumurta, 80 gram %80 (ve üzeri) bitter çikolata, 100 gram tatlandırıcı (eritritol veya stevia), 100 gram tereyağı, 3 ceviz\nYapılış:\nYumurtaları ve eritritolü (veya steviayı) iyice çırparak homojen hale getirin. Tereyağını eritip üzerine bitter çikolatayı ekleyin. Eriyen çikolata karışımını ve ince dövülmüş cevizleri yumurta karışımına ekleyin. 180 derecede 17 dakika pişirin. Bekledikçe kıvam alacaktır.\n(Servis: 6 kişilik)\n\n--- Lifli Ekmek (porsiyon) ---\nMalzemeler:\n4 yumurta, 280 gram sıcak su, 12 gram kuru maya, 10 gram tatlandırıcı, 30 gram zeytinyağı, 20 gram karnıyarık otu tozu, 120 gram bambu lifi, Bir fiske tuz\nYapılış:\nKuru malzemeleri bir kapta karıştırın. Ilık su, maya ve tatlandırıcıyı karıştırıp 10 dakika bekletin. İçerisine yağ ekleyip sıvı karışımı un karışımına ekleyin. Yumurtaları da ekleyip mikser ile karıştırın. Yağlı kağıt üzerinde ekmek şekli verin. üzerine bıçak yardımı ile derin çizik atın. 1 saat mayalandırın. 175 derecede 60 dakika pişirin. Fırın teli üzerinde soğumaya bırakın. Afiyet olsun!\n(Servis: 10 dilim)\n\n--- Tavuklu Domates Çorbası (porsiyon) ---\nMalzemeler:\n150 gram domates püresi, 1 tatlı kaşığı salça, 1 yemek kaşığı lupin unu, 1 yemek kaşığı tereyağı, 100 gram tavuk göğsü, 2 su bardağı tavuk suyu, İstenilen baharatlar, değerleri:\nYapılış:\n1 yemek kaşığı tereyağ ile lupin ununu kavurun. Üzerine 1 tatlı kaşığı salçayı ekleyip kavurmaya devam edin. Üzerine domates sosunu ekleyin, biraz daha kavurun. Baharatları ekleyin. Üzerine 2 su bardağı tavuk suyu ve 100 gram tiftiklenmiş tavuk göğüs etlerini ekleyin. 10 dakika kaynasın. Afiyet olsun.\n(Servis: 4 kişi)\n\n--- Çıtır Tavuk (porsiyon) ---\nMalzemeler:\n200 gr tavuk fleto, 100 gr sıvı krema, 3 yemek kaşığı susam unu (susamı, robotta çekerek kullanabilirsiniz), Baharatlar: kimyon, karabiber, köri,, kajun, zerdeçal, kekik, tuz\nYapılış:\nTavukları 5 cm’lik şeritler halinde doğrayın. Sıvı krema ve tuz ile karıştırın. Susam ununun içine baharatları ekleyin. Tavukları bu karışıma bulayıp fırın tepsisine dizin. 180 derecede kızarıncaya kadar pişirin. Afiyet olsun!\n(Servis: 1 kişilik)\n\n--- Tavuk Güveç (porsiyon) ---\nMalzemeler:\n200 gr tavuk fileto, 2 yemek kaşığı zeytinyağı, 1 orta boy soğan, doğranmış, 1 diş sarımsak, kıyılmış (isteğe bağlı), 1 büyük domates, doğranmış, 1 adet biber, doğranmış, 1 tatlı kaşığı domates salçası, 1 su bardağı su, 1 çay kaşığı kırmızı biber, 1/2 çay kaşığı kimyon, 1/2 çay kaşığı tuz, 1/2 çay kaşığı karabiber, değerleri:\nYapılış:\nZeytinyağını büyük bir tencerede orta ateşte ısıtın. Tavuk filetolearı kuşbaşı şekline doğrayın. Bir tencerede soğan ve sarımsağı yumuşayana kadar soteleyin. Tavuk etini üzerine ekleyin. Tavuklar kızarana kadar kavurun. Domates, biber ve salçayı ekleyin. 5 dakika pişirin. Bir su bardağı suyu, kırmızı biberi, kimyonu, tuzu ve karabiberi ekleyin. Bir taşım kaynatın, ardından ısıyı düşürün ve yarım saat pişirin.\n(Servis: 2 kişilik)\n\n=== HAFTALIK YEMEK PLANI (GÜNLERE GÖRE) ===\n--- PAZARTESİ - ÇARŞAMBA YEMEKLERİ ---\nsali\nöğle (tercihen saat 12:00 civarında)\nketojenik simit\nbeyaz peynir\nsalatalık (orta boy), cherry domates (2 adet), 4-5 dal roka, 4-5 dal tere, 2 adet küçük yeşil biber+1 tatlı kaşığı zeytinyağı\nçiğ badem (10 adet)\nzeytin (10 adet)\nakşam (tercihen hava kararınca)\nköfte\nmevsim salata (marul, dereotu, roka, kırmızı lahana, yarım turp, yarım kırmızı pancar +1 yemek kaşığı zeytinyağı)\nkollajen (1 ölçek 10 gram)\nçarşamba\nöğle (tercihen saat 12:00 civarında)\nispanaklı börek\ntulum / kaşar peyniri (50 gram)\nzeytin (5 adet)\nyeşillikler (dereotu, roka, marul, sirke ve limon +1 yemek kaşığı zeytinyağı ile)\nçiğ badem (20 adet)\nakşam (tercihen hava kararınca)\ntavuklu bamya yemeği\nyoğurtlu kırmızı pancar salatası\n--- PERŞEMBE - PAZAR YEMEKLERİ ---\nperşembe\nöğle (tercihen saat 12:00 civarında)\nketojenik simit\ntulum peyniri veya kaşar peyniri (30 gram)\nzeytin (10 adet)\nyeşillikler (dereotu, roka, marul, sirke ve limon +1 yemek kaşığı zeytinyağı ile)\nfındık (20 adet)\nbitter çikolata (2 kare)\nakşam (tercihen hava kararınca)\nızgara ya da fırında balık (çupra, levrek, alabalık vs.)\nroka salatası (yarım bağ roka, 1 adet küçük salatalık, 3 adet cherry domates, yarım kırmızı soğan + limon, 1 yemek kaşığı zeytinyağı\nkollajen (1 ölçek 10 gram)\ncuma\nöğle (tercihen saat 12:00 civarında)\nkavurmalı yumurta (2 yumurta, 50 gr. kavurma,istenilen baharatlar)\ntulum peyniri veya kaşar peyniri (50 gram)\nzeytin (5 adet)\nçiğ badem (10 adet)\nyeşillikler (4 yaprak marul, 4-5 yaprak roka, 1 adet küçük salatalık+ limon ve sirke ile)\nakşam (tercihen hava kararınca)\ntavuklu domates çorbası\nfırınlanmış peynirli taze fasulye graten\ncevizli browni kek\nkollajen (1 ölçek 10 gram)\ncumartesi̇\nöğle (tercihen saat 12:00 civarında)\nhaşlanmış yumurta (1 adet)\ntulum peyniri veya kaşar peyniri (30 gram)\nzeytin (5 adet)\nçiğ badem (10 adet)\nlifli ekmek\nyeşillikler (dereotu, roka, marul, sirke ve limon+ 1 yemek kaşığı zeytinyağı ile)\nakşam (tercihen hava kararınca)\ntavuklu domates çorbası\nçıtır tavuk\npazar\nöğle (tercihen saat 12:00 civarında)\nmenemen (2 yumurta ile)\ntulum peyniri veya kaşar peyniri (50 gram)\nzeytin (5 adet)\nsalatalık (orta boy), cherry domates (2 adet), 4-5 dal roka, 4-5 dal tere, 2 adet küçük yeşil biber+1 tatlı kaşığı zeytinyağı\nlifli ekmek\nçiğ badem (10 adet)\nakşam (tercihen hava kararınca)\ntavuk güveç\nköz biber salatası (1 adet kapya biber, 2 adet kornişon turşu, 4 adet ceviz, 1 tatlı kaşığı zeytinyağı, tuz ve limon)\nkollajen (1 ölçek 10 gram)\nara öğün (tercihen saat 15:00-16:00 civarında): maden suyu (2 çimdik kaya tuzu ve limon 5-10 damla limon sıkılmış şekilde)\ngünlük ortalama 5000 adım önerilir\ngünlük su tüketimi 2 litrenin üzerinde olması önerilir\n--- DİĞER ---\ni̇pek özcan / 14-20 aralik 2026\nhafta\npazartesi̇\nöğle (tercihen saat 12:00 civarında)\nsahanda yumurta (1 yumurta, 1 tatlı kaşığı tereyağ)\nbeyaz peynir\nyeşillikler (dereotu, roka, marul, sirke ve limon +1 yemek kaşığı zeytinyağı ile)\nzeytin (5 adet)\nakşam (tercihen hava kararınca)\ntavuklu salata\nkabak çekirdeği (1 avuç)\nkollajen (1 ölçek 10 gram)\n\n=== HAFTALIK EKMEK / HAMUR İŞİ DİLİM HESABI (KOD İLE HESAPLANDI) ===\n- ketojenik simit: Pazartesi → Çarşamba toplam 1 adet, Perşembe → Pazar toplam 1 adet (Haftalık menüde toplam: 2 adet). Talimat: İlk 1 adetini cam kapta buzdolabına koy; kalanları (Perşembe → Pazar için 1 adet ve varsa artanları) aralarına yağlı kâğıt koyarak derin dondurucuya kaldır ve Çarşamba akşamı dolaba indirip çözdür.\n- lifli ekmek: Yalnızca Perşembe → Pazar döneminde toplam 2 dilim tüketilecek. Talimat: Pazar günü hazırladıysan tamamını aralarına yağlı kâğıt koyarak derin dondurucuya kaldır ve Çarşamba akşamı buzdolabına indirip çözdür.\n\n=== KARTI OLMAYAN DİĞER MENÜ ÖĞELERİ ===\ni̇pek özcan / 14-20 aralik 2026\nhafta\npazartesi̇\nöğle (tercihen saat 12:00 civarında)\nsahanda yumurta (1 yumurta, 1 tatlı kaşığı tereyağ)\nbeyaz peynir\nyeşillikler (dereotu, roka, marul, sirke ve limon +1 yemek kaşığı zeytinyağı ile)\nzeytin (5 adet)\nakşam (tercihen hava kararınca)\nkabak çekirdeği (1 avuç)\nkollajen (1 ölçek 10 gram)\nsali\nöğle (tercihen saat 12:00 civarında)\nbeyaz peynir\nsalatalık (orta boy), cherry domates (2 adet), 4-5 dal roka, 4-5 dal tere, 2 adet küçük yeşil biber+1 tatlı kaşığı zeytinyağı\nçiğ badem (10 adet)\nzeytin (10 adet)\nakşam (tercihen hava kararınca)\nmevsim salata (marul, dereotu, roka, kırmızı lahana, yarım turp, yarım kırmızı pancar +1 yemek kaşığı zeytinyağı)\nkollajen (1 ölçek 10 gram)\nçarşamba\nöğle (tercihen saat 12:00 civarında)\ntulum / kaşar peyniri (50 gram)\nzeytin (5 adet)\nyeşillikler (dereotu, roka, marul, sirke ve limon +1 yemek kaşığı zeytinyağı ile)\nçiğ badem (20 adet)\nakşam (tercihen hava kararınca)\nperşembe\nöğle (tercihen saat 12:00 civarında)\nketojenik simit\ntulum peyniri veya kaşar peyniri (30 gram)\nzeytin (10 adet)\nyeşillikler (dereotu, roka, marul, sirke ve limon +1 yemek kaşığı zeytinyağı ile)\nfındık (20 adet)\nbitter çikolata (2 kare)\nakşam (tercihen hava kararınca)\nızgara ya da fırında balık (çupra, levrek, alabalık vs.)\nroka salatası (yarım bağ roka, 1 adet küçük salatalık, 3 adet cherry domates, yarım kırmızı soğan + limon, 1 yemek kaşığı zeytinyağı\nkollajen (1 ölçek 10 gram)\ncuma\nöğle (tercihen saat 12:00 civarında)\nkavurmalı yumurta (2 yumurta, 50 gr. kavurma,istenilen baharatlar)\ntulum peyniri veya kaşar peyniri (50 gram)\nzeytin (5 adet)\nçiğ badem (10 adet)\nyeşillikler (4 yaprak marul, 4-5 yaprak roka, 1 adet küçük salatalık+ limon ve sirke ile)\nakşam (tercihen hava kararınca)\nkollajen (1 ölçek 10 gram)\ncumartesi̇\nöğle (tercihen saat 12:00 civarında)\nhaşlanmış yumurta (1 adet)\ntulum peyniri veya kaşar peyniri (30 gram)\nzeytin (5 adet)\nçiğ badem (10 adet)\nyeşillikler (dereotu, roka, marul, sirke ve limon+ 1 yemek kaşığı zeytinyağı ile)\nakşam (tercihen hava kararınca)\npazar\nöğle (tercihen saat 12:00 civarında)\nmenemen (2 yumurta ile)\ntulum peyniri veya kaşar peyniri (50 gram)\nzeytin (5 adet)\nsalatalık (orta boy), cherry domates (2 adet), 4-5 dal roka, 4-5 dal tere, 2 adet küçük yeşil biber+1 tatlı kaşığı zeytinyağı\nlifli ekmek\nçiğ badem (10 adet)\nakşam (tercihen hava kararınca)\nköz biber salatası (1 adet kapya biber, 2 adet kornişon turşu, 4 adet ceviz, 1 tatlı kaşığı zeytinyağı, tuz ve limon)\nkollajen (1 ölçek 10 gram)\nara öğün (tercihen saat 15:00-16:00 civarında): maden suyu (2 çimdik kaya tuzu ve limon 5-10 damla limon sıkılmış şekilde)\ngünlük ortalama 5000 adım önerilir\ngünlük su tüketimi 2 litrenin üzerinde olması önerilir",
+        "createdAt": "2026-12-09T05:37:06.926Z"
+      }
     }
   ],
   "olusturmaTarihi": "2026-11-10T07:36:43.050Z",
   "yeniSistem": true,
-  "sonGuncelleme": "2026-12-09T05:36:45.550Z",
+  "sonGuncelleme": "2026-12-09T05:37:13.819Z",
   "githubKaydedildi": true
 }
