@@ -1,809 +1,826 @@
 {
-  "id": 1796651862937,
-  "isim": "BİNNAZ KILIÇ",
-  "not": "",
-  "arsiv": false,
-  "haftalar": [
-    {
-      "haftaNo": 1,
-      "baslangic": "2026-12-07",
-      "bitis": "2026-12-13",
-      "aciklama": "",
-      "pdf": null,
-      "pdfName": "BİNNAZ KILIÇ 9-13 ARALIK 1. HAFTA.pdf",
-      "pdfOrijinalIsim": "BİNNAZ KILIÇ 9-13 ARALIK 1. HAFTA.pdf",
-      "pdfYolu": "pdfs/BİNNAZ KILIÇ 9-13 ARALIK 1. HAFTA.pdf",
-      "githubUrl": "https://github.com/lipodemmerkezi/zip/blob/main/pdfs/BİNNAZ KILIÇ 9-13 ARALIK 1. HAFTA.pdf",
-      "indirmeUrl": "https://raw.githubusercontent.com/lipodemmerkezi/zip/main/pdfs/BİNNAZ KILIÇ 9-13 ARALIK 1. HAFTA.pdf",
-      "kayitTarihi": "2026-12-07T13:58:50.699Z",
-      "tarifKartlar": [
+    "id": 1796651862937,
+    "isim": "BİNNAZ KILIÇ",
+    "not": "",
+    "arsiv": false,
+    "haftalar": [
         {
-          "tarifAdi": "haşhaş ezmesi ekmeği (1 dilim)",
-          "kartResmi": "hashas_ezmesi_ekmegi.jpg",
-          "kartData": "https://lipodemmerkezi.github.io/zip/tarifler/hashas_ezmesi_ekmegi.jpg",
-          "eslesmeTuru": "tam eşleşme"
+            "haftaNo": 1,
+            "baslangic": "2026-12-07",
+            "bitis": "2026-12-13",
+            "aciklama": "",
+            "pdf": null,
+            "pdfName": "BİNNAZ KILIÇ 9-13 ARALIK 1. HAFTA.pdf",
+            "pdfOrijinalIsim": "BİNNAZ KILIÇ 9-13 ARALIK 1. HAFTA.pdf",
+            "pdfYolu": "pdfs/BİNNAZ KILIÇ 9-13 ARALIK 1. HAFTA.pdf",
+            "githubUrl": "https://github.com/lipodemmerkezi/zip/blob/main/pdfs/BİNNAZ KILIÇ 9-13 ARALIK 1. HAFTA.pdf",
+            "indirmeUrl": "https://raw.githubusercontent.com/lipodemmerkezi/zip/main/pdfs/BİNNAZ KILIÇ 9-13 ARALIK 1. HAFTA.pdf",
+            "kayitTarihi": "2026-12-07T13:58:50.699Z",
+            "tarifKartlar": [
+                {
+                    "tarifAdi": "haşhaş ezmesi ekmeği (1 dilim)",
+                    "kartResmi": "hashas_ezmesi_ekmegi.jpg",
+                    "kartData": "https://lipodemmerkezi.github.io/zip/tarifler/hashas_ezmesi_ekmegi.jpg",
+                    "eslesmeTuru": "tam eşleşme"
+                },
+                {
+                    "tarifAdi": "kıymalı kabak/ kıymalı taze fasulye yemeği",
+                    "kartResmi": "kiymali_taze_fasulye.jpg",
+                    "kartData": "https://lipodemmerkezi.github.io/zip/tarifler/kiymali_taze_fasulye.jpg",
+                    "eslesmeTuru": "ardışık eşleşme"
+                },
+                {
+                    "tarifAdi": "cevizli kaşık salatası",
+                    "kartResmi": "cevizli_kasik_salatasi.jpg",
+                    "kartData": "https://lipodemmerkezi.github.io/zip/tarifler/cevizli_kasik_salatasi.jpg",
+                    "eslesmeTuru": "tam eşleşme"
+                },
+                {
+                    "tarifAdi": "sulu köfte",
+                    "kartResmi": "sulu_kofte.jpg",
+                    "kartData": "https://lipodemmerkezi.github.io/zip/tarifler/sulu_kofte.jpg",
+                    "eslesmeTuru": "tam eşleşme"
+                },
+                {
+                    "tarifAdi": "tavuk güveç",
+                    "kartResmi": "tavuk_guvec.jpg",
+                    "kartData": "https://lipodemmerkezi.github.io/zip/tarifler/tavuk_guvec.jpg",
+                    "eslesmeTuru": "manuel eşleştirme"
+                },
+                {
+                    "tarifAdi": "avokado ve rokalı salata",
+                    "kartResmi": "avokado_ve_rokali_salata.jpg",
+                    "kartData": "https://lipodemmerkezi.github.io/zip/tarifler/avokado_ve_rokali_salata.jpg",
+                    "eslesmeTuru": "manuel eşleştirme"
+                }
+            ],
+            "tarifler": [
+                "bi̇nnaz kiliç / 9-13 aralik 2026",
+                "her sabah güne başlarken:",
+                "ılık su + 1 yk. zeytinyağı + 5-10 damla limon - 1 yk. elma sirkesi",
+                "kurşun geçirmez kahve (1 fincan kahve + 1 tatlı kaşığı hindistan cevizi yağı veya tereyağı/sade yağ)",
+                "hafta",
+                "çarşamba",
+                "öğle (tercihen saat 12:00 civarında)",
+                "fırında domates soslu sebze kızartması (1 kabak, 3 yeşil biber, 1 adet orta boy patlıcan + üzerine 1 adet domates ve 1 diş",
+                "zeytin (10 adet)",
+                "mevsim yeşillikleri (4-5 dal dereotu,4-5 dal roka,4-5 dal maydanoz + 1 dilim limon ile",
+                "haşhaş ezmesi ekmeği (1 dilim)",
+                "ceviz (5 adet)",
+                "akşam (tercihen hava kararınca)",
+                "kıymalı kabak/ kıymalı taze fasulye yemeği",
+                "mevsim salata (marul, dereotu, roka, kırmızı lahana, yarım turp, yarım kırmızı pancar +1 yemek kaşığı zeytinyağı)",
+                "bitter çikolata (2 kare)",
+                "kollajen (1 ölçek 10 gram)",
+                "perşembe",
+                "öğle (tercihen saat 12:00 civarında)",
+                "sahanda yumurta (1 yumurta, 1 tatlı kaşığı tereyağ)",
+                "zeytin (10 adet)",
+                "salatalık (orta boy) + cherry domates (2 adet)",
+                "ceviz (5 adet)",
+                "akşam (tercihen hava kararınca)",
+                "tavuk sote (150 gr tavuk fleto, 1adet orta boy domates,1 adet yeşil biber, 5 adet mantar, 1 yemek kaşığı zeytinyağı)",
+                "cevizli kaşık salatası",
+                "çiğ badem (10 adet)",
+                "kollajen (1 ölçek 10 gram)",
+                "cuma",
+                "öğle (tercihen saat 12:00 civarında)",
+                "badem unlu krep (1 yumurta ve 1 çorba kaşığı badem ununu çırpın. i̇stediğiniz baharatları ekleyin1 tatlı kaşığı zeytinyağı",
+                "kısık ateşte arkalı önlü pişirin.)",
+                "ceviz (3 adet)",
+                "zeytin (5 adet)",
+                "salatalık (orta boy) + orta boy domates + 4-5 yaprak marul",
+                "akşam (tercihen hava kararınca)",
+                "sulu köfte",
+                "yeşil salata (marul, dereotu, roka, kırmızı lahana, 1yemek kaşığı zeytinyağı)",
+                "çiğ badem (10 adet)",
+                "kollajen (1 ölçek 10 gram)",
+                "cumartesi̇",
+                "öğle (tercihen saat 12:00 civarında)",
+                "mantarlı omlet (1 yumurta, 2 mantar, 1 biber, 1 tatlı kaşığı tereyağı, tuz, baharatlar)",
+                "yeşillikler (dereotu, roka, maydanoz, marul vs. sirke, limon ve 1 yemek kaşığı zeytinyağı ile",
+                "çiğ badem (20 adet)",
+                "akşam (tercihen hava kararınca)",
+                "ızgara ya da fırında balık (çupra, levrek, alabalık vs.)",
+                "roka salatası (yarım bağ roka, 1 adet küçük salatalık, 3 adet cherry domates, yarım kırmızı soğan + limon, 1 yemek kaşığı",
+                "ceviz (3 adet)",
+                "pazar",
+                "öğle (tercihen saat 12:00 civarında)",
+                "sahanda yumurta (2 yumurta, 1 tatlı kaşığı tereyağ)",
+                "hindi füme (2 dilim) ya da 2 dilim tavuk fleto",
+                "zeytin (5 adet)",
+                "haşhaş ezmesi ekmeği (1 dilim)",
+                "salatalık (orta boy) + cherry domates (2 adet)",
+                "çiğ badem (10 adet)",
+                "yeşillikler (dereotu, roka, maydanoz, marul, sirke ve limon +1 tatlı kaşığı zeytinyağı ile)",
+                "akşam (tercihen hava kararınca)",
+                "tavuk güveç",
+                "avokado ve rokalı salata",
+                "ara öğün (tercihen saat 15:00-16:00 civarında): maden suyu (2 çimdik kaya tuzu ve limon 5-10 damla limon sıkılmış",
+                "günlük ortalama 5000 adım önerilir",
+                "günlük su tüketimi 2 litrenin üzerinde olması önerilir",
+                "yeşillikler için sevdiklerinizle değiştirebilirsiniz."
+            ],
+            "gptMesaj": "Merhaba Binnaz Hanım, ben Dr. Mustafa. Nasılsınız? Umarım her şey yolundadır. Çarşamba günü itibarıyla programımızda birinci haftaya başlıyoruz.\n\nBu hafta menümüzde fırında domates soslu sebze kızartması var. Kabak, yeşil biber ve patlıcan gibi sebzelerle zenginleştirilen bu yemek, lif alımınızı artırırken aynı zamanda vitamin ve mineral desteği de sağlar. Ayrıca, sahanda yumurta da menünüzde yer alıyor. Yumurtanın yüksek protein içeriği, kas yapımına katkıda bulunur ve günlük enerjinizi destekler.\n\nHafta boyunca ceviz ve çiğ badem gibi sağlıklı yağ kaynaklarına da yer vereceksiniz. Ceviz, omega-3 yağ asitleri açısından zengin olduğu için kalp sağlığınıza olumlu katkılar sunabilir. Ara öğünlerde mevsim yeşillikleri ile hazırlayacağınız salatalar, hem ferahlatıcı hem de besleyici olacaktır. \n\nHafta sonu sabah aç karnına güncel ölçümlerinizi gönderirseniz gidişatı değerlendirip süreçle ilgili size daha net geri bildirim verebiliriz. Her zaman yanınızdayım. \n\nBu hafta yemekleri mutfakta daha pratik ve zamandan tasarruf ederek hazırlayabilmeniz için size ilettiğimiz Haftalık Hazırlık ve Alışveriş Rehberi dosyasını incelemenizi öneririm. Örneğin Pazar günü haşhaş ezmesi ekmeği ve kıymalı taze fasulye hazırlayıp Çarşamba akşamı tavuk güveç ve sulu köfte yaparak haftayı taze ve rahat geçirebilirsiniz.\n\nHer zaman olduğu gibi bize ulaşabilirsiniz. Gözlemlerinizi ve yorumlarınızı da merak ediyorum.  \nDr. Mustafa",
+            "kilitli": false,
+            "ozelTabFormat": false,
+            "pdfFile": {},
+            "manuelKartlar": [],
+            "eslesenTarifler": [
+                "haşhaş ezmesi ekmeği (1 dilim)",
+                "kıymalı kabak/ kıymalı taze fasulye yemeği",
+                "cevizli kaşık salatası",
+                "sulu köfte",
+                "haşhaş ezmesi ekmeği (1 dilim)",
+                "tavuk güveç",
+                "avokado ve rokalı salata"
+            ],
+            "eslesmeyenTarifler": [
+                "bi̇nnaz kiliç / 9-13 aralik 2026",
+                "her sabah güne başlarken:",
+                "ılık su + 1 yk. zeytinyağı + 5-10 damla limon - 1 yk. elma sirkesi",
+                "kurşun geçirmez kahve (1 fincan kahve + 1 tatlı kaşığı hindistan cevizi yağı veya tereyağı/sade yağ)",
+                "hafta",
+                "çarşamba",
+                "öğle (tercihen saat 12:00 civarında)",
+                "fırında domates soslu sebze kızartması (1 kabak, 3 yeşil biber, 1 adet orta boy patlıcan + üzerine 1 adet domates ve 1 diş",
+                "zeytin (10 adet)",
+                "mevsim yeşillikleri (4-5 dal dereotu,4-5 dal roka,4-5 dal maydanoz + 1 dilim limon ile",
+                "ceviz (5 adet)",
+                "akşam (tercihen hava kararınca)",
+                "mevsim salata (marul, dereotu, roka, kırmızı lahana, yarım turp, yarım kırmızı pancar +1 yemek kaşığı zeytinyağı)",
+                "bitter çikolata (2 kare)",
+                "kollajen (1 ölçek 10 gram)",
+                "perşembe",
+                "öğle (tercihen saat 12:00 civarında)",
+                "sahanda yumurta (1 yumurta, 1 tatlı kaşığı tereyağ)",
+                "zeytin (10 adet)",
+                "salatalık (orta boy) + cherry domates (2 adet)",
+                "ceviz (5 adet)",
+                "akşam (tercihen hava kararınca)",
+                "tavuk sote (150 gr tavuk fleto, 1adet orta boy domates,1 adet yeşil biber, 5 adet mantar, 1 yemek kaşığı zeytinyağı)",
+                "çiğ badem (10 adet)",
+                "kollajen (1 ölçek 10 gram)",
+                "cuma",
+                "öğle (tercihen saat 12:00 civarında)",
+                "badem unlu krep (1 yumurta ve 1 çorba kaşığı badem ununu çırpın. i̇stediğiniz baharatları ekleyin1 tatlı kaşığı zeytinyağı",
+                "kısık ateşte arkalı önlü pişirin.)",
+                "ceviz (3 adet)",
+                "zeytin (5 adet)",
+                "salatalık (orta boy) + orta boy domates + 4-5 yaprak marul",
+                "akşam (tercihen hava kararınca)",
+                "yeşil salata (marul, dereotu, roka, kırmızı lahana, 1yemek kaşığı zeytinyağı)",
+                "çiğ badem (10 adet)",
+                "kollajen (1 ölçek 10 gram)",
+                "cumartesi̇",
+                "öğle (tercihen saat 12:00 civarında)",
+                "mantarlı omlet (1 yumurta, 2 mantar, 1 biber, 1 tatlı kaşığı tereyağı, tuz, baharatlar)",
+                "yeşillikler (dereotu, roka, maydanoz, marul vs. sirke, limon ve 1 yemek kaşığı zeytinyağı ile",
+                "çiğ badem (20 adet)",
+                "akşam (tercihen hava kararınca)",
+                "ızgara ya da fırında balık (çupra, levrek, alabalık vs.)",
+                "roka salatası (yarım bağ roka, 1 adet küçük salatalık, 3 adet cherry domates, yarım kırmızı soğan + limon, 1 yemek kaşığı",
+                "ceviz (3 adet)",
+                "pazar",
+                "öğle (tercihen saat 12:00 civarında)",
+                "sahanda yumurta (2 yumurta, 1 tatlı kaşığı tereyağ)",
+                "hindi füme (2 dilim) ya da 2 dilim tavuk fleto",
+                "zeytin (5 adet)",
+                "haşhaş ezmesi ekmeği (1 dilim)",
+                "salatalık (orta boy) + cherry domates (2 adet)",
+                "çiğ badem (10 adet)",
+                "yeşillikler (dereotu, roka, maydanoz, marul, sirke ve limon +1 tatlı kaşığı zeytinyağı ile)",
+                "akşam (tercihen hava kararınca)",
+                "ara öğün (tercihen saat 15:00-16:00 civarında): maden suyu (2 çimdik kaya tuzu ve limon 5-10 damla limon sıkılmış",
+                "günlük ortalama 5000 adım önerilir",
+                "günlük su tüketimi 2 litrenin üzerinde olması önerilir",
+                "yeşillikler için sevdiklerinizle değiştirebilirsiniz."
+            ],
+            "ekNotlar": "Merhaba Halime Hanım, ben Dr. Mustafa. Nasılsınız? Umarım her şey yolundadır. ÇARŞAMBA günü itibariyle programımızda 1. haftaya başlıyoruz. Bu hafta için hazırlanan beslenme listesine baktığımda, lipödem ve bölgesel incelme hedefleri doğrultusunda seçilmiş yiyeceklerin yer aldığını görüyorum. Listeye dahil edilen besinler, antiinflamatuar özellikleri ve kan dolaşımı desteklemesi nedeniyle seçilmiştir. Bu yiyecekler, lipödemi yönetmede kritik olan lenfatik sistemi desteklerken, aynı zamanda kilo vermede de etkili olacaktır. Beslenme programımız bu şekilde tasarlanmış olup, bölgesel ölçülerde ilerleme kaydetmek için bu besinleri günlük rutininize dahil etmeniz oldukça önemlidir.",
+            "mealPrepPlan": {
+                "data": {
+                    "girisMesaji": "Pazar günü ve Çarşamba akşamı olarak iki kısa güne bölmek, mutfakta işlerinizi daha pratik hale getirir. Böylece yemeklerin tazeliğini koruyarak, daha az zaman harcayarak sağlıklı beslenmenizi sürdürebilirsiniz.",
+                    "ozetPazar": "Pazar Günü (~60-75 dk): Pazartesi → Çarşamba yemekleri ve haftalık ekmek/börekler",
+                    "ozetCarsamba": "Çarşamba Akşamı (~45-60 dk): Perşembe → Pazar yemekleri",
+                    "toplamSure": "Pazar + Çarşamba",
+                    "fazlar": [
+                        {
+                            "fazBaslik": "1. Hazırlık: Pazar Günü (Pazartesi → Çarşamba Yemekleri ve Ekmekler)",
+                            "sure": "60 - 75 dk",
+                            "adimlar": [
+                                {
+                                    "zaman": "0 - 15 dk",
+                                    "baslik": "Fırın açılışı ve ekmek/börek hazırlığı",
+                                    "detaylar": [
+                                        "Haşhaş ezmesi ekmeği için malzemeleri karıştırın ve fırına verin. 180 derecede 20-25 dakika pişirin.",
+                                        "Fırın ısınırken, diğer hazırlıkları yapmaya başlayabilirsiniz."
+                                    ]
+                                },
+                                {
+                                    "zaman": "15 - 45 dk",
+                                    "baslik": "Fırın çalışırken Pazartesi-Çarşamba yemekleri",
+                                    "detaylar": [
+                                        "Kıymalı taze fasulye için soğanı kavurun, kıymayı ekleyin ve fasulyeleri ilave edin. Pişirin.",
+                                        "Fırında domates soslu sebze kızartması için sebzeleri doğrayın, zeytinyağı ve tuz ile harmanlayın ve fırına verin."
+                                    ]
+                                },
+                                {
+                                    "zaman": "45 - 75 dk",
+                                    "baslik": "Soğutma, dilimleme ve saklama kaplarına alma",
+                                    "detaylar": [
+                                        "Pişen haşhaş ezmesi ekmeğini fırından çıkarın, oda sıcaklığında soğutun.",
+                                        "Kıymalı taze fasulyeyi ve sebze kızartmasını uygun kaplara alarak buzdolabına koyun."
+                                    ]
+                                }
+                            ]
+                        },
+                        {
+                            "fazBaslik": "2. Hazırlık: Çarşamba Akşamı (Perşembe → Pazar Yemekleri)",
+                            "sure": "45 - 60 dk",
+                            "adimlar": [
+                                {
+                                    "zaman": "0 - 20 dk",
+                                    "baslik": "Hafta sonu yemeklerinin ön hazırlığı",
+                                    "detaylar": [
+                                        "Tavuk güveç için tavukları doğrayın ve sebzeleri hazırlayın.",
+                                        "Sulu köfte için kıymayı ve diğer malzemeleri karıştırın."
+                                    ]
+                                },
+                                {
+                                    "zaman": "20 - 55 dk",
+                                    "baslik": "Pişirme, soğutma ve cam kaplara alma",
+                                    "detaylar": [
+                                        "Tavuk güveci pişirin ve soğutun, ardından cam kaplara alın.",
+                                        "Sulu köfteyi pişirin, soğutun ve uygun kaplara yerleştirin."
+                                    ]
+                                }
+                            ]
+                        }
+                    ],
+                    "topluHazirlik": [
+                        {
+                            "yemek": "Haşhaş ezmesi ekmeği",
+                            "saklama": "Buzdolabı 2-3 gün / Dondurucu",
+                            "nasil": "Soğuduktan sonra dilimleyip hava almayan cam kapta buzdolabında saklayın. Dondurmak isterseniz, dilimleri yağlı kâğıtla ayırarak derin dondurucuya koyun. Tüketim anında fırında ısıtabilirsiniz."
+                        },
+                        {
+                            "yemek": "Kıymalı taze fasulye",
+                            "saklama": "Buzdolabı 2-3 gün",
+                            "nasil": "Piştikten sonra oda sıcaklığında soğutun, hava almayan kapta buzdolabında saklayın. Tüketim anında tavada ısıtabilirsiniz."
+                        },
+                        {
+                            "yemek": "Fırında domates soslu sebze kızartması",
+                            "saklama": "Buzdolabı 2-3 gün",
+                            "nasil": "Soğuduktan sonra hava almayan kapta buzdolabında saklayın. Tüketim anında fırında ısıtabilirsiniz."
+                        },
+                        {
+                            "yemek": "Sulu köfte",
+                            "saklama": "Buzdolabı 2-3 gün",
+                            "nasil": "Piştikten sonra oda sıcaklığında soğutun, hava almayan kapta buzdolabında saklayın. Tüketim anında tavada ısıtabilirsiniz."
+                        },
+                        {
+                            "yemek": "Tavuk güveç",
+                            "saklama": "Buzdolabı 2-3 gün",
+                            "nasil": "Piştikten sonra oda sıcaklığında soğutun, hava almayan kapta buzdolabında saklayın. Tüketim anında tavada ısıtabilirsiniz."
+                        }
+                    ],
+                    "tazeYapilacaklar": [
+                        {
+                            "yemek": "Sahanda yumurta",
+                            "neden": "Yumurtalı yemekler taze yapılmalı, lezzetleri en iyi şekilde korunur.",
+                            "pratikIpucu": "Yumurtaları pişirmeden önce tereyağını tavaya koyup ısıtın."
+                        },
+                        {
+                            "yemek": "Mantarlı omlet",
+                            "neden": "Taze yapılması, omletin dokusunu ve lezzetini artırır.",
+                            "pratikIpucu": "Mantarları önceden doğrayıp buzdolabında saklayabilirsiniz."
+                        },
+                        {
+                            "yemek": "Avokado ve rokalı salata",
+                            "neden": "Salatalar taze yapılmalı, besin değerleri korunur.",
+                            "pratikIpucu": "Yeşillikleri önceden yıkayıp kurutun, sosunu servis anında ekleyin."
+                        }
+                    ],
+                    "whatsappMesaji": "Bu hafta yemekleri mutfakta daha pratik ve zamandan tasarruf ederek hazırlayabilmeniz için size ilettiğimiz Haftalık Hazırlık ve Alışveriş Rehberi dosyasını incelemenizi öneririm. Örneğin Pazar günü haşhaş ezmesi ekmeği ve kıymalı taze fasulye hazırlayıp Çarşamba akşamı tavuk güveç ve sulu köfte yaparak haftayı taze ve rahat geçirebilirsiniz."
+                },
+                "collectedText": "HASTA: BİNNAZ KILIÇ | HAFTA: 1\n\n=== EŞLEŞEN TARİF KARTLARI (MALZEME VE YAPILIŞ) ===\n\n--- Haşhaş ezmesi ekmeği (1 dilim) (porsiyon) ---\nMalzemeler:\n3 yumurta, 3 yemek kaşığı haşhaş ezmesi (Tercihen sarı, haşhaş ezmesi), 1 paket kabartma tozu, 1 yemek kaşığı sirke, 1 tutam tuz, 1 tatlı kaşığı karnıyarık otu tozu (xanthan gum) /, Hamuru kilitlemek ve kıvam vermek için tercih, edilebilir\nYapılış:\nKabartma tozu hariç malzemelerin hepsini çırparak en son kabartma tozunu ekleyeceğiz. Zeytinyağı ile yağlanmış fırın kabına dökülerek 180 derecede 20-25 dakika arasında kızarana kadar pişirin.\n(Servis: 10 dilim)\n\n--- Kıymalı Taze Fasulye (porsiyon) ---\nMalzemeler:\n400 g taze fasulye, 150 gram kıyma, 1 küçük boy soğan, 1 yemek kaşığı zeytinyağı, 1 küçük boy domates (veya 1 yemek kaşığı, domates rendesi), 1 çay kaşığı tuz, 1 tatlı kaşığı toz kırmızı biber, 1/2 çay bardağı su\nYapılış:\nSoğanı ince doğrayın, zeytinyağında kavurun. Üzerine kıymayı ekleyip kavurun. Domatesi, tuzu ve toz biberi ekleyin, biraz daha kavurun. Doğranmış fasulyeyi ekleyin ve kavurun. Suyu da ekleyip kısık ateşte yumuşayana kadar pişirin. Sıcak servis edebilirsiniz. Afiyet olsun.\n(Servis: edebilirsiniz. Afiyet olsun.)\n\n--- Cevizli Kaşık Salatası (porsiyon) ---\nMalzemeler:\n1 adet küçük kırmızı soğan (Zar şeklinde, doğranmış), 1 adet yeşil biber (İnce kıyılmış), 1/2 limonun suyu, Yarım çay kaşığı tuz, 1 adet büyük boy domates (Zar doğranmış), 1 adet orta boy salatalık, 1/2 adet kapya biber (Zar doğranmış), 4-5 dal maydanoz (İnce kıyılmış), 3 adet ceviz içi (Çok ince çekilmiş), 1 yemek kaşığı zeytinyağı\nYapılış:\nÖncelikle derin bir salata kasesinde doğranmış soğanı, limon suyunu ve tuzu iyice karıştırın. Doğranmış domatesleri ve maydanozu ekleyip 10 dakika bekletin. Kalan tüm malzemeyi ekleyip harmanlayın. Afiyet olsun!\n(Servis: 1 kişilik)\n\n--- Sulu Köfte (porsiyon) ---\nMalzemeler:\n200 gram kıyma, 1 küçük soğan, rendelenmiş, 1 yumurta, 2 yemek kaşığı badem unu, 1 çay kaşığı tuz, 1/2 çay kaşığı karabiber, 1/2 çay kaşığı kimyon, 1/2 çay kaşığı kırmızı biber, 2 yemek kaşığı zeytinyağı, 2 su bardağı et suyu, 1 küçük kabak, doğranmış, 1 küçük havuç, doğranmış, 4-5 dal maydanoz, doğranmış, değerleri:\nYapılış:\nBir kapta kıyma, rendelenmiş soğan, yumurta, badem unu, tuz, karabiber, kimyon ve kırmızı biberi karıştırın. Küçük köfteler haline getirin. Büyük bir tencerede zeytinyağını orta ateşte ısıtın. Köfteleri ekleyin ve her tarafı kızarana kadar pişirin. Et suyunu, kabağı ve havucu ekleyin. Bir taşım kaynatın, ardından ısıyı düşürün ve 20 dakika pişirin. Kıyılmış maydanozu karıştırın ve 5 dakika daha pişirin. Sıcak olarak servis edin.\n(Servis: edin.)\n\n--- Tavuk Güveç (porsiyon) ---\nMalzemeler:\n200 gr tavuk fileto, 2 yemek kaşığı zeytinyağı, 1 orta boy soğan, doğranmış, 1 diş sarımsak, kıyılmış (isteğe bağlı), 1 büyük domates, doğranmış, 1 adet biber, doğranmış, 1 tatlı kaşığı domates salçası, 1 su bardağı su, 1 çay kaşığı kırmızı biber, 1/2 çay kaşığı kimyon, 1/2 çay kaşığı tuz, 1/2 çay kaşığı karabiber, değerleri:\nYapılış:\nZeytinyağını büyük bir tencerede orta ateşte ısıtın. Tavuk filetolearı kuşbaşı şekline doğrayın. Bir tencerede soğan ve sarımsağı yumuşayana kadar soteleyin. Tavuk etini üzerine ekleyin. Tavuklar kızarana kadar kavurun. Domates, biber ve salçayı ekleyin. 5 dakika pişirin. Bir su bardağı suyu, kırmızı biberi, kimyonu, tuzu ve karabiberi ekleyin. Bir taşım kaynatın, ardından ısıyı düşürün ve yarım saat pişirin.\n(Servis: 2 kişilik)\n\n--- Avokado ve rokalı salata (porsiyon) ---\nMalzemeler:\nMevsim yeşillikleri (roka, marul, maydanoz, dereotu), 1 tatlı kaşığı sızma zeytinyağı, limon suyu, tuz\nYapılış:\nYeşillikleri sirkeli suda yıkayıp süzün. İnce doğrayıp zeytinyağı ve limon sosuyla harmanlayarak servis edin.\n\n=== HAFTALIK YEMEK PLANI (GÜNLERE GÖRE) ===\n--- PAZARTESİ - ÇARŞAMBA YEMEKLERİ ---\nçarşamba\nöğle (tercihen saat 12:00 civarında)\nfırında domates soslu sebze kızartması (1 kabak, 3 yeşil biber, 1 adet orta boy patlıcan + üzerine 1 adet domates ve 1 diş\nzeytin (10 adet)\nmevsim yeşillikleri (4-5 dal dereotu,4-5 dal roka,4-5 dal maydanoz + 1 dilim limon ile\nhaşhaş ezmesi ekmeği (1 dilim)\nceviz (5 adet)\nakşam (tercihen hava kararınca)\nkıymalı kabak/ kıymalı taze fasulye yemeği\nmevsim salata (marul, dereotu, roka, kırmızı lahana, yarım turp, yarım kırmızı pancar +1 yemek kaşığı zeytinyağı)\nbitter çikolata (2 kare)\nkollajen (1 ölçek 10 gram)\n--- PERŞEMBE - PAZAR YEMEKLERİ ---\nperşembe\nöğle (tercihen saat 12:00 civarında)\nsahanda yumurta (1 yumurta, 1 tatlı kaşığı tereyağ)\nzeytin (10 adet)\nsalatalık (orta boy) + cherry domates (2 adet)\nceviz (5 adet)\nakşam (tercihen hava kararınca)\ntavuk sote (150 gr tavuk fleto, 1adet orta boy domates,1 adet yeşil biber, 5 adet mantar, 1 yemek kaşığı zeytinyağı)\ncevizli kaşık salatası\nçiğ badem (10 adet)\nkollajen (1 ölçek 10 gram)\ncuma\nöğle (tercihen saat 12:00 civarında)\nbadem unlu krep (1 yumurta ve 1 çorba kaşığı badem ununu çırpın. i̇stediğiniz baharatları ekleyin1 tatlı kaşığı zeytinyağı\nkısık ateşte arkalı önlü pişirin.)\nceviz (3 adet)\nzeytin (5 adet)\nsalatalık (orta boy) + orta boy domates + 4-5 yaprak marul\nakşam (tercihen hava kararınca)\nsulu köfte\nyeşil salata (marul, dereotu, roka, kırmızı lahana, 1yemek kaşığı zeytinyağı)\nçiğ badem (10 adet)\nkollajen (1 ölçek 10 gram)\ncumartesi̇\nöğle (tercihen saat 12:00 civarında)\nmantarlı omlet (1 yumurta, 2 mantar, 1 biber, 1 tatlı kaşığı tereyağı, tuz, baharatlar)\nyeşillikler (dereotu, roka, maydanoz, marul vs. sirke, limon ve 1 yemek kaşığı zeytinyağı ile\nçiğ badem (20 adet)\nakşam (tercihen hava kararınca)\nızgara ya da fırında balık (çupra, levrek, alabalık vs.)\nroka salatası (yarım bağ roka, 1 adet küçük salatalık, 3 adet cherry domates, yarım kırmızı soğan + limon, 1 yemek kaşığı\nceviz (3 adet)\npazar\nöğle (tercihen saat 12:00 civarında)\nsahanda yumurta (2 yumurta, 1 tatlı kaşığı tereyağ)\nhindi füme (2 dilim) ya da 2 dilim tavuk fleto\nzeytin (5 adet)\nhaşhaş ezmesi ekmeği (1 dilim)\nsalatalık (orta boy) + cherry domates (2 adet)\nçiğ badem (10 adet)\nyeşillikler (dereotu, roka, maydanoz, marul, sirke ve limon +1 tatlı kaşığı zeytinyağı ile)\nakşam (tercihen hava kararınca)\ntavuk güveç\navokado ve rokalı salata\nara öğün (tercihen saat 15:00-16:00 civarında): maden suyu (2 çimdik kaya tuzu ve limon 5-10 damla limon sıkılmış\ngünlük ortalama 5000 adım önerilir\ngünlük su tüketimi 2 litrenin üzerinde olması önerilir\nyeşillikler için sevdiklerinizle değiştirebilirsiniz.\n--- DİĞER ---\nbi̇nnaz kiliç / 9-13 aralik 2026\nher sabah güne başlarken:\nılık su + 1 yk. zeytinyağı + 5-10 damla limon - 1 yk. elma sirkesi\nkurşun geçirmez kahve (1 fincan kahve + 1 tatlı kaşığı hindistan cevizi yağı veya tereyağı/sade yağ)\nhafta\n\n=== HAFTALIK EKMEK / HAMUR İŞİ DİLİM HESABI (KOD İLE HESAPLANDI) ===\n- haşhaş ezmesi ekmeği (1 dilim): Pazartesi → Çarşamba toplam 1 dilim, Perşembe → Pazar toplam 1 dilim (Haftalık menüde toplam: 2 dilim). Talimat: İlk 1 dilimini cam kapta buzdolabına koy; kalanları (Perşembe → Pazar için 1 dilim ve varsa artanları) aralarına yağlı kâğıt koyarak derin dondurucuya kaldır ve Çarşamba akşamı dolaba indirip çözdür.\n\n=== KARTI OLMAYAN DİĞER MENÜ ÖĞELERİ ===\nbi̇nnaz kiliç / 9-13 aralik 2026\nher sabah güne başlarken:\nılık su + 1 yk. zeytinyağı + 5-10 damla limon - 1 yk. elma sirkesi\nkurşun geçirmez kahve (1 fincan kahve + 1 tatlı kaşığı hindistan cevizi yağı veya tereyağı/sade yağ)\nhafta\nçarşamba\nöğle (tercihen saat 12:00 civarında)\nfırında domates soslu sebze kızartması (1 kabak, 3 yeşil biber, 1 adet orta boy patlıcan + üzerine 1 adet domates ve 1 diş\nzeytin (10 adet)\nmevsim yeşillikleri (4-5 dal dereotu,4-5 dal roka,4-5 dal maydanoz + 1 dilim limon ile\nceviz (5 adet)\nakşam (tercihen hava kararınca)\nmevsim salata (marul, dereotu, roka, kırmızı lahana, yarım turp, yarım kırmızı pancar +1 yemek kaşığı zeytinyağı)\nbitter çikolata (2 kare)\nkollajen (1 ölçek 10 gram)\nperşembe\nöğle (tercihen saat 12:00 civarında)\nsahanda yumurta (1 yumurta, 1 tatlı kaşığı tereyağ)\nzeytin (10 adet)\nsalatalık (orta boy) + cherry domates (2 adet)\nceviz (5 adet)\nakşam (tercihen hava kararınca)\ntavuk sote (150 gr tavuk fleto, 1adet orta boy domates,1 adet yeşil biber, 5 adet mantar, 1 yemek kaşığı zeytinyağı)\nçiğ badem (10 adet)\nkollajen (1 ölçek 10 gram)\ncuma\nöğle (tercihen saat 12:00 civarında)\nbadem unlu krep (1 yumurta ve 1 çorba kaşığı badem ununu çırpın. i̇stediğiniz baharatları ekleyin1 tatlı kaşığı zeytinyağı\nkısık ateşte arkalı önlü pişirin.)\nceviz (3 adet)\nzeytin (5 adet)\nsalatalık (orta boy) + orta boy domates + 4-5 yaprak marul\nakşam (tercihen hava kararınca)\nyeşil salata (marul, dereotu, roka, kırmızı lahana, 1yemek kaşığı zeytinyağı)\nçiğ badem (10 adet)\nkollajen (1 ölçek 10 gram)\ncumartesi̇\nöğle (tercihen saat 12:00 civarında)\nmantarlı omlet (1 yumurta, 2 mantar, 1 biber, 1 tatlı kaşığı tereyağı, tuz, baharatlar)\nyeşillikler (dereotu, roka, maydanoz, marul vs. sirke, limon ve 1 yemek kaşığı zeytinyağı ile\nçiğ badem (20 adet)\nakşam (tercihen hava kararınca)\nızgara ya da fırında balık (çupra, levrek, alabalık vs.)\nroka salatası (yarım bağ roka, 1 adet küçük salatalık, 3 adet cherry domates, yarım kırmızı soğan + limon, 1 yemek kaşığı\nceviz (3 adet)\npazar\nöğle (tercihen saat 12:00 civarında)\nsahanda yumurta (2 yumurta, 1 tatlı kaşığı tereyağ)\nhindi füme (2 dilim) ya da 2 dilim tavuk fleto\nzeytin (5 adet)\nhaşhaş ezmesi ekmeği (1 dilim)\nsalatalık (orta boy) + cherry domates (2 adet)\nçiğ badem (10 adet)\nyeşillikler (dereotu, roka, maydanoz, marul, sirke ve limon +1 tatlı kaşığı zeytinyağı ile)\nakşam (tercihen hava kararınca)\nara öğün (tercihen saat 15:00-16:00 civarında): maden suyu (2 çimdik kaya tuzu ve limon 5-10 damla limon sıkılmış\ngünlük ortalama 5000 adım önerilir\ngünlük su tüketimi 2 litrenin üzerinde olması önerilir\nyeşillikler için sevdiklerinizle değiştirebilirsiniz.",
+                "createdAt": "2026-12-07T14:00:06.529Z"
+            },
+            "shoppingList": {
+                "data": {
+                    "gunler": {
+                        "Pazartesi": {
+                            "Et/Balık": [
+                                {
+                                    "ad": "Tavuk göğsü (1 kişilik)",
+                                    "miktar": 150,
+                                    "birim": "gram"
+                                }
+                            ],
+                            "Sebze": [
+                                {
+                                    "ad": "Cherry domates (3 adet)",
+                                    "miktar": 54,
+                                    "birim": "gram"
+                                }
+                            ],
+                            "Süt Ürünleri": [
+                                {
+                                    "ad": "Yumurta",
+                                    "miktar": 3,
+                                    "birim": "adet"
+                                }
+                            ],
+                            "Yağ": [
+                                {
+                                    "ad": "Zeytinyağı",
+                                    "miktar": 3,
+                                    "birim": "yemek kaşığı"
+                                }
+                            ]
+                        },
+                        "Salı": {
+                            "Et/Balık": [
+                                {
+                                    "ad": "Kıyma (Kıymalı kabak - 1 kişilik)",
+                                    "miktar": 150,
+                                    "birim": "gram"
+                                }
+                            ],
+                            "Sebze": [
+                                {
+                                    "ad": "Taze fasulye",
+                                    "miktar": 400,
+                                    "birim": "gram"
+                                },
+                                {
+                                    "ad": "Domates (1 adet)",
+                                    "miktar": 150,
+                                    "birim": "gram"
+                                },
+                                {
+                                    "ad": "Soğan (1 küçük)",
+                                    "miktar": 50,
+                                    "birim": "gram"
+                                }
+                            ],
+                            "Süt Ürünleri": [
+                                {
+                                    "ad": "Yumurta",
+                                    "miktar": 1,
+                                    "birim": "adet"
+                                }
+                            ],
+                            "Yağ": [
+                                {
+                                    "ad": "Zeytinyağı",
+                                    "miktar": 1,
+                                    "birim": "yemek kaşığı"
+                                }
+                            ]
+                        },
+                        "Çarşamba": {
+                            "Et/Balık": [
+                                {
+                                    "ad": "Kıyma (Sulu köfte - 1 kişilik)",
+                                    "miktar": 200,
+                                    "birim": "gram"
+                                }
+                            ],
+                            "Sebze": [
+                                {
+                                    "ad": "Kabak (1 küçük)",
+                                    "miktar": 100,
+                                    "birim": "gram"
+                                },
+                                {
+                                    "ad": "Havuç (1 küçük)",
+                                    "miktar": 50,
+                                    "birim": "gram"
+                                },
+                                {
+                                    "ad": "Soğan (1 küçük)",
+                                    "miktar": 50,
+                                    "birim": "gram"
+                                },
+                                {
+                                    "ad": "Domates (1 adet)",
+                                    "miktar": 150,
+                                    "birim": "gram"
+                                }
+                            ],
+                            "Süt Ürünleri": [
+                                {
+                                    "ad": "Yumurta",
+                                    "miktar": 1,
+                                    "birim": "adet"
+                                }
+                            ],
+                            "Yağ": [
+                                {
+                                    "ad": "Zeytinyağı",
+                                    "miktar": 4,
+                                    "birim": "yemek kaşığı"
+                                }
+                            ],
+                            "Diğer": [
+                                {
+                                    "ad": "Ceviz içi",
+                                    "miktar": 3,
+                                    "birim": "adet"
+                                }
+                            ]
+                        },
+                        "Perşembe": {
+                            "Et/Balık": [
+                                {
+                                    "ad": "Tavuk fleto (1 kişilik)",
+                                    "miktar": 150,
+                                    "birim": "gram"
+                                }
+                            ],
+                            "Sebze": [
+                                {
+                                    "ad": "Domates (1 adet)",
+                                    "miktar": 150,
+                                    "birim": "gram"
+                                },
+                                {
+                                    "ad": "Yeşil biber (1 adet)",
+                                    "miktar": 50,
+                                    "birim": "gram"
+                                },
+                                {
+                                    "ad": "Mantar (5 adet)",
+                                    "miktar": 50,
+                                    "birim": "gram"
+                                }
+                            ],
+                            "Süt Ürünleri": [
+                                {
+                                    "ad": "Yumurta",
+                                    "miktar": 1,
+                                    "birim": "adet"
+                                }
+                            ],
+                            "Yağ": [
+                                {
+                                    "ad": "Zeytinyağı",
+                                    "miktar": 2,
+                                    "birim": "yemek kaşığı"
+                                }
+                            ],
+                            "Diğer": [
+                                {
+                                    "ad": "Ceviz içi",
+                                    "miktar": 5,
+                                    "birim": "adet"
+                                }
+                            ]
+                        },
+                        "Cuma": {
+                            "Et/Balık": [
+                                {
+                                    "ad": "Kıyma (Sulu köfte - 1 kişilik)",
+                                    "miktar": 200,
+                                    "birim": "gram"
+                                }
+                            ],
+                            "Sebze": [
+                                {
+                                    "ad": "Domates (1 adet)",
+                                    "miktar": 150,
+                                    "birim": "gram"
+                                },
+                                {
+                                    "ad": "Salatalık (1 orta boy)",
+                                    "miktar": 120,
+                                    "birim": "gram"
+                                },
+                                {
+                                    "ad": "Marul",
+                                    "miktar": 50,
+                                    "birim": "gram"
+                                }
+                            ],
+                            "Süt Ürünleri": [
+                                {
+                                    "ad": "Yumurta",
+                                    "miktar": 1,
+                                    "birim": "adet"
+                                }
+                            ],
+                            "Yağ": [
+                                {
+                                    "ad": "Zeytinyağı",
+                                    "miktar": 1,
+                                    "birim": "yemek kaşığı"
+                                }
+                            ],
+                            "Diğer": [
+                                {
+                                    "ad": "Ceviz içi",
+                                    "miktar": 3,
+                                    "birim": "adet"
+                                }
+                            ]
+                        },
+                        "Cumartesi": {
+                            "Et/Balık": [
+                                {
+                                    "ad": "Balık (ızgara veya fırında)",
+                                    "miktar": 200,
+                                    "birim": "gram"
+                                }
+                            ],
+                            "Sebze": [
+                                {
+                                    "ad": "Cherry domates (3 adet)",
+                                    "miktar": 54,
+                                    "birim": "gram"
+                                },
+                                {
+                                    "ad": "Salatalık (1 adet)",
+                                    "miktar": 120,
+                                    "birim": "gram"
+                                }
+                            ],
+                            "Süt Ürünleri": [
+                                {
+                                    "ad": "Yumurta",
+                                    "miktar": 1,
+                                    "birim": "adet"
+                                }
+                            ],
+                            "Yağ": [
+                                {
+                                    "ad": "Zeytinyağı",
+                                    "miktar": 2,
+                                    "birim": "yemek kaşığı"
+                                }
+                            ],
+                            "Diğer": [
+                                {
+                                    "ad": "Ceviz içi",
+                                    "miktar": 3,
+                                    "birim": "adet"
+                                }
+                            ]
+                        },
+                        "Pazar": {
+                            "Et/Balık": [
+                                {
+                                    "ad": "Hindi füme (2 dilim)",
+                                    "miktar": 100,
+                                    "birim": "gram"
+                                }
+                            ],
+                            "Sebze": [
+                                {
+                                    "ad": "Salatalık (1 orta boy)",
+                                    "miktar": 120,
+                                    "birim": "gram"
+                                },
+                                {
+                                    "ad": "Cherry domates (2 adet)",
+                                    "miktar": 36,
+                                    "birim": "gram"
+                                }
+                            ],
+                            "Süt Ürünleri": [
+                                {
+                                    "ad": "Yumurta",
+                                    "miktar": 2,
+                                    "birim": "adet"
+                                }
+                            ],
+                            "Yağ": [
+                                {
+                                    "ad": "Zeytinyağı",
+                                    "miktar": 1,
+                                    "birim": "yemek kaşığı"
+                                }
+                            ],
+                            "Diğer": [
+                                {
+                                    "ad": "Ceviz içi",
+                                    "miktar": 5,
+                                    "birim": "adet"
+                                }
+                            ]
+                        }
+                    },
+                    "toplam": {
+                        "Et/Balık": [
+                            {
+                                "ad": "Tavuk göğsü (1 kişilik)",
+                                "miktar": 150,
+                                "birim": "gram"
+                            },
+                            {
+                                "ad": "Kıyma (Kıymalı kabak - 1 kişilik)",
+                                "miktar": 150,
+                                "birim": "gram"
+                            },
+                            {
+                                "ad": "Kıyma (Sulu köfte - 1 kişilik)",
+                                "miktar": 200,
+                                "birim": "gram"
+                            },
+                            {
+                                "ad": "Tavuk fleto (1 kişilik)",
+                                "miktar": 150,
+                                "birim": "gram"
+                            },
+                            {
+                                "ad": "Balık (ızgara veya fırında)",
+                                "miktar": 200,
+                                "birim": "gram"
+                            },
+                            {
+                                "ad": "Hindi füme (2 dilim)",
+                                "miktar": 100,
+                                "birim": "gram"
+                            },
+                            {
+                                "ad": "Kıyma (kıymalı taze fasulye - 1 kişilik)",
+                                "miktar": 150,
+                                "birim": "gram"
+                            }
+                        ],
+                        "Sebze": [
+                            {
+                                "ad": "Cherry domates (3 adet)",
+                                "miktar": 108,
+                                "birim": "gram"
+                            },
+                            {
+                                "ad": "Taze fasulye",
+                                "miktar": 400,
+                                "birim": "gram"
+                            },
+                            {
+                                "ad": "Domates (1 adet)",
+                                "miktar": 600,
+                                "birim": "gram"
+                            },
+                            {
+                                "ad": "Soğan (1 küçük)",
+                                "miktar": 100,
+                                "birim": "gram"
+                            },
+                            {
+                                "ad": "Kabak (1 küçük)",
+                                "miktar": 100,
+                                "birim": "gram"
+                            },
+                            {
+                                "ad": "Havuç (1 küçük)",
+                                "miktar": 50,
+                                "birim": "gram"
+                            },
+                            {
+                                "ad": "Yeşil biber (1 adet)",
+                                "miktar": 50,
+                                "birim": "gram"
+                            },
+                            {
+                                "ad": "Mantar (5 adet)",
+                                "miktar": 50,
+                                "birim": "gram"
+                            },
+                            {
+                                "ad": "Salatalık (1 orta boy)",
+                                "miktar": 240,
+                                "birim": "gram"
+                            },
+                            {
+                                "ad": "Marul",
+                                "miktar": 50,
+                                "birim": "gram"
+                            },
+                            {
+                                "ad": "Salatalık (1 adet)",
+                                "miktar": 120,
+                                "birim": "gram"
+                            },
+                            {
+                                "ad": "Cherry domates (2 adet)",
+                                "miktar": 36,
+                                "birim": "gram"
+                            },
+                            {
+                                "ad": "Avokado",
+                                "miktar": 1,
+                                "birim": "adet"
+                            },
+                            {
+                                "ad": "Tere",
+                                "miktar": 1,
+                                "birim": "demet"
+                            },
+                            {
+                                "ad": "Roka",
+                                "miktar": 3,
+                                "birim": "demet"
+                            },
+                            {
+                                "ad": "Dereotu",
+                                "miktar": 2,
+                                "birim": "demet"
+                            },
+                            {
+                                "ad": "Maydanoz",
+                                "miktar": 1,
+                                "birim": "demet"
+                            },
+                            {
+                                "ad": "Kırmızı lahana",
+                                "miktar": 150,
+                                "birim": "gram"
+                            },
+                            {
+                                "ad": "Kırmızı pancar",
+                                "miktar": 0.5,
+                                "birim": "adet"
+                            },
+                            {
+                                "ad": "Turp",
+                                "miktar": 0.5,
+                                "birim": "adet"
+                            }
+                        ],
+                        "Süt Ürünleri": [
+                            {
+                                "ad": "Yumurta",
+                                "miktar": 10,
+                                "birim": "adet"
+                            }
+                        ],
+                        "Yağ": [
+                            {
+                                "ad": "Zeytinyağı",
+                                "miktar": 14,
+                                "birim": "yemek kaşığı"
+                            }
+                        ],
+                        "Diğer": [
+                            {
+                                "ad": "Ceviz içi",
+                                "miktar": 16,
+                                "birim": "adet"
+                            },
+                            {
+                                "ad": "Zeytin",
+                                "miktar": 30,
+                                "birim": "adet"
+                            },
+                            {
+                                "ad": "Toz kollajen",
+                                "miktar": 3,
+                                "birim": "ölçek"
+                            }
+                        ],
+                        "Kuruyemiş/Tohum": [
+                            {
+                                "ad": "Çiğ badem",
+                                "miktar": 50,
+                                "birim": "adet"
+                            }
+                        ],
+                        "Tahıl/Ekmek": [
+                            {
+                                "ad": "Badem unu",
+                                "miktar": 3,
+                                "birim": "yemek kaşığı"
+                            }
+                        ]
+                    }
+                },
+                "collectedText": "=== EŞLEŞMİŞ TARİF KARTLARI ===\n--- haşhaş ezmesi ekmeği (1 dilim) [TARİF SERVİSİ: 10 dilim tarif] ---\n- 3 yumurta\n- 3 yemek kaşığı haşhaş ezmesi (Tercihen sarı\n- haşhaş ezmesi)\n- 1 paket kabartma tozu\n- 1 yemek kaşığı sirke\n- 1 tutam tuz\n- 1 tatlı kaşığı karnıyarık otu tozu (xanthan gum) /\n- Hamuru kilitlemek ve kıvam vermek için tercih\n- edilebilir\n--- kıymalı kabak/ kıymalı taze fasulye yemeği [1 kişilik] ---\n- 400 g taze fasulye\n- 150 gram kıyma\n- 1 küçük boy soğan\n- 1 yemek kaşığı zeytinyağı\n- 1 küçük boy domates (veya 1 yemek kaşığı\n- domates rendesi)\n- 1 çay kaşığı tuz\n- 1 tatlı kaşığı toz kırmızı biber\n- 1/2 çay bardağı su\n--- cevizli kaşık salatası [1 kişilik] ---\n- 1 adet küçük kırmızı soğan (Zar şeklinde\n- doğranmış)\n- 1 adet yeşil biber (İnce kıyılmış)\n- 1/2 limonun suyu\n- Yarım çay kaşığı tuz\n- 1 adet büyük boy domates (Zar doğranmış)\n- 1 adet orta boy salatalık\n- 1/2 adet kapya biber (Zar doğranmış)\n- 4-5 dal maydanoz (İnce kıyılmış)\n- 3 adet ceviz içi (Çok ince çekilmiş)\n- 1 yemek kaşığı zeytinyağı\n--- sulu köfte [1 kişilik] ---\n- 200 gram kıyma\n- 1 küçük soğan\n- rendelenmiş\n- 1 yumurta\n- 2 yemek kaşığı badem unu\n- 1 çay kaşığı tuz\n- 1/2 çay kaşığı karabiber\n- 1/2 çay kaşığı kimyon\n- 1/2 çay kaşığı kırmızı biber\n- 2 yemek kaşığı zeytinyağı\n- 2 su bardağı et suyu\n- 1 küçük kabak\n- doğranmış\n- 1 küçük havuç\n- doğranmış\n- 4-5 dal maydanoz\n- doğranmış\n- değerleri:\n--- tavuk güveç [TARİF SERVİSİ: 2 kişilik tarif] ---\n- 200 gr tavuk fileto\n- 2 yemek kaşığı zeytinyağı\n- 1 orta boy soğan\n- doğranmış\n- 1 diş sarımsak\n- kıyılmış (isteğe bağlı)\n- 1 büyük domates\n- doğranmış\n- 1 adet biber\n- doğranmış\n- 1 tatlı kaşığı domates salçası\n- 1 su bardağı su\n- 1 çay kaşığı kırmızı biber\n- 1/2 çay kaşığı kimyon\n- 1/2 çay kaşığı tuz\n- 1/2 çay kaşığı karabiber\n- değerleri:\n--- avokado ve rokalı salata [1 kişilik] ---\n- Mevsim yeşillikleri (roka\n- marul\n- maydanoz\n- dereotu)\n- 1 tatlı kaşığı sızma zeytinyağı\n- limon suyu\n- tuz\n=== EŞLEŞMEYENLERİN TARİFLERİ (PDF) ===\nbi̇nnaz kiliç / 9-13 aralik 2026\nher sabah güne başlarken:\nılık su + 1 yk. zeytinyağı + 5-10 damla limon - 1 yk. elma sirkesi\nkurşun geçirmez kahve (1 fincan kahve + 1 tatlı kaşığı hindistan cevizi yağı veya tereyağı/sade yağ)\nhafta\nçarşamba\nöğle (tercihen saat 12:00 civarında)\nfırında domates soslu sebze kızartması (1 kabak, 3 yeşil biber, 1 adet orta boy patlıcan + üzerine 1 adet domates ve 1 diş\nzeytin (10 adet)\nmevsim yeşillikleri (4-5 dal dereotu,4-5 dal roka,4-5 dal maydanoz + 1 dilim limon ile\nceviz (5 adet)\nakşam (tercihen hava kararınca)\nmevsim salata (marul, dereotu, roka, kırmızı lahana, yarım turp, yarım kırmızı pancar +1 yemek kaşığı zeytinyağı)\nbitter çikolata (2 kare)\nkollajen (1 ölçek 10 gram)\nperşembe\nöğle (tercihen saat 12:00 civarında)\nsahanda yumurta (1 yumurta, 1 tatlı kaşığı tereyağ)\nzeytin (10 adet)\nsalatalık (orta boy) + cherry domates (2 adet)\nceviz (5 adet)\nakşam (tercihen hava kararınca)\ntavuk sote (150 gr tavuk fleto, 1adet orta boy domates,1 adet yeşil biber, 5 adet mantar, 1 yemek kaşığı zeytinyağı)\nçiğ badem (10 adet)\nkollajen (1 ölçek 10 gram)\ncuma\nöğle (tercihen saat 12:00 civarında)\nbadem unlu krep (1 yumurta ve 1 çorba kaşığı badem ununu çırpın. i̇stediğiniz baharatları ekleyin1 tatlı kaşığı zeytinyağı\nkısık ateşte arkalı önlü pişirin.)\nceviz (3 adet)\nzeytin (5 adet)\nsalatalık (orta boy) + orta boy domates + 4-5 yaprak marul\nakşam (tercihen hava kararınca)\nyeşil salata (marul, dereotu, roka, kırmızı lahana, 1yemek kaşığı zeytinyağı)\nçiğ badem (10 adet)\nkollajen (1 ölçek 10 gram)\ncumartesi̇\nöğle (tercihen saat 12:00 civarında)\nmantarlı omlet (1 yumurta, 2 mantar, 1 biber, 1 tatlı kaşığı tereyağı, tuz, baharatlar)\nyeşillikler (dereotu, roka, maydanoz, marul vs. sirke, limon ve 1 yemek kaşığı zeytinyağı ile\nçiğ badem (20 adet)\nakşam (tercihen hava kararınca)\nızgara ya da fırında balık (çupra, levrek, alabalık vs.)\nroka salatası (yarım bağ roka, 1 adet küçük salatalık, 3 adet cherry domates, yarım kırmızı soğan + limon, 1 yemek kaşığı\nceviz (3 adet)\npazar\nöğle (tercihen saat 12:00 civarında)\nsahanda yumurta (2 yumurta, 1 tatlı kaşığı tereyağ)\nhindi füme (2 dilim) ya da 2 dilim tavuk fleto\nzeytin (5 adet)\nhaşhaş ezmesi ekmeği (1 dilim)\nsalatalık (orta boy) + cherry domates (2 adet)\nçiğ badem (10 adet)\nyeşillikler (dereotu, roka, maydanoz, marul, sirke ve limon +1 tatlı kaşığı zeytinyağı ile)\nakşam (tercihen hava kararınca)\nara öğün (tercihen saat 15:00-16:00 civarında): maden suyu (2 çimdik kaya tuzu ve limon 5-10 damla limon sıkılmış\nyeşillikler için sevdiklerinizle değiştirebilirsiniz.\n=== HAFTALIK YEMEK PLANI ===\nbi̇nnaz kiliç / 9-13 aralik 2026\nher sabah güne başlarken:\nılık su + 1 yk. zeytinyağı + 5-10 damla limon - 1 yk. elma sirkesi\nkurşun geçirmez kahve (1 fincan kahve + 1 tatlı kaşığı hindistan cevizi yağı veya tereyağı/sade yağ)\nhafta\nçarşamba\nöğle (tercihen saat 12:00 civarında)\nfırında domates soslu sebze kızartması (1 kabak, 3 yeşil biber, 1 adet orta boy patlıcan + üzerine 1 adet domates ve 1 diş\nzeytin (10 adet)\nmevsim yeşillikleri (4-5 dal dereotu,4-5 dal roka,4-5 dal maydanoz + 1 dilim limon ile\nhaşhaş ezmesi ekmeği (1 dilim)\nceviz (5 adet)\nakşam (tercihen hava kararınca)\nkıymalı kabak/ kıymalı taze fasulye yemeği\nmevsim salata (marul, dereotu, roka, kırmızı lahana, yarım turp, yarım kırmızı pancar +1 yemek kaşığı zeytinyağı)\nbitter çikolata (2 kare)\nkollajen (1 ölçek 10 gram)\nperşembe\nöğle (tercihen saat 12:00 civarında)\nsahanda yumurta (1 yumurta, 1 tatlı kaşığı tereyağ)\nzeytin (10 adet)\nsalatalık (orta boy) + cherry domates (2 adet)\nceviz (5 adet)\nakşam (tercihen hava kararınca)\ntavuk sote (150 gr tavuk fleto, 1adet orta boy domates,1 adet yeşil biber, 5 adet mantar, 1 yemek kaşığı zeytinyağı)\ncevizli kaşık salatası\nçiğ badem (10 adet)\nkollajen (1 ölçek 10 gram)\ncuma\nöğle (tercihen saat 12:00 civarında)\nbadem unlu krep (1 yumurta ve 1 çorba kaşığı badem ununu çırpın. i̇stediğiniz baharatları ekleyin1 tatlı kaşığı zeytinyağı\nkısık ateşte arkalı önlü pişirin.)\nceviz (3 adet)\nzeytin (5 adet)\nsalatalık (orta boy) + orta boy domates + 4-5 yaprak marul\nakşam (tercihen hava kararınca)\nsulu köfte\nyeşil salata (marul, dereotu, roka, kırmızı lahana, 1yemek kaşığı zeytinyağı)\nçiğ badem (10 adet)\nkollajen (1 ölçek 10 gram)\ncumartesi̇\nöğle (tercihen saat 12:00 civarında)\nmantarlı omlet (1 yumurta, 2 mantar, 1 biber, 1 tatlı kaşığı tereyağı, tuz, baharatlar)\nyeşillikler (dereotu, roka, maydanoz, marul vs. sirke, limon ve 1 yemek kaşığı zeytinyağı ile\nçiğ badem (20 adet)\nakşam (tercihen hava kararınca)\nızgara ya da fırında balık (çupra, levrek, alabalık vs.)\nroka salatası (yarım bağ roka, 1 adet küçük salatalık, 3 adet cherry domates, yarım kırmızı soğan + limon, 1 yemek kaşığı\nceviz (3 adet)\npazar\nöğle (tercihen saat 12:00 civarında)\nsahanda yumurta (2 yumurta, 1 tatlı kaşığı tereyağ)\nhindi füme (2 dilim) ya da 2 dilim tavuk fleto\nzeytin (5 adet)\nhaşhaş ezmesi ekmeği (1 dilim)\nsalatalık (orta boy) + cherry domates (2 adet)\nçiğ badem (10 adet)\nyeşillikler (dereotu, roka, maydanoz, marul, sirke ve limon +1 tatlı kaşığı zeytinyağı ile)\nakşam (tercihen hava kararınca)\ntavuk güveç\navokado ve rokalı salata\nara öğün (tercihen saat 15:00-16:00 civarında): maden suyu (2 çimdik kaya tuzu ve limon 5-10 damla limon sıkılmış\nyeşillikler için sevdiklerinizle değiştirebilirsiniz.\n=== MENÜDE HASTAYA ÖZEL BELİRTİLEN ET/BALIK GRAMAJLARI (KART GRAMAJINI EZER!) ===\n- tavuk sote (150 gr tavuk fleto, 1adet orta boy domates,1 adet yeşil biber, 5 adet mantar, 1 yemek kaşığı zeytinyağı) → KESİN MİKTAR: 150 gram (Menüde hastaya özel gramaj yazılmıştır; çok kişilik tarif kartı varsa bile bu yemek için 150 gram kullan!)\n=== MENÜDEN KOD İLE SAYILAN DOĞRUDAN KALEMLER (ASLA ATLAMA!) ===\n- Zeytin: 30 adet\n- Çiğ badem: 50 adet\n- Ceviz içi: 16 adet\n- Avokado: 1 adet\n- Doğrudan menüden gelen Mantar: 1 adet (tarif kartlarındaki mantar gramajı buna eklenir)\n- Toz kollajen: 3 ölçek (yaklaşık 30 gr)\n- Yeşillikler / Salata sebzeleri (MUTLAKA AYRI AYRI EKLE): tere (4 öğün), roka (7 öğün), dereotu (5 öğün), maydanoz (3 öğün), marul (5 öğün), kırmızı lahana (2 öğün), kırmızı pancar (1 öğün), turp (1 öğün)",
+                "createdAt": "2026-12-07T14:00:30.679Z"
+            }
         },
         {
-          "tarifAdi": "kıymalı kabak/ kıymalı taze fasulye yemeği",
-          "kartResmi": "kiymali_taze_fasulye.jpg",
-          "kartData": "https://lipodemmerkezi.github.io/zip/tarifler/kiymali_taze_fasulye.jpg",
-          "eslesmeTuru": "ardışık eşleşme"
-        },
-        {
-          "tarifAdi": "cevizli kaşık salatası",
-          "kartResmi": "cevizli_kasik_salatasi.jpg",
-          "kartData": "https://lipodemmerkezi.github.io/zip/tarifler/cevizli_kasik_salatasi.jpg",
-          "eslesmeTuru": "tam eşleşme"
-        },
-        {
-          "tarifAdi": "sulu köfte",
-          "kartResmi": "sulu_kofte.jpg",
-          "kartData": "https://lipodemmerkezi.github.io/zip/tarifler/sulu_kofte.jpg",
-          "eslesmeTuru": "tam eşleşme"
-        },
-        {
-          "tarifAdi": "tavuk güveç",
-          "kartResmi": "tavuk_guvec.jpg",
-          "kartData": "https://lipodemmerkezi.github.io/zip/tarifler/tavuk_guvec.jpg",
-          "eslesmeTuru": "manuel eşleştirme"
-        },
-        {
-          "tarifAdi": "avokado ve rokalı salata",
-          "kartResmi": "avokado_ve_rokali_salata.jpg",
-          "kartData": "https://lipodemmerkezi.github.io/zip/tarifler/avokado_ve_rokali_salata.jpg",
-          "eslesmeTuru": "manuel eşleştirme"
+            "haftaNo": 2,
+            "baslangic": "2026-12-14",
+            "bitis": "2026-12-20",
+            "aciklama": "--- 2026-12-09 ---\nMustafa: Merhabalar Binnaz  hanım. Zeytin beş tane yeterli olur. Sodanın içerisine su ekleyerek mineral desteği açısından iyi olur asidini gidermiş olursunuz. Günlük sıvı alımına dikkat edelim. Tarçınınız zencefil çayı da gün içersinde istediğiniz 1 saatte 1 kupa içebilirsiniz ya da haftada iki gün şeklinde de tüketebilirsiniz.\n",
+            "pdf": null,
+            "pdfName": null,
+            "pdfOrijinalIsim": null,
+            "pdfYolu": null,
+            "githubUrl": null,
+            "indirmeUrl": null,
+            "kayitTarihi": null,
+            "tarifKartlar": [],
+            "tarifler": [],
+            "gptMesaj": "",
+            "kilitli": false
         }
-      ],
-      "tarifler": [
-        "bi̇nnaz kiliç / 9-13 aralik 2026",
-        "her sabah güne başlarken:",
-        "ılık su + 1 yk. zeytinyağı + 5-10 damla limon - 1 yk. elma sirkesi",
-        "kurşun geçirmez kahve (1 fincan kahve + 1 tatlı kaşığı hindistan cevizi yağı veya tereyağı/sade yağ)",
-        "hafta",
-        "çarşamba",
-        "öğle (tercihen saat 12:00 civarında)",
-        "fırında domates soslu sebze kızartması (1 kabak, 3 yeşil biber, 1 adet orta boy patlıcan + üzerine 1 adet domates ve 1 diş",
-        "zeytin (10 adet)",
-        "mevsim yeşillikleri (4-5 dal dereotu,4-5 dal roka,4-5 dal maydanoz + 1 dilim limon ile",
-        "haşhaş ezmesi ekmeği (1 dilim)",
-        "ceviz (5 adet)",
-        "akşam (tercihen hava kararınca)",
-        "kıymalı kabak/ kıymalı taze fasulye yemeği",
-        "mevsim salata (marul, dereotu, roka, kırmızı lahana, yarım turp, yarım kırmızı pancar +1 yemek kaşığı zeytinyağı)",
-        "bitter çikolata (2 kare)",
-        "kollajen (1 ölçek 10 gram)",
-        "perşembe",
-        "öğle (tercihen saat 12:00 civarında)",
-        "sahanda yumurta (1 yumurta, 1 tatlı kaşığı tereyağ)",
-        "zeytin (10 adet)",
-        "salatalık (orta boy) + cherry domates (2 adet)",
-        "ceviz (5 adet)",
-        "akşam (tercihen hava kararınca)",
-        "tavuk sote (150 gr tavuk fleto, 1adet orta boy domates,1 adet yeşil biber, 5 adet mantar, 1 yemek kaşığı zeytinyağı)",
-        "cevizli kaşık salatası",
-        "çiğ badem (10 adet)",
-        "kollajen (1 ölçek 10 gram)",
-        "cuma",
-        "öğle (tercihen saat 12:00 civarında)",
-        "badem unlu krep (1 yumurta ve 1 çorba kaşığı badem ununu çırpın. i̇stediğiniz baharatları ekleyin1 tatlı kaşığı zeytinyağı",
-        "kısık ateşte arkalı önlü pişirin.)",
-        "ceviz (3 adet)",
-        "zeytin (5 adet)",
-        "salatalık (orta boy) + orta boy domates + 4-5 yaprak marul",
-        "akşam (tercihen hava kararınca)",
-        "sulu köfte",
-        "yeşil salata (marul, dereotu, roka, kırmızı lahana, 1yemek kaşığı zeytinyağı)",
-        "çiğ badem (10 adet)",
-        "kollajen (1 ölçek 10 gram)",
-        "cumartesi̇",
-        "öğle (tercihen saat 12:00 civarında)",
-        "mantarlı omlet (1 yumurta, 2 mantar, 1 biber, 1 tatlı kaşığı tereyağı, tuz, baharatlar)",
-        "yeşillikler (dereotu, roka, maydanoz, marul vs. sirke, limon ve 1 yemek kaşığı zeytinyağı ile",
-        "çiğ badem (20 adet)",
-        "akşam (tercihen hava kararınca)",
-        "ızgara ya da fırında balık (çupra, levrek, alabalık vs.)",
-        "roka salatası (yarım bağ roka, 1 adet küçük salatalık, 3 adet cherry domates, yarım kırmızı soğan + limon, 1 yemek kaşığı",
-        "ceviz (3 adet)",
-        "pazar",
-        "öğle (tercihen saat 12:00 civarında)",
-        "sahanda yumurta (2 yumurta, 1 tatlı kaşığı tereyağ)",
-        "hindi füme (2 dilim) ya da 2 dilim tavuk fleto",
-        "zeytin (5 adet)",
-        "haşhaş ezmesi ekmeği (1 dilim)",
-        "salatalık (orta boy) + cherry domates (2 adet)",
-        "çiğ badem (10 adet)",
-        "yeşillikler (dereotu, roka, maydanoz, marul, sirke ve limon +1 tatlı kaşığı zeytinyağı ile)",
-        "akşam (tercihen hava kararınca)",
-        "tavuk güveç",
-        "avokado ve rokalı salata",
-        "ara öğün (tercihen saat 15:00-16:00 civarında): maden suyu (2 çimdik kaya tuzu ve limon 5-10 damla limon sıkılmış",
-        "günlük ortalama 5000 adım önerilir",
-        "günlük su tüketimi 2 litrenin üzerinde olması önerilir",
-        "yeşillikler için sevdiklerinizle değiştirebilirsiniz."
-      ],
-      "gptMesaj": "Merhaba Binnaz Hanım, ben Dr. Mustafa. Nasılsınız? Umarım her şey yolundadır. Çarşamba günü itibarıyla programımızda birinci haftaya başlıyoruz.\n\nBu hafta menümüzde fırında domates soslu sebze kızartması var. Kabak, yeşil biber ve patlıcan gibi sebzelerle zenginleştirilen bu yemek, lif alımınızı artırırken aynı zamanda vitamin ve mineral desteği de sağlar. Ayrıca, sahanda yumurta da menünüzde yer alıyor. Yumurtanın yüksek protein içeriği, kas yapımına katkıda bulunur ve günlük enerjinizi destekler.\n\nHafta boyunca ceviz ve çiğ badem gibi sağlıklı yağ kaynaklarına da yer vereceksiniz. Ceviz, omega-3 yağ asitleri açısından zengin olduğu için kalp sağlığınıza olumlu katkılar sunabilir. Ara öğünlerde mevsim yeşillikleri ile hazırlayacağınız salatalar, hem ferahlatıcı hem de besleyici olacaktır. \n\nHafta sonu sabah aç karnına güncel ölçümlerinizi gönderirseniz gidişatı değerlendirip süreçle ilgili size daha net geri bildirim verebiliriz. Her zaman yanınızdayım. \n\nBu hafta yemekleri mutfakta daha pratik ve zamandan tasarruf ederek hazırlayabilmeniz için size ilettiğimiz Haftalık Hazırlık ve Alışveriş Rehberi dosyasını incelemenizi öneririm. Örneğin Pazar günü haşhaş ezmesi ekmeği ve kıymalı taze fasulye hazırlayıp Çarşamba akşamı tavuk güveç ve sulu köfte yaparak haftayı taze ve rahat geçirebilirsiniz.\n\nHer zaman olduğu gibi bize ulaşabilirsiniz. Gözlemlerinizi ve yorumlarınızı da merak ediyorum.  \nDr. Mustafa",
-      "kilitli": false,
-      "ozelTabFormat": false,
-      "pdfFile": {},
-      "manuelKartlar": [],
-      "eslesenTarifler": [
-        "haşhaş ezmesi ekmeği (1 dilim)",
-        "kıymalı kabak/ kıymalı taze fasulye yemeği",
-        "cevizli kaşık salatası",
-        "sulu köfte",
-        "haşhaş ezmesi ekmeği (1 dilim)",
-        "tavuk güveç",
-        "avokado ve rokalı salata"
-      ],
-      "eslesmeyenTarifler": [
-        "bi̇nnaz kiliç / 9-13 aralik 2026",
-        "her sabah güne başlarken:",
-        "ılık su + 1 yk. zeytinyağı + 5-10 damla limon - 1 yk. elma sirkesi",
-        "kurşun geçirmez kahve (1 fincan kahve + 1 tatlı kaşığı hindistan cevizi yağı veya tereyağı/sade yağ)",
-        "hafta",
-        "çarşamba",
-        "öğle (tercihen saat 12:00 civarında)",
-        "fırında domates soslu sebze kızartması (1 kabak, 3 yeşil biber, 1 adet orta boy patlıcan + üzerine 1 adet domates ve 1 diş",
-        "zeytin (10 adet)",
-        "mevsim yeşillikleri (4-5 dal dereotu,4-5 dal roka,4-5 dal maydanoz + 1 dilim limon ile",
-        "ceviz (5 adet)",
-        "akşam (tercihen hava kararınca)",
-        "mevsim salata (marul, dereotu, roka, kırmızı lahana, yarım turp, yarım kırmızı pancar +1 yemek kaşığı zeytinyağı)",
-        "bitter çikolata (2 kare)",
-        "kollajen (1 ölçek 10 gram)",
-        "perşembe",
-        "öğle (tercihen saat 12:00 civarında)",
-        "sahanda yumurta (1 yumurta, 1 tatlı kaşığı tereyağ)",
-        "zeytin (10 adet)",
-        "salatalık (orta boy) + cherry domates (2 adet)",
-        "ceviz (5 adet)",
-        "akşam (tercihen hava kararınca)",
-        "tavuk sote (150 gr tavuk fleto, 1adet orta boy domates,1 adet yeşil biber, 5 adet mantar, 1 yemek kaşığı zeytinyağı)",
-        "çiğ badem (10 adet)",
-        "kollajen (1 ölçek 10 gram)",
-        "cuma",
-        "öğle (tercihen saat 12:00 civarında)",
-        "badem unlu krep (1 yumurta ve 1 çorba kaşığı badem ununu çırpın. i̇stediğiniz baharatları ekleyin1 tatlı kaşığı zeytinyağı",
-        "kısık ateşte arkalı önlü pişirin.)",
-        "ceviz (3 adet)",
-        "zeytin (5 adet)",
-        "salatalık (orta boy) + orta boy domates + 4-5 yaprak marul",
-        "akşam (tercihen hava kararınca)",
-        "yeşil salata (marul, dereotu, roka, kırmızı lahana, 1yemek kaşığı zeytinyağı)",
-        "çiğ badem (10 adet)",
-        "kollajen (1 ölçek 10 gram)",
-        "cumartesi̇",
-        "öğle (tercihen saat 12:00 civarında)",
-        "mantarlı omlet (1 yumurta, 2 mantar, 1 biber, 1 tatlı kaşığı tereyağı, tuz, baharatlar)",
-        "yeşillikler (dereotu, roka, maydanoz, marul vs. sirke, limon ve 1 yemek kaşığı zeytinyağı ile",
-        "çiğ badem (20 adet)",
-        "akşam (tercihen hava kararınca)",
-        "ızgara ya da fırında balık (çupra, levrek, alabalık vs.)",
-        "roka salatası (yarım bağ roka, 1 adet küçük salatalık, 3 adet cherry domates, yarım kırmızı soğan + limon, 1 yemek kaşığı",
-        "ceviz (3 adet)",
-        "pazar",
-        "öğle (tercihen saat 12:00 civarında)",
-        "sahanda yumurta (2 yumurta, 1 tatlı kaşığı tereyağ)",
-        "hindi füme (2 dilim) ya da 2 dilim tavuk fleto",
-        "zeytin (5 adet)",
-        "haşhaş ezmesi ekmeği (1 dilim)",
-        "salatalık (orta boy) + cherry domates (2 adet)",
-        "çiğ badem (10 adet)",
-        "yeşillikler (dereotu, roka, maydanoz, marul, sirke ve limon +1 tatlı kaşığı zeytinyağı ile)",
-        "akşam (tercihen hava kararınca)",
-        "ara öğün (tercihen saat 15:00-16:00 civarında): maden suyu (2 çimdik kaya tuzu ve limon 5-10 damla limon sıkılmış",
-        "günlük ortalama 5000 adım önerilir",
-        "günlük su tüketimi 2 litrenin üzerinde olması önerilir",
-        "yeşillikler için sevdiklerinizle değiştirebilirsiniz."
-      ],
-      "ekNotlar": "Merhaba Halime Hanım, ben Dr. Mustafa. Nasılsınız? Umarım her şey yolundadır. ÇARŞAMBA günü itibariyle programımızda 1. haftaya başlıyoruz. Bu hafta için hazırlanan beslenme listesine baktığımda, lipödem ve bölgesel incelme hedefleri doğrultusunda seçilmiş yiyeceklerin yer aldığını görüyorum. Listeye dahil edilen besinler, antiinflamatuar özellikleri ve kan dolaşımı desteklemesi nedeniyle seçilmiştir. Bu yiyecekler, lipödemi yönetmede kritik olan lenfatik sistemi desteklerken, aynı zamanda kilo vermede de etkili olacaktır. Beslenme programımız bu şekilde tasarlanmış olup, bölgesel ölçülerde ilerleme kaydetmek için bu besinleri günlük rutininize dahil etmeniz oldukça önemlidir.",
-      "mealPrepPlan": {
-        "data": {
-          "girisMesaji": "Pazar günü ve Çarşamba akşamı olarak iki kısa güne bölmek, mutfakta işlerinizi daha pratik hale getirir. Böylece yemeklerin tazeliğini koruyarak, daha az zaman harcayarak sağlıklı beslenmenizi sürdürebilirsiniz.",
-          "ozetPazar": "Pazar Günü (~60-75 dk): Pazartesi → Çarşamba yemekleri ve haftalık ekmek/börekler",
-          "ozetCarsamba": "Çarşamba Akşamı (~45-60 dk): Perşembe → Pazar yemekleri",
-          "toplamSure": "Pazar + Çarşamba",
-          "fazlar": [
-            {
-              "fazBaslik": "1. Hazırlık: Pazar Günü (Pazartesi → Çarşamba Yemekleri ve Ekmekler)",
-              "sure": "60 - 75 dk",
-              "adimlar": [
-                {
-                  "zaman": "0 - 15 dk",
-                  "baslik": "Fırın açılışı ve ekmek/börek hazırlığı",
-                  "detaylar": [
-                    "Haşhaş ezmesi ekmeği için malzemeleri karıştırın ve fırına verin. 180 derecede 20-25 dakika pişirin.",
-                    "Fırın ısınırken, diğer hazırlıkları yapmaya başlayabilirsiniz."
-                  ]
-                },
-                {
-                  "zaman": "15 - 45 dk",
-                  "baslik": "Fırın çalışırken Pazartesi-Çarşamba yemekleri",
-                  "detaylar": [
-                    "Kıymalı taze fasulye için soğanı kavurun, kıymayı ekleyin ve fasulyeleri ilave edin. Pişirin.",
-                    "Fırında domates soslu sebze kızartması için sebzeleri doğrayın, zeytinyağı ve tuz ile harmanlayın ve fırına verin."
-                  ]
-                },
-                {
-                  "zaman": "45 - 75 dk",
-                  "baslik": "Soğutma, dilimleme ve saklama kaplarına alma",
-                  "detaylar": [
-                    "Pişen haşhaş ezmesi ekmeğini fırından çıkarın, oda sıcaklığında soğutun.",
-                    "Kıymalı taze fasulyeyi ve sebze kızartmasını uygun kaplara alarak buzdolabına koyun."
-                  ]
-                }
-              ]
-            },
-            {
-              "fazBaslik": "2. Hazırlık: Çarşamba Akşamı (Perşembe → Pazar Yemekleri)",
-              "sure": "45 - 60 dk",
-              "adimlar": [
-                {
-                  "zaman": "0 - 20 dk",
-                  "baslik": "Hafta sonu yemeklerinin ön hazırlığı",
-                  "detaylar": [
-                    "Tavuk güveç için tavukları doğrayın ve sebzeleri hazırlayın.",
-                    "Sulu köfte için kıymayı ve diğer malzemeleri karıştırın."
-                  ]
-                },
-                {
-                  "zaman": "20 - 55 dk",
-                  "baslik": "Pişirme, soğutma ve cam kaplara alma",
-                  "detaylar": [
-                    "Tavuk güveci pişirin ve soğutun, ardından cam kaplara alın.",
-                    "Sulu köfteyi pişirin, soğutun ve uygun kaplara yerleştirin."
-                  ]
-                }
-              ]
-            }
-          ],
-          "topluHazirlik": [
-            {
-              "yemek": "Haşhaş ezmesi ekmeği",
-              "saklama": "Buzdolabı 2-3 gün / Dondurucu",
-              "nasil": "Soğuduktan sonra dilimleyip hava almayan cam kapta buzdolabında saklayın. Dondurmak isterseniz, dilimleri yağlı kâğıtla ayırarak derin dondurucuya koyun. Tüketim anında fırında ısıtabilirsiniz."
-            },
-            {
-              "yemek": "Kıymalı taze fasulye",
-              "saklama": "Buzdolabı 2-3 gün",
-              "nasil": "Piştikten sonra oda sıcaklığında soğutun, hava almayan kapta buzdolabında saklayın. Tüketim anında tavada ısıtabilirsiniz."
-            },
-            {
-              "yemek": "Fırında domates soslu sebze kızartması",
-              "saklama": "Buzdolabı 2-3 gün",
-              "nasil": "Soğuduktan sonra hava almayan kapta buzdolabında saklayın. Tüketim anında fırında ısıtabilirsiniz."
-            },
-            {
-              "yemek": "Sulu köfte",
-              "saklama": "Buzdolabı 2-3 gün",
-              "nasil": "Piştikten sonra oda sıcaklığında soğutun, hava almayan kapta buzdolabında saklayın. Tüketim anında tavada ısıtabilirsiniz."
-            },
-            {
-              "yemek": "Tavuk güveç",
-              "saklama": "Buzdolabı 2-3 gün",
-              "nasil": "Piştikten sonra oda sıcaklığında soğutun, hava almayan kapta buzdolabında saklayın. Tüketim anında tavada ısıtabilirsiniz."
-            }
-          ],
-          "tazeYapilacaklar": [
-            {
-              "yemek": "Sahanda yumurta",
-              "neden": "Yumurtalı yemekler taze yapılmalı, lezzetleri en iyi şekilde korunur.",
-              "pratikIpucu": "Yumurtaları pişirmeden önce tereyağını tavaya koyup ısıtın."
-            },
-            {
-              "yemek": "Mantarlı omlet",
-              "neden": "Taze yapılması, omletin dokusunu ve lezzetini artırır.",
-              "pratikIpucu": "Mantarları önceden doğrayıp buzdolabında saklayabilirsiniz."
-            },
-            {
-              "yemek": "Avokado ve rokalı salata",
-              "neden": "Salatalar taze yapılmalı, besin değerleri korunur.",
-              "pratikIpucu": "Yeşillikleri önceden yıkayıp kurutun, sosunu servis anında ekleyin."
-            }
-          ],
-          "whatsappMesaji": "Bu hafta yemekleri mutfakta daha pratik ve zamandan tasarruf ederek hazırlayabilmeniz için size ilettiğimiz Haftalık Hazırlık ve Alışveriş Rehberi dosyasını incelemenizi öneririm. Örneğin Pazar günü haşhaş ezmesi ekmeği ve kıymalı taze fasulye hazırlayıp Çarşamba akşamı tavuk güveç ve sulu köfte yaparak haftayı taze ve rahat geçirebilirsiniz."
-        },
-        "collectedText": "HASTA: BİNNAZ KILIÇ | HAFTA: 1\n\n=== EŞLEŞEN TARİF KARTLARI (MALZEME VE YAPILIŞ) ===\n\n--- Haşhaş ezmesi ekmeği (1 dilim) (porsiyon) ---\nMalzemeler:\n3 yumurta, 3 yemek kaşığı haşhaş ezmesi (Tercihen sarı, haşhaş ezmesi), 1 paket kabartma tozu, 1 yemek kaşığı sirke, 1 tutam tuz, 1 tatlı kaşığı karnıyarık otu tozu (xanthan gum) /, Hamuru kilitlemek ve kıvam vermek için tercih, edilebilir\nYapılış:\nKabartma tozu hariç malzemelerin hepsini çırparak en son kabartma tozunu ekleyeceğiz. Zeytinyağı ile yağlanmış fırın kabına dökülerek 180 derecede 20-25 dakika arasında kızarana kadar pişirin.\n(Servis: 10 dilim)\n\n--- Kıymalı Taze Fasulye (porsiyon) ---\nMalzemeler:\n400 g taze fasulye, 150 gram kıyma, 1 küçük boy soğan, 1 yemek kaşığı zeytinyağı, 1 küçük boy domates (veya 1 yemek kaşığı, domates rendesi), 1 çay kaşığı tuz, 1 tatlı kaşığı toz kırmızı biber, 1/2 çay bardağı su\nYapılış:\nSoğanı ince doğrayın, zeytinyağında kavurun. Üzerine kıymayı ekleyip kavurun. Domatesi, tuzu ve toz biberi ekleyin, biraz daha kavurun. Doğranmış fasulyeyi ekleyin ve kavurun. Suyu da ekleyip kısık ateşte yumuşayana kadar pişirin. Sıcak servis edebilirsiniz. Afiyet olsun.\n(Servis: edebilirsiniz. Afiyet olsun.)\n\n--- Cevizli Kaşık Salatası (porsiyon) ---\nMalzemeler:\n1 adet küçük kırmızı soğan (Zar şeklinde, doğranmış), 1 adet yeşil biber (İnce kıyılmış), 1/2 limonun suyu, Yarım çay kaşığı tuz, 1 adet büyük boy domates (Zar doğranmış), 1 adet orta boy salatalık, 1/2 adet kapya biber (Zar doğranmış), 4-5 dal maydanoz (İnce kıyılmış), 3 adet ceviz içi (Çok ince çekilmiş), 1 yemek kaşığı zeytinyağı\nYapılış:\nÖncelikle derin bir salata kasesinde doğranmış soğanı, limon suyunu ve tuzu iyice karıştırın. Doğranmış domatesleri ve maydanozu ekleyip 10 dakika bekletin. Kalan tüm malzemeyi ekleyip harmanlayın. Afiyet olsun!\n(Servis: 1 kişilik)\n\n--- Sulu Köfte (porsiyon) ---\nMalzemeler:\n200 gram kıyma, 1 küçük soğan, rendelenmiş, 1 yumurta, 2 yemek kaşığı badem unu, 1 çay kaşığı tuz, 1/2 çay kaşığı karabiber, 1/2 çay kaşığı kimyon, 1/2 çay kaşığı kırmızı biber, 2 yemek kaşığı zeytinyağı, 2 su bardağı et suyu, 1 küçük kabak, doğranmış, 1 küçük havuç, doğranmış, 4-5 dal maydanoz, doğranmış, değerleri:\nYapılış:\nBir kapta kıyma, rendelenmiş soğan, yumurta, badem unu, tuz, karabiber, kimyon ve kırmızı biberi karıştırın. Küçük köfteler haline getirin. Büyük bir tencerede zeytinyağını orta ateşte ısıtın. Köfteleri ekleyin ve her tarafı kızarana kadar pişirin. Et suyunu, kabağı ve havucu ekleyin. Bir taşım kaynatın, ardından ısıyı düşürün ve 20 dakika pişirin. Kıyılmış maydanozu karıştırın ve 5 dakika daha pişirin. Sıcak olarak servis edin.\n(Servis: edin.)\n\n--- Tavuk Güveç (porsiyon) ---\nMalzemeler:\n200 gr tavuk fileto, 2 yemek kaşığı zeytinyağı, 1 orta boy soğan, doğranmış, 1 diş sarımsak, kıyılmış (isteğe bağlı), 1 büyük domates, doğranmış, 1 adet biber, doğranmış, 1 tatlı kaşığı domates salçası, 1 su bardağı su, 1 çay kaşığı kırmızı biber, 1/2 çay kaşığı kimyon, 1/2 çay kaşığı tuz, 1/2 çay kaşığı karabiber, değerleri:\nYapılış:\nZeytinyağını büyük bir tencerede orta ateşte ısıtın. Tavuk filetolearı kuşbaşı şekline doğrayın. Bir tencerede soğan ve sarımsağı yumuşayana kadar soteleyin. Tavuk etini üzerine ekleyin. Tavuklar kızarana kadar kavurun. Domates, biber ve salçayı ekleyin. 5 dakika pişirin. Bir su bardağı suyu, kırmızı biberi, kimyonu, tuzu ve karabiberi ekleyin. Bir taşım kaynatın, ardından ısıyı düşürün ve yarım saat pişirin.\n(Servis: 2 kişilik)\n\n--- Avokado ve rokalı salata (porsiyon) ---\nMalzemeler:\nMevsim yeşillikleri (roka, marul, maydanoz, dereotu), 1 tatlı kaşığı sızma zeytinyağı, limon suyu, tuz\nYapılış:\nYeşillikleri sirkeli suda yıkayıp süzün. İnce doğrayıp zeytinyağı ve limon sosuyla harmanlayarak servis edin.\n\n=== HAFTALIK YEMEK PLANI (GÜNLERE GÖRE) ===\n--- PAZARTESİ - ÇARŞAMBA YEMEKLERİ ---\nçarşamba\nöğle (tercihen saat 12:00 civarında)\nfırında domates soslu sebze kızartması (1 kabak, 3 yeşil biber, 1 adet orta boy patlıcan + üzerine 1 adet domates ve 1 diş\nzeytin (10 adet)\nmevsim yeşillikleri (4-5 dal dereotu,4-5 dal roka,4-5 dal maydanoz + 1 dilim limon ile\nhaşhaş ezmesi ekmeği (1 dilim)\nceviz (5 adet)\nakşam (tercihen hava kararınca)\nkıymalı kabak/ kıymalı taze fasulye yemeği\nmevsim salata (marul, dereotu, roka, kırmızı lahana, yarım turp, yarım kırmızı pancar +1 yemek kaşığı zeytinyağı)\nbitter çikolata (2 kare)\nkollajen (1 ölçek 10 gram)\n--- PERŞEMBE - PAZAR YEMEKLERİ ---\nperşembe\nöğle (tercihen saat 12:00 civarında)\nsahanda yumurta (1 yumurta, 1 tatlı kaşığı tereyağ)\nzeytin (10 adet)\nsalatalık (orta boy) + cherry domates (2 adet)\nceviz (5 adet)\nakşam (tercihen hava kararınca)\ntavuk sote (150 gr tavuk fleto, 1adet orta boy domates,1 adet yeşil biber, 5 adet mantar, 1 yemek kaşığı zeytinyağı)\ncevizli kaşık salatası\nçiğ badem (10 adet)\nkollajen (1 ölçek 10 gram)\ncuma\nöğle (tercihen saat 12:00 civarında)\nbadem unlu krep (1 yumurta ve 1 çorba kaşığı badem ununu çırpın. i̇stediğiniz baharatları ekleyin1 tatlı kaşığı zeytinyağı\nkısık ateşte arkalı önlü pişirin.)\nceviz (3 adet)\nzeytin (5 adet)\nsalatalık (orta boy) + orta boy domates + 4-5 yaprak marul\nakşam (tercihen hava kararınca)\nsulu köfte\nyeşil salata (marul, dereotu, roka, kırmızı lahana, 1yemek kaşığı zeytinyağı)\nçiğ badem (10 adet)\nkollajen (1 ölçek 10 gram)\ncumartesi̇\nöğle (tercihen saat 12:00 civarında)\nmantarlı omlet (1 yumurta, 2 mantar, 1 biber, 1 tatlı kaşığı tereyağı, tuz, baharatlar)\nyeşillikler (dereotu, roka, maydanoz, marul vs. sirke, limon ve 1 yemek kaşığı zeytinyağı ile\nçiğ badem (20 adet)\nakşam (tercihen hava kararınca)\nızgara ya da fırında balık (çupra, levrek, alabalık vs.)\nroka salatası (yarım bağ roka, 1 adet küçük salatalık, 3 adet cherry domates, yarım kırmızı soğan + limon, 1 yemek kaşığı\nceviz (3 adet)\npazar\nöğle (tercihen saat 12:00 civarında)\nsahanda yumurta (2 yumurta, 1 tatlı kaşığı tereyağ)\nhindi füme (2 dilim) ya da 2 dilim tavuk fleto\nzeytin (5 adet)\nhaşhaş ezmesi ekmeği (1 dilim)\nsalatalık (orta boy) + cherry domates (2 adet)\nçiğ badem (10 adet)\nyeşillikler (dereotu, roka, maydanoz, marul, sirke ve limon +1 tatlı kaşığı zeytinyağı ile)\nakşam (tercihen hava kararınca)\ntavuk güveç\navokado ve rokalı salata\nara öğün (tercihen saat 15:00-16:00 civarında): maden suyu (2 çimdik kaya tuzu ve limon 5-10 damla limon sıkılmış\ngünlük ortalama 5000 adım önerilir\ngünlük su tüketimi 2 litrenin üzerinde olması önerilir\nyeşillikler için sevdiklerinizle değiştirebilirsiniz.\n--- DİĞER ---\nbi̇nnaz kiliç / 9-13 aralik 2026\nher sabah güne başlarken:\nılık su + 1 yk. zeytinyağı + 5-10 damla limon - 1 yk. elma sirkesi\nkurşun geçirmez kahve (1 fincan kahve + 1 tatlı kaşığı hindistan cevizi yağı veya tereyağı/sade yağ)\nhafta\n\n=== HAFTALIK EKMEK / HAMUR İŞİ DİLİM HESABI (KOD İLE HESAPLANDI) ===\n- haşhaş ezmesi ekmeği (1 dilim): Pazartesi → Çarşamba toplam 1 dilim, Perşembe → Pazar toplam 1 dilim (Haftalık menüde toplam: 2 dilim). Talimat: İlk 1 dilimini cam kapta buzdolabına koy; kalanları (Perşembe → Pazar için 1 dilim ve varsa artanları) aralarına yağlı kâğıt koyarak derin dondurucuya kaldır ve Çarşamba akşamı dolaba indirip çözdür.\n\n=== KARTI OLMAYAN DİĞER MENÜ ÖĞELERİ ===\nbi̇nnaz kiliç / 9-13 aralik 2026\nher sabah güne başlarken:\nılık su + 1 yk. zeytinyağı + 5-10 damla limon - 1 yk. elma sirkesi\nkurşun geçirmez kahve (1 fincan kahve + 1 tatlı kaşığı hindistan cevizi yağı veya tereyağı/sade yağ)\nhafta\nçarşamba\nöğle (tercihen saat 12:00 civarında)\nfırında domates soslu sebze kızartması (1 kabak, 3 yeşil biber, 1 adet orta boy patlıcan + üzerine 1 adet domates ve 1 diş\nzeytin (10 adet)\nmevsim yeşillikleri (4-5 dal dereotu,4-5 dal roka,4-5 dal maydanoz + 1 dilim limon ile\nceviz (5 adet)\nakşam (tercihen hava kararınca)\nmevsim salata (marul, dereotu, roka, kırmızı lahana, yarım turp, yarım kırmızı pancar +1 yemek kaşığı zeytinyağı)\nbitter çikolata (2 kare)\nkollajen (1 ölçek 10 gram)\nperşembe\nöğle (tercihen saat 12:00 civarında)\nsahanda yumurta (1 yumurta, 1 tatlı kaşığı tereyağ)\nzeytin (10 adet)\nsalatalık (orta boy) + cherry domates (2 adet)\nceviz (5 adet)\nakşam (tercihen hava kararınca)\ntavuk sote (150 gr tavuk fleto, 1adet orta boy domates,1 adet yeşil biber, 5 adet mantar, 1 yemek kaşığı zeytinyağı)\nçiğ badem (10 adet)\nkollajen (1 ölçek 10 gram)\ncuma\nöğle (tercihen saat 12:00 civarında)\nbadem unlu krep (1 yumurta ve 1 çorba kaşığı badem ununu çırpın. i̇stediğiniz baharatları ekleyin1 tatlı kaşığı zeytinyağı\nkısık ateşte arkalı önlü pişirin.)\nceviz (3 adet)\nzeytin (5 adet)\nsalatalık (orta boy) + orta boy domates + 4-5 yaprak marul\nakşam (tercihen hava kararınca)\nyeşil salata (marul, dereotu, roka, kırmızı lahana, 1yemek kaşığı zeytinyağı)\nçiğ badem (10 adet)\nkollajen (1 ölçek 10 gram)\ncumartesi̇\nöğle (tercihen saat 12:00 civarında)\nmantarlı omlet (1 yumurta, 2 mantar, 1 biber, 1 tatlı kaşığı tereyağı, tuz, baharatlar)\nyeşillikler (dereotu, roka, maydanoz, marul vs. sirke, limon ve 1 yemek kaşığı zeytinyağı ile\nçiğ badem (20 adet)\nakşam (tercihen hava kararınca)\nızgara ya da fırında balık (çupra, levrek, alabalık vs.)\nroka salatası (yarım bağ roka, 1 adet küçük salatalık, 3 adet cherry domates, yarım kırmızı soğan + limon, 1 yemek kaşığı\nceviz (3 adet)\npazar\nöğle (tercihen saat 12:00 civarında)\nsahanda yumurta (2 yumurta, 1 tatlı kaşığı tereyağ)\nhindi füme (2 dilim) ya da 2 dilim tavuk fleto\nzeytin (5 adet)\nhaşhaş ezmesi ekmeği (1 dilim)\nsalatalık (orta boy) + cherry domates (2 adet)\nçiğ badem (10 adet)\nyeşillikler (dereotu, roka, maydanoz, marul, sirke ve limon +1 tatlı kaşığı zeytinyağı ile)\nakşam (tercihen hava kararınca)\nara öğün (tercihen saat 15:00-16:00 civarında): maden suyu (2 çimdik kaya tuzu ve limon 5-10 damla limon sıkılmış\ngünlük ortalama 5000 adım önerilir\ngünlük su tüketimi 2 litrenin üzerinde olması önerilir\nyeşillikler için sevdiklerinizle değiştirebilirsiniz.",
-        "createdAt": "2026-12-07T14:00:06.529Z"
-      },
-      "shoppingList": {
-        "data": {
-          "gunler": {
-            "Pazartesi": {
-              "Et/Balık": [
-                {
-                  "ad": "Tavuk göğsü (1 kişilik)",
-                  "miktar": 150,
-                  "birim": "gram"
-                }
-              ],
-              "Sebze": [
-                {
-                  "ad": "Cherry domates (3 adet)",
-                  "miktar": 54,
-                  "birim": "gram"
-                }
-              ],
-              "Süt Ürünleri": [
-                {
-                  "ad": "Yumurta",
-                  "miktar": 3,
-                  "birim": "adet"
-                }
-              ],
-              "Yağ": [
-                {
-                  "ad": "Zeytinyağı",
-                  "miktar": 3,
-                  "birim": "yemek kaşığı"
-                }
-              ]
-            },
-            "Salı": {
-              "Et/Balık": [
-                {
-                  "ad": "Kıyma (Kıymalı kabak - 1 kişilik)",
-                  "miktar": 150,
-                  "birim": "gram"
-                }
-              ],
-              "Sebze": [
-                {
-                  "ad": "Taze fasulye",
-                  "miktar": 400,
-                  "birim": "gram"
-                },
-                {
-                  "ad": "Domates (1 adet)",
-                  "miktar": 150,
-                  "birim": "gram"
-                },
-                {
-                  "ad": "Soğan (1 küçük)",
-                  "miktar": 50,
-                  "birim": "gram"
-                }
-              ],
-              "Süt Ürünleri": [
-                {
-                  "ad": "Yumurta",
-                  "miktar": 1,
-                  "birim": "adet"
-                }
-              ],
-              "Yağ": [
-                {
-                  "ad": "Zeytinyağı",
-                  "miktar": 1,
-                  "birim": "yemek kaşığı"
-                }
-              ]
-            },
-            "Çarşamba": {
-              "Et/Balık": [
-                {
-                  "ad": "Kıyma (Sulu köfte - 1 kişilik)",
-                  "miktar": 200,
-                  "birim": "gram"
-                }
-              ],
-              "Sebze": [
-                {
-                  "ad": "Kabak (1 küçük)",
-                  "miktar": 100,
-                  "birim": "gram"
-                },
-                {
-                  "ad": "Havuç (1 küçük)",
-                  "miktar": 50,
-                  "birim": "gram"
-                },
-                {
-                  "ad": "Soğan (1 küçük)",
-                  "miktar": 50,
-                  "birim": "gram"
-                },
-                {
-                  "ad": "Domates (1 adet)",
-                  "miktar": 150,
-                  "birim": "gram"
-                }
-              ],
-              "Süt Ürünleri": [
-                {
-                  "ad": "Yumurta",
-                  "miktar": 1,
-                  "birim": "adet"
-                }
-              ],
-              "Yağ": [
-                {
-                  "ad": "Zeytinyağı",
-                  "miktar": 4,
-                  "birim": "yemek kaşığı"
-                }
-              ],
-              "Diğer": [
-                {
-                  "ad": "Ceviz içi",
-                  "miktar": 3,
-                  "birim": "adet"
-                }
-              ]
-            },
-            "Perşembe": {
-              "Et/Balık": [
-                {
-                  "ad": "Tavuk fleto (1 kişilik)",
-                  "miktar": 150,
-                  "birim": "gram"
-                }
-              ],
-              "Sebze": [
-                {
-                  "ad": "Domates (1 adet)",
-                  "miktar": 150,
-                  "birim": "gram"
-                },
-                {
-                  "ad": "Yeşil biber (1 adet)",
-                  "miktar": 50,
-                  "birim": "gram"
-                },
-                {
-                  "ad": "Mantar (5 adet)",
-                  "miktar": 50,
-                  "birim": "gram"
-                }
-              ],
-              "Süt Ürünleri": [
-                {
-                  "ad": "Yumurta",
-                  "miktar": 1,
-                  "birim": "adet"
-                }
-              ],
-              "Yağ": [
-                {
-                  "ad": "Zeytinyağı",
-                  "miktar": 2,
-                  "birim": "yemek kaşığı"
-                }
-              ],
-              "Diğer": [
-                {
-                  "ad": "Ceviz içi",
-                  "miktar": 5,
-                  "birim": "adet"
-                }
-              ]
-            },
-            "Cuma": {
-              "Et/Balık": [
-                {
-                  "ad": "Kıyma (Sulu köfte - 1 kişilik)",
-                  "miktar": 200,
-                  "birim": "gram"
-                }
-              ],
-              "Sebze": [
-                {
-                  "ad": "Domates (1 adet)",
-                  "miktar": 150,
-                  "birim": "gram"
-                },
-                {
-                  "ad": "Salatalık (1 orta boy)",
-                  "miktar": 120,
-                  "birim": "gram"
-                },
-                {
-                  "ad": "Marul",
-                  "miktar": 50,
-                  "birim": "gram"
-                }
-              ],
-              "Süt Ürünleri": [
-                {
-                  "ad": "Yumurta",
-                  "miktar": 1,
-                  "birim": "adet"
-                }
-              ],
-              "Yağ": [
-                {
-                  "ad": "Zeytinyağı",
-                  "miktar": 1,
-                  "birim": "yemek kaşığı"
-                }
-              ],
-              "Diğer": [
-                {
-                  "ad": "Ceviz içi",
-                  "miktar": 3,
-                  "birim": "adet"
-                }
-              ]
-            },
-            "Cumartesi": {
-              "Et/Balık": [
-                {
-                  "ad": "Balık (ızgara veya fırında)",
-                  "miktar": 200,
-                  "birim": "gram"
-                }
-              ],
-              "Sebze": [
-                {
-                  "ad": "Cherry domates (3 adet)",
-                  "miktar": 54,
-                  "birim": "gram"
-                },
-                {
-                  "ad": "Salatalık (1 adet)",
-                  "miktar": 120,
-                  "birim": "gram"
-                }
-              ],
-              "Süt Ürünleri": [
-                {
-                  "ad": "Yumurta",
-                  "miktar": 1,
-                  "birim": "adet"
-                }
-              ],
-              "Yağ": [
-                {
-                  "ad": "Zeytinyağı",
-                  "miktar": 2,
-                  "birim": "yemek kaşığı"
-                }
-              ],
-              "Diğer": [
-                {
-                  "ad": "Ceviz içi",
-                  "miktar": 3,
-                  "birim": "adet"
-                }
-              ]
-            },
-            "Pazar": {
-              "Et/Balık": [
-                {
-                  "ad": "Hindi füme (2 dilim)",
-                  "miktar": 100,
-                  "birim": "gram"
-                }
-              ],
-              "Sebze": [
-                {
-                  "ad": "Salatalık (1 orta boy)",
-                  "miktar": 120,
-                  "birim": "gram"
-                },
-                {
-                  "ad": "Cherry domates (2 adet)",
-                  "miktar": 36,
-                  "birim": "gram"
-                }
-              ],
-              "Süt Ürünleri": [
-                {
-                  "ad": "Yumurta",
-                  "miktar": 2,
-                  "birim": "adet"
-                }
-              ],
-              "Yağ": [
-                {
-                  "ad": "Zeytinyağı",
-                  "miktar": 1,
-                  "birim": "yemek kaşığı"
-                }
-              ],
-              "Diğer": [
-                {
-                  "ad": "Ceviz içi",
-                  "miktar": 5,
-                  "birim": "adet"
-                }
-              ]
-            }
-          },
-          "toplam": {
-            "Et/Balık": [
-              {
-                "ad": "Tavuk göğsü (1 kişilik)",
-                "miktar": 150,
-                "birim": "gram"
-              },
-              {
-                "ad": "Kıyma (Kıymalı kabak - 1 kişilik)",
-                "miktar": 150,
-                "birim": "gram"
-              },
-              {
-                "ad": "Kıyma (Sulu köfte - 1 kişilik)",
-                "miktar": 200,
-                "birim": "gram"
-              },
-              {
-                "ad": "Tavuk fleto (1 kişilik)",
-                "miktar": 150,
-                "birim": "gram"
-              },
-              {
-                "ad": "Balık (ızgara veya fırında)",
-                "miktar": 200,
-                "birim": "gram"
-              },
-              {
-                "ad": "Hindi füme (2 dilim)",
-                "miktar": 100,
-                "birim": "gram"
-              },
-              {
-                "ad": "Kıyma (kıymalı taze fasulye - 1 kişilik)",
-                "miktar": 150,
-                "birim": "gram"
-              }
-            ],
-            "Sebze": [
-              {
-                "ad": "Cherry domates (3 adet)",
-                "miktar": 108,
-                "birim": "gram"
-              },
-              {
-                "ad": "Taze fasulye",
-                "miktar": 400,
-                "birim": "gram"
-              },
-              {
-                "ad": "Domates (1 adet)",
-                "miktar": 600,
-                "birim": "gram"
-              },
-              {
-                "ad": "Soğan (1 küçük)",
-                "miktar": 100,
-                "birim": "gram"
-              },
-              {
-                "ad": "Kabak (1 küçük)",
-                "miktar": 100,
-                "birim": "gram"
-              },
-              {
-                "ad": "Havuç (1 küçük)",
-                "miktar": 50,
-                "birim": "gram"
-              },
-              {
-                "ad": "Yeşil biber (1 adet)",
-                "miktar": 50,
-                "birim": "gram"
-              },
-              {
-                "ad": "Mantar (5 adet)",
-                "miktar": 50,
-                "birim": "gram"
-              },
-              {
-                "ad": "Salatalık (1 orta boy)",
-                "miktar": 240,
-                "birim": "gram"
-              },
-              {
-                "ad": "Marul",
-                "miktar": 50,
-                "birim": "gram"
-              },
-              {
-                "ad": "Salatalık (1 adet)",
-                "miktar": 120,
-                "birim": "gram"
-              },
-              {
-                "ad": "Cherry domates (2 adet)",
-                "miktar": 36,
-                "birim": "gram"
-              },
-              {
-                "ad": "Avokado",
-                "miktar": 1,
-                "birim": "adet"
-              },
-              {
-                "ad": "Tere",
-                "miktar": 1,
-                "birim": "demet"
-              },
-              {
-                "ad": "Roka",
-                "miktar": 3,
-                "birim": "demet"
-              },
-              {
-                "ad": "Dereotu",
-                "miktar": 2,
-                "birim": "demet"
-              },
-              {
-                "ad": "Maydanoz",
-                "miktar": 1,
-                "birim": "demet"
-              },
-              {
-                "ad": "Kırmızı lahana",
-                "miktar": 150,
-                "birim": "gram"
-              },
-              {
-                "ad": "Kırmızı pancar",
-                "miktar": 0.5,
-                "birim": "adet"
-              },
-              {
-                "ad": "Turp",
-                "miktar": 0.5,
-                "birim": "adet"
-              }
-            ],
-            "Süt Ürünleri": [
-              {
-                "ad": "Yumurta",
-                "miktar": 10,
-                "birim": "adet"
-              }
-            ],
-            "Yağ": [
-              {
-                "ad": "Zeytinyağı",
-                "miktar": 14,
-                "birim": "yemek kaşığı"
-              }
-            ],
-            "Diğer": [
-              {
-                "ad": "Ceviz içi",
-                "miktar": 16,
-                "birim": "adet"
-              },
-              {
-                "ad": "Zeytin",
-                "miktar": 30,
-                "birim": "adet"
-              },
-              {
-                "ad": "Toz kollajen",
-                "miktar": 3,
-                "birim": "ölçek"
-              }
-            ],
-            "Kuruyemiş/Tohum": [
-              {
-                "ad": "Çiğ badem",
-                "miktar": 50,
-                "birim": "adet"
-              }
-            ],
-            "Tahıl/Ekmek": [
-              {
-                "ad": "Badem unu",
-                "miktar": 3,
-                "birim": "yemek kaşığı"
-              }
-            ]
-          }
-        },
-        "collectedText": "=== EŞLEŞMİŞ TARİF KARTLARI ===\n--- haşhaş ezmesi ekmeği (1 dilim) [TARİF SERVİSİ: 10 dilim tarif] ---\n- 3 yumurta\n- 3 yemek kaşığı haşhaş ezmesi (Tercihen sarı\n- haşhaş ezmesi)\n- 1 paket kabartma tozu\n- 1 yemek kaşığı sirke\n- 1 tutam tuz\n- 1 tatlı kaşığı karnıyarık otu tozu (xanthan gum) /\n- Hamuru kilitlemek ve kıvam vermek için tercih\n- edilebilir\n--- kıymalı kabak/ kıymalı taze fasulye yemeği [1 kişilik] ---\n- 400 g taze fasulye\n- 150 gram kıyma\n- 1 küçük boy soğan\n- 1 yemek kaşığı zeytinyağı\n- 1 küçük boy domates (veya 1 yemek kaşığı\n- domates rendesi)\n- 1 çay kaşığı tuz\n- 1 tatlı kaşığı toz kırmızı biber\n- 1/2 çay bardağı su\n--- cevizli kaşık salatası [1 kişilik] ---\n- 1 adet küçük kırmızı soğan (Zar şeklinde\n- doğranmış)\n- 1 adet yeşil biber (İnce kıyılmış)\n- 1/2 limonun suyu\n- Yarım çay kaşığı tuz\n- 1 adet büyük boy domates (Zar doğranmış)\n- 1 adet orta boy salatalık\n- 1/2 adet kapya biber (Zar doğranmış)\n- 4-5 dal maydanoz (İnce kıyılmış)\n- 3 adet ceviz içi (Çok ince çekilmiş)\n- 1 yemek kaşığı zeytinyağı\n--- sulu köfte [1 kişilik] ---\n- 200 gram kıyma\n- 1 küçük soğan\n- rendelenmiş\n- 1 yumurta\n- 2 yemek kaşığı badem unu\n- 1 çay kaşığı tuz\n- 1/2 çay kaşığı karabiber\n- 1/2 çay kaşığı kimyon\n- 1/2 çay kaşığı kırmızı biber\n- 2 yemek kaşığı zeytinyağı\n- 2 su bardağı et suyu\n- 1 küçük kabak\n- doğranmış\n- 1 küçük havuç\n- doğranmış\n- 4-5 dal maydanoz\n- doğranmış\n- değerleri:\n--- tavuk güveç [TARİF SERVİSİ: 2 kişilik tarif] ---\n- 200 gr tavuk fileto\n- 2 yemek kaşığı zeytinyağı\n- 1 orta boy soğan\n- doğranmış\n- 1 diş sarımsak\n- kıyılmış (isteğe bağlı)\n- 1 büyük domates\n- doğranmış\n- 1 adet biber\n- doğranmış\n- 1 tatlı kaşığı domates salçası\n- 1 su bardağı su\n- 1 çay kaşığı kırmızı biber\n- 1/2 çay kaşığı kimyon\n- 1/2 çay kaşığı tuz\n- 1/2 çay kaşığı karabiber\n- değerleri:\n--- avokado ve rokalı salata [1 kişilik] ---\n- Mevsim yeşillikleri (roka\n- marul\n- maydanoz\n- dereotu)\n- 1 tatlı kaşığı sızma zeytinyağı\n- limon suyu\n- tuz\n=== EŞLEŞMEYENLERİN TARİFLERİ (PDF) ===\nbi̇nnaz kiliç / 9-13 aralik 2026\nher sabah güne başlarken:\nılık su + 1 yk. zeytinyağı + 5-10 damla limon - 1 yk. elma sirkesi\nkurşun geçirmez kahve (1 fincan kahve + 1 tatlı kaşığı hindistan cevizi yağı veya tereyağı/sade yağ)\nhafta\nçarşamba\nöğle (tercihen saat 12:00 civarında)\nfırında domates soslu sebze kızartması (1 kabak, 3 yeşil biber, 1 adet orta boy patlıcan + üzerine 1 adet domates ve 1 diş\nzeytin (10 adet)\nmevsim yeşillikleri (4-5 dal dereotu,4-5 dal roka,4-5 dal maydanoz + 1 dilim limon ile\nceviz (5 adet)\nakşam (tercihen hava kararınca)\nmevsim salata (marul, dereotu, roka, kırmızı lahana, yarım turp, yarım kırmızı pancar +1 yemek kaşığı zeytinyağı)\nbitter çikolata (2 kare)\nkollajen (1 ölçek 10 gram)\nperşembe\nöğle (tercihen saat 12:00 civarında)\nsahanda yumurta (1 yumurta, 1 tatlı kaşığı tereyağ)\nzeytin (10 adet)\nsalatalık (orta boy) + cherry domates (2 adet)\nceviz (5 adet)\nakşam (tercihen hava kararınca)\ntavuk sote (150 gr tavuk fleto, 1adet orta boy domates,1 adet yeşil biber, 5 adet mantar, 1 yemek kaşığı zeytinyağı)\nçiğ badem (10 adet)\nkollajen (1 ölçek 10 gram)\ncuma\nöğle (tercihen saat 12:00 civarında)\nbadem unlu krep (1 yumurta ve 1 çorba kaşığı badem ununu çırpın. i̇stediğiniz baharatları ekleyin1 tatlı kaşığı zeytinyağı\nkısık ateşte arkalı önlü pişirin.)\nceviz (3 adet)\nzeytin (5 adet)\nsalatalık (orta boy) + orta boy domates + 4-5 yaprak marul\nakşam (tercihen hava kararınca)\nyeşil salata (marul, dereotu, roka, kırmızı lahana, 1yemek kaşığı zeytinyağı)\nçiğ badem (10 adet)\nkollajen (1 ölçek 10 gram)\ncumartesi̇\nöğle (tercihen saat 12:00 civarında)\nmantarlı omlet (1 yumurta, 2 mantar, 1 biber, 1 tatlı kaşığı tereyağı, tuz, baharatlar)\nyeşillikler (dereotu, roka, maydanoz, marul vs. sirke, limon ve 1 yemek kaşığı zeytinyağı ile\nçiğ badem (20 adet)\nakşam (tercihen hava kararınca)\nızgara ya da fırında balık (çupra, levrek, alabalık vs.)\nroka salatası (yarım bağ roka, 1 adet küçük salatalık, 3 adet cherry domates, yarım kırmızı soğan + limon, 1 yemek kaşığı\nceviz (3 adet)\npazar\nöğle (tercihen saat 12:00 civarında)\nsahanda yumurta (2 yumurta, 1 tatlı kaşığı tereyağ)\nhindi füme (2 dilim) ya da 2 dilim tavuk fleto\nzeytin (5 adet)\nhaşhaş ezmesi ekmeği (1 dilim)\nsalatalık (orta boy) + cherry domates (2 adet)\nçiğ badem (10 adet)\nyeşillikler (dereotu, roka, maydanoz, marul, sirke ve limon +1 tatlı kaşığı zeytinyağı ile)\nakşam (tercihen hava kararınca)\nara öğün (tercihen saat 15:00-16:00 civarında): maden suyu (2 çimdik kaya tuzu ve limon 5-10 damla limon sıkılmış\nyeşillikler için sevdiklerinizle değiştirebilirsiniz.\n=== HAFTALIK YEMEK PLANI ===\nbi̇nnaz kiliç / 9-13 aralik 2026\nher sabah güne başlarken:\nılık su + 1 yk. zeytinyağı + 5-10 damla limon - 1 yk. elma sirkesi\nkurşun geçirmez kahve (1 fincan kahve + 1 tatlı kaşığı hindistan cevizi yağı veya tereyağı/sade yağ)\nhafta\nçarşamba\nöğle (tercihen saat 12:00 civarında)\nfırında domates soslu sebze kızartması (1 kabak, 3 yeşil biber, 1 adet orta boy patlıcan + üzerine 1 adet domates ve 1 diş\nzeytin (10 adet)\nmevsim yeşillikleri (4-5 dal dereotu,4-5 dal roka,4-5 dal maydanoz + 1 dilim limon ile\nhaşhaş ezmesi ekmeği (1 dilim)\nceviz (5 adet)\nakşam (tercihen hava kararınca)\nkıymalı kabak/ kıymalı taze fasulye yemeği\nmevsim salata (marul, dereotu, roka, kırmızı lahana, yarım turp, yarım kırmızı pancar +1 yemek kaşığı zeytinyağı)\nbitter çikolata (2 kare)\nkollajen (1 ölçek 10 gram)\nperşembe\nöğle (tercihen saat 12:00 civarında)\nsahanda yumurta (1 yumurta, 1 tatlı kaşığı tereyağ)\nzeytin (10 adet)\nsalatalık (orta boy) + cherry domates (2 adet)\nceviz (5 adet)\nakşam (tercihen hava kararınca)\ntavuk sote (150 gr tavuk fleto, 1adet orta boy domates,1 adet yeşil biber, 5 adet mantar, 1 yemek kaşığı zeytinyağı)\ncevizli kaşık salatası\nçiğ badem (10 adet)\nkollajen (1 ölçek 10 gram)\ncuma\nöğle (tercihen saat 12:00 civarında)\nbadem unlu krep (1 yumurta ve 1 çorba kaşığı badem ununu çırpın. i̇stediğiniz baharatları ekleyin1 tatlı kaşığı zeytinyağı\nkısık ateşte arkalı önlü pişirin.)\nceviz (3 adet)\nzeytin (5 adet)\nsalatalık (orta boy) + orta boy domates + 4-5 yaprak marul\nakşam (tercihen hava kararınca)\nsulu köfte\nyeşil salata (marul, dereotu, roka, kırmızı lahana, 1yemek kaşığı zeytinyağı)\nçiğ badem (10 adet)\nkollajen (1 ölçek 10 gram)\ncumartesi̇\nöğle (tercihen saat 12:00 civarında)\nmantarlı omlet (1 yumurta, 2 mantar, 1 biber, 1 tatlı kaşığı tereyağı, tuz, baharatlar)\nyeşillikler (dereotu, roka, maydanoz, marul vs. sirke, limon ve 1 yemek kaşığı zeytinyağı ile\nçiğ badem (20 adet)\nakşam (tercihen hava kararınca)\nızgara ya da fırında balık (çupra, levrek, alabalık vs.)\nroka salatası (yarım bağ roka, 1 adet küçük salatalık, 3 adet cherry domates, yarım kırmızı soğan + limon, 1 yemek kaşığı\nceviz (3 adet)\npazar\nöğle (tercihen saat 12:00 civarında)\nsahanda yumurta (2 yumurta, 1 tatlı kaşığı tereyağ)\nhindi füme (2 dilim) ya da 2 dilim tavuk fleto\nzeytin (5 adet)\nhaşhaş ezmesi ekmeği (1 dilim)\nsalatalık (orta boy) + cherry domates (2 adet)\nçiğ badem (10 adet)\nyeşillikler (dereotu, roka, maydanoz, marul, sirke ve limon +1 tatlı kaşığı zeytinyağı ile)\nakşam (tercihen hava kararınca)\ntavuk güveç\navokado ve rokalı salata\nara öğün (tercihen saat 15:00-16:00 civarında): maden suyu (2 çimdik kaya tuzu ve limon 5-10 damla limon sıkılmış\nyeşillikler için sevdiklerinizle değiştirebilirsiniz.\n=== MENÜDE HASTAYA ÖZEL BELİRTİLEN ET/BALIK GRAMAJLARI (KART GRAMAJINI EZER!) ===\n- tavuk sote (150 gr tavuk fleto, 1adet orta boy domates,1 adet yeşil biber, 5 adet mantar, 1 yemek kaşığı zeytinyağı) → KESİN MİKTAR: 150 gram (Menüde hastaya özel gramaj yazılmıştır; çok kişilik tarif kartı varsa bile bu yemek için 150 gram kullan!)\n=== MENÜDEN KOD İLE SAYILAN DOĞRUDAN KALEMLER (ASLA ATLAMA!) ===\n- Zeytin: 30 adet\n- Çiğ badem: 50 adet\n- Ceviz içi: 16 adet\n- Avokado: 1 adet\n- Doğrudan menüden gelen Mantar: 1 adet (tarif kartlarındaki mantar gramajı buna eklenir)\n- Toz kollajen: 3 ölçek (yaklaşık 30 gr)\n- Yeşillikler / Salata sebzeleri (MUTLAKA AYRI AYRI EKLE): tere (4 öğün), roka (7 öğün), dereotu (5 öğün), maydanoz (3 öğün), marul (5 öğün), kırmızı lahana (2 öğün), kırmızı pancar (1 öğün), turp (1 öğün)",
-        "createdAt": "2026-12-07T14:00:30.679Z"
-      }
-    }
-  ],
-  "olusturmaTarihi": "2026-12-07T13:57:42.937Z",
-  "yeniSistem": true,
-  "sonGuncelleme": "2026-12-07T14:01:23.292Z",
-  "githubKaydedildi": true
+    ],
+    "olusturmaTarihi": "2026-12-07T13:57:42.937Z",
+    "yeniSistem": true,
+    "sonGuncelleme": "2026-12-07T14:01:23.292Z",
+    "githubKaydedildi": true
 }
