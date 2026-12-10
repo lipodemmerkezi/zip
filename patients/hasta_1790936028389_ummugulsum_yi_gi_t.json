@@ -1984,7 +1984,98 @@
       "githubUrl": "https://github.com/lipodemmerkezi/zip/blob/main/pdfs/ÜMMÜGÜLSÜM YİĞİT 23-29 KASIM 8. HAFTA.pdf",
       "indirmeUrl": "https://raw.githubusercontent.com/lipodemmerkezi/zip/main/pdfs/ÜMMÜGÜLSÜM YİĞİT 23-29 KASIM 8. HAFTA.pdf",
       "kayitTarihi": "2026-11-19T06:03:12.741Z",
-      "tarifKartlar": [],
+      "tarifKartlar": [
+        {
+          "tarifAdi": "hindistancevizi unlu ispanaklı muffin",
+          "kartResmi": "hindistancevizi_unlu_ispanakli_muffin.jpg",
+          "kartData": "https://lipodemmerkezi.github.io/zip/tarifler/hindistancevizi_unlu_ispanakli_muffin.jpg",
+          "eslesmeTuru": "tam eşleşme"
+        },
+        {
+          "tarifAdi": "tavuklu domates çorbası",
+          "kartResmi": "domates_corbasi.jpg",
+          "kartData": "https://lipodemmerkezi.github.io/zip/tarifler/domates_corbasi.jpg",
+          "eslesmeTuru": "ardışık eşleşme"
+        },
+        {
+          "tarifAdi": "mantarlı et sote",
+          "kartResmi": "et_sote.jpg",
+          "kartData": "https://lipodemmerkezi.github.io/zip/tarifler/et_sote.jpg",
+          "eslesmeTuru": "ardışık eşleşme"
+        },
+        {
+          "tarifAdi": "yoğurtlu salatalık mezesi",
+          "kartResmi": "yogurtlu_salatalik_mezesi.jpg",
+          "kartData": "https://lipodemmerkezi.github.io/zip/tarifler/yogurtlu_salatalik_mezesi.jpg",
+          "eslesmeTuru": "tam eşleşme"
+        },
+        {
+          "tarifAdi": "lupin unlu ekmek (1 dilim)",
+          "kartResmi": "lupin_unlu_ekmek.jpg",
+          "kartData": "https://lipodemmerkezi.github.io/zip/tarifler/lupin_unlu_ekmek.jpg",
+          "eslesmeTuru": "tam eşleşme"
+        },
+        {
+          "tarifAdi": "köfte",
+          "kartResmi": "keto_kofte.jpg",
+          "kartData": "https://lipodemmerkezi.github.io/zip/tarifler/keto_kofte.jpg",
+          "eslesmeTuru": "manuel eşleştirme"
+        },
+        {
+          "tarifAdi": "yoğurtlu semizotu salatası",
+          "kartResmi": "yogurtlu_semizotu_salatasi.jpg",
+          "kartData": "https://lipodemmerkezi.github.io/zip/tarifler/yogurtlu_semizotu_salatasi.jpg",
+          "eslesmeTuru": "tam eşleşme"
+        },
+        {
+          "tarifAdi": "hindistancevizi unlu ispanaklı muffin",
+          "kartResmi": "ispanakli_muffin.jpg",
+          "kartData": "https://lipodemmerkezi.github.io/zip/tarifler/ispanakli_muffin.jpg",
+          "eslesmeTuru": "ardışık eşleşme"
+        },
+        {
+          "tarifAdi": "tavuk döner (100 gr)",
+          "kartResmi": "tavuk_doner.jpg",
+          "kartData": "https://lipodemmerkezi.github.io/zip/tarifler/tavuk_doner.jpg",
+          "eslesmeTuru": "tam eşleşme"
+        },
+        {
+          "tarifAdi": "kabak mücver",
+          "kartResmi": "mucver.jpg",
+          "kartData": "https://lipodemmerkezi.github.io/zip/tarifler/mucver.jpg",
+          "eslesmeTuru": "ardışık eşleşme"
+        },
+        {
+          "tarifAdi": "avokadolu omlet",
+          "kartResmi": "avokado_omleti.jpg",
+          "kartData": "https://lipodemmerkezi.github.io/zip/tarifler/avokado_omleti.jpg",
+          "eslesmeTuru": "manuel eşleştirme"
+        },
+        {
+          "tarifAdi": "san sebastian cheesecake",
+          "kartResmi": "san_sebastian_cheesecake.jpg",
+          "kartData": "https://lipodemmerkezi.github.io/zip/tarifler/san_sebastian_cheesecake.jpg",
+          "eslesmeTuru": "tam eşleşme"
+        },
+        {
+          "tarifAdi": "yoğurtlu çılbır",
+          "kartResmi": "cilbir_yogurtlu_yumurta.jpg",
+          "kartData": "https://lipodemmerkezi.github.io/zip/tarifler/cilbir_yogurtlu_yumurta.jpg",
+          "eslesmeTuru": "manuel eşleştirme"
+        },
+        {
+          "tarifAdi": "fırında sebzeli peynirli güveç",
+          "kartResmi": "firinda_sebzeli_peynirli_guvec.jpg",
+          "kartData": "https://lipodemmerkezi.github.io/zip/tarifler/firinda_sebzeli_peynirli_guvec.jpg",
+          "eslesmeTuru": "manuel eşleştirme"
+        },
+        {
+          "tarifAdi": "pazı sarması (pazı yerine asma yaprağı da kullanabilirsiniz)",
+          "kartResmi": "pazi_sarmasi.jpg",
+          "kartData": "https://lipodemmerkezi.github.io/zip/tarifler/pazi_sarmasi.jpg",
+          "eslesmeTuru": "tam eşleşme"
+        }
+      ],
       "tarifler": [
         "ümmügülsüm yi̇ği̇t / 23-29 kasim 2026",
         "her sabah güne başlarken:",
@@ -2076,7 +2167,103 @@
       ],
       "gptMesaj": "Merhaba Ümmügülsüm Hanım, ben Dr. Mustafa. Nasılsınız? Umarım her şey yolundadır. Pazartesi günü itibarıyla programımızda sekizinci haftaya başlıyoruz.\n\nBedenimizin tükettiğimiz gıdalara verdiği hormonal yanıt, yalnızca tabaktaki besinlerin içeriğiyle değil, onları hangi sırayla tükettiğimizle de doğrudan ilişkilidir. Lipödem zemininde yağ dokusunun hacim kazanmasını ve dokularda sıvı tutulumunu tetikleyen en temel hormonlardan biri insülindir. Yemek sırasında kan şekerinin hızla yükselmesini önlemek ve insülin salgısını dengede tutmak, hem bacaklardaki doku hassasiyetini hafifletmek hem de öğün aralarındaki tokluk süresini uzatmak açısından belirleyici bir rol oynar.\n\nBu biyolojik dengeyi korumak adına tabağınızdaki yiyecekleri belirli bir adımla tüketmenizi hedefliyoruz. Öğüne mutlaka lif oranı yüksek sebze ve yeşilliklerle başlamak gerekir. Lifli gıdalar bağırsak yüzeyinde jel kıvamında koruyucu bir tabaka oluşturarak sonrasında gelecek besinlerin kana karışma hızını belirgin şekilde yavaşlatır. Sizin için hazırladığımız listede perşembe akşamına eklediğimiz yeşil salata veya cumartesi akşam menünüzdeki köz biber salatası ile yemeğe başlamak bu sindirim bariyerini erkenden kurar. Liflerin ardından ikinci aşamada protein ve sağlıklı yağları tüketmek gerekir. Örneğin çarşamba akşamındaki fırında balık veya pazartesi akşamına yerleştirdiğimiz mantarlı et sote, mide boşalma hızını kontrol altına alarak tokluk sinyallerini güçlendirir ve kan şekerinin ani dalgalanmasını engeller. Eğer öğünde ekmek ya da nişastalı bir içerik bulunuyorsa, bunu her zaman en sona bırakmak insülin tepkisini en alt seviyede tutmaya yardımcı olur.\n\nBu sıralama mantığını desteklemek adına ana öğünlerden hemen önce yarım bardak suya ekleyeceğiniz bir yemek kaşığı elma sirkesini rutininize dahil edebilirsiniz. Sirkede bulunan asetik asit, karbonhidratların parçalanmasını sağlayan enzimleri yavaşlatıp emilimi yumuşatarak yemek sonrası glikoz yükselişini baskılar. Yemekten yaklaşık 15-20 dakika sonra yapılacak kısa süreli ve hafif bir hareketlilik veya tempolu bir yürüyüş ise dolaşımdaki şekerin insüline ihtiyaç duymadan doğrudan kas dokusu tarafından enerjiye dönüştürülmesini sağlar.\n\nBedeninizdeki toparlanmayı ve incelme düzeyini birlikte değerlendirebilmemiz adına bu hafta güncel mezura ölçümlerinizi alıp bizimle paylaşabilirsiniz. Öğünlerinizde bu sıralamayı uyguladığınızda yemek sonrasındaki sindirim konforunuzu ve enerjinizdeki değişimi izlemenizi öneririm.\n\nHer zaman olduğu gibi bize ulaşabilirsiniz. Gözlemlerinizi ve yorumlarınızı da merak ediyorum.\nDr. Mustafa",
       "kilitli": false,
-      "pdfText": "1 su bardağı ılık su + 1 yk. zeytinyağı + 5-10 damla limon - 1 yk. elma sirkesi\nKurşun geçirmez kahve (1 fincan kahve + 1 tatlı kaşığı hindistan cevizi yağı veya tereyağı/sade yağ)\nPAZARTESİ\nÖğle ()\nHindistancevizi Unlu Ispanaklı Muffin\nZeytin (5 adet)\nMevsim Yeşillikleri roka, maydanoz, marul vs.sirke ve limon ve bir tatlı kaşığı zeytinyağı ile)\nFındık (20 adet)\nAkşam ()\nTavuklu domates çorbası\nMantarlı Et Sote\nYoğurtlu Salatalık Mezesi\n*Lupin unlu ekmek (1 dilim)\nÖğle ()\nSahanda yumurta (1 yumurta, 1 tatlı kaşığı tereyağ)\nTulum / kaşar / lor peyniri (30 gram)\nYeşillikler ( roka, maydanoz, marul vs. + sirke, limon ve 1 yemek kaşığı zeytinyağı ile)\nZeytin (10 adet)\n*Lupin unlu ekmek (1 dilim)\nCeviz (3 adet)\nAkşam ()\n200 gram köfte\nYoğurtlu Semizotu Salatası\nTurşu (organik, ev yapımı)\nToz kollajen 1 ölçek\nÖğle ()\nHindistancevizi Unlu Ispanaklı Muffin\nTulum / kaşar / lor peyniri (50 gram)\nYeşillikler (roka, maydanoz, marul sirke + limon +1 tatlı kaşığı zeytinyağı ile)\nZeytin (5 adet)\n*Lupin unlu ekmek (1 dilim)\nFındık (20 adet)\nAkşam ()\n200 gr. ızgara ya da fırında balık (çupra, levrek, alabalık vs.)\n2 avuç yeşil salata + bir tatlı kaşığı zeytin yağı\n*5 adet mantar 1 yemek kaşığı zeytinyağında soteleyin. En alta salatayı, üzerine mantarları, en üst kısma da balığı ekleyebilirsiniz\nÖğle ()\nKetojenik tost (2 dilim lupin unu ekmeği arasına 50 gram kaşar, yeşillikler, domates)\n1/2 avokado\nSalatalık (orta boy) + Cherry domates (2 adet)\nCeviz (5 adet)\nAkşam ()\nTavuk döner (100 gr)\nKabak Mücver\n2 yemek kaşığı ev yoğurdu\nYeşil salata (marul, roka, kırmızı lahana,sirke, limon ve 1 tatlı kaşığı zeytinyağı ile)\nÖğle ()\nAvokadolu omlet\nYeşillikler (4 yaprak marul, 4-5 yaprak roka, 4-5 dal maydanoz + limon ve sirke+1 yemek kaşığı zeytinyağı ile)\nZeytin (5 adet)\nFındık (10 adet)\n*Lupin unlu ekmek (1 dilim)\nAkşam ()\nKıymalı Enginar Dolması\nAyran 200 ml\nTurşu (organik, ev yapımı)\nSan sebastian cheesecake\nCUMARTESİ\nÖğle ()\n*Yoğurtlu çılbır\nYeşillikler (4 yaprak marul, 4-5 yaprak roka,"
+      "pdfText": "1 su bardağı ılık su + 1 yk. zeytinyağı + 5-10 damla limon - 1 yk. elma sirkesi\nKurşun geçirmez kahve (1 fincan kahve + 1 tatlı kaşığı hindistan cevizi yağı veya tereyağı/sade yağ)\nPAZARTESİ\nÖğle ()\nHindistancevizi Unlu Ispanaklı Muffin\nZeytin (5 adet)\nMevsim Yeşillikleri roka, maydanoz, marul vs.sirke ve limon ve bir tatlı kaşığı zeytinyağı ile)\nFındık (20 adet)\nAkşam ()\nTavuklu domates çorbası\nMantarlı Et Sote\nYoğurtlu Salatalık Mezesi\n*Lupin unlu ekmek (1 dilim)\nÖğle ()\nSahanda yumurta (1 yumurta, 1 tatlı kaşığı tereyağ)\nTulum / kaşar / lor peyniri (30 gram)\nYeşillikler ( roka, maydanoz, marul vs. + sirke, limon ve 1 yemek kaşığı zeytinyağı ile)\nZeytin (10 adet)\n*Lupin unlu ekmek (1 dilim)\nCeviz (3 adet)\nAkşam ()\n200 gram köfte\nYoğurtlu Semizotu Salatası\nTurşu (organik, ev yapımı)\nToz kollajen 1 ölçek\nÖğle ()\nHindistancevizi Unlu Ispanaklı Muffin\nTulum / kaşar / lor peyniri (50 gram)\nYeşillikler (roka, maydanoz, marul sirke + limon +1 tatlı kaşığı zeytinyağı ile)\nZeytin (5 adet)\n*Lupin unlu ekmek (1 dilim)\nFındık (20 adet)\nAkşam ()\n200 gr. ızgara ya da fırında balık (çupra, levrek, alabalık vs.)\n2 avuç yeşil salata + bir tatlı kaşığı zeytin yağı\n*5 adet mantar 1 yemek kaşığı zeytinyağında soteleyin. En alta salatayı, üzerine mantarları, en üst kısma da balığı ekleyebilirsiniz\nÖğle ()\nKetojenik tost (2 dilim lupin unu ekmeği arasına 50 gram kaşar, yeşillikler, domates)\n1/2 avokado\nSalatalık (orta boy) + Cherry domates (2 adet)\nCeviz (5 adet)\nAkşam ()\nTavuk döner (100 gr)\nKabak Mücver\n2 yemek kaşığı ev yoğurdu\nYeşil salata (marul, roka, kırmızı lahana,sirke, limon ve 1 tatlı kaşığı zeytinyağı ile)\nÖğle ()\nAvokadolu omlet\nYeşillikler (4 yaprak marul, 4-5 yaprak roka, 4-5 dal maydanoz + limon ve sirke+1 yemek kaşığı zeytinyağı ile)\nZeytin (5 adet)\nFındık (10 adet)\n*Lupin unlu ekmek (1 dilim)\nAkşam ()\nKıymalı Enginar Dolması\nAyran 200 ml\nTurşu (organik, ev yapımı)\nSan sebastian cheesecake\nCUMARTESİ\nÖğle ()\n*Yoğurtlu çılbır\nYeşillikler (4 yaprak marul, 4-5 yaprak roka,",
+      "eslesmeyenTarifler": [
+        "ümmügülsüm yi̇ği̇t / 23-29 kasim 2026",
+        "her sabah güne başlarken:",
+        "ılık su + 1 yk. zeytinyağı + 5-10 damla limon - 1 yk. elma sirkesi",
+        "kurşun geçirmez kahve (1 fincan kahve + 1 tatlı kaşığı hindistan cevizi yağı veya tereyağı/sade yağ)",
+        "hafta",
+        "pazartesi̇",
+        "öğle (tercihen saat 12:00 civarında)",
+        "zeytin (5 adet)",
+        "mevsim yeşillikleri roka, maydanoz, marul vs.sirke ve limon ve bir tatlı kaşığı zeytinyağı ile)",
+        "fındık (20 adet)",
+        "akşam (tercihen hava kararınca)",
+        "sali",
+        "öğle (tercihen saat 12:00 civarında)",
+        "sahanda yumurta (1 yumurta, 1 tatlı kaşığı tereyağ)",
+        "tulum / kaşar / lor peyniri (30 gram)",
+        "yeşillikler ( roka, maydanoz, marul vs. + sirke, limon ve 1 yemek kaşığı zeytinyağı ile)",
+        "zeytin (10 adet)",
+        "lupin unlu ekmek (1 dilim)",
+        "ceviz (3 adet)",
+        "akşam (tercihen hava kararınca)",
+        "turşu (organik, ev yapımı)",
+        "toz kollajen 1 ölçek",
+        "çarşamba",
+        "öğle (tercihen saat 12:00 civarında)",
+        "tulum / kaşar / lor peyniri (50 gram)",
+        "yeşillikler (roka, maydanoz, marul sirke + limon +1 tatlı kaşığı zeytinyağı ile)",
+        "zeytin (5 adet)",
+        "lupin unlu ekmek (1 dilim)",
+        "fındık (20 adet)",
+        "akşam (tercihen hava kararınca)",
+        "ızgara ya da fırında balık (çupra, levrek, alabalık vs.)",
+        "mantar 1 yemek kaşığı zeytinyağında soteleyin. en alta salatayı, üzerine mantarları, en üst kısma da balığı ekleyebilirsiniz",
+        "perşembe",
+        "öğle (tercihen saat 12:00 civarında)",
+        "ketojenik tost (2 dilim lupin unu ekmeği arasına 50 gram kaşar, yeşillikler, domates)",
+        "salatalık (orta boy) + cherry domates (2 adet)",
+        "ceviz (5 adet)",
+        "akşam (tercihen hava kararınca)",
+        "ev yoğurdu",
+        "yeşil salata (marul, roka, kırmızı lahana,sirke, limon ve 1 tatlı kaşığı zeytinyağı ile)",
+        "cuma",
+        "öğle (tercihen saat 12:00 civarında)",
+        "yeşillikler (4 yaprak marul, 4-5 yaprak roka, 4-5 dal maydanoz + limon ve sirke+1 yemek kaşığı zeytinyağı ile)",
+        "zeytin (5 adet)",
+        "fındık (10 adet)",
+        "lupin unlu ekmek (1 dilim)",
+        "akşam (tercihen hava kararınca)",
+        "kıymalı enginar dolması",
+        "ayran 200 ml",
+        "turşu (organik, ev yapımı)",
+        "cumartesi̇",
+        "öğle (tercihen saat 12:00 civarında)",
+        "yeşillikler (4 yaprak marul, 4-5 yaprak roka, 4-5 dal maydanoz + limon, sirke ve 1 tatlı kaşığı zeytinyağı ile)",
+        "cherry domates (2 adet)",
+        "fındık (20 adet)",
+        "akşam (tercihen hava kararınca)",
+        "köfte / ya da 200 gram kuzu kavurma",
+        "köz biber salatası (1 adet kapya biber, 2 adet kornişon turşu, 4 adet ceviz, 1 tatlı kaşığı zeytinyağı, tuz ve limon)",
+        "pazar",
+        "tulum / kaşar / lor peyniri (50 gram)",
+        "lupin unlu ekmek (1 dilim)",
+        "salatalık (orta boy) + cherry domates (2 adet)+ 4-5 dal maydanoz+ 2 adet küçük yeşil biber ve 1 yemek kaşığı zeytinyağı ile)",
+        "zeytin (5 adet)",
+        "akşam (tercihen hava kararınca)",
+        "ev yoğurdu",
+        "lupin unlu ekmek (1 dilim)",
+        "turşu (organik, ev yapımı)",
+        "toz kollajen 1 ölçek",
+        "ara öğün (tercihen saat 15:00-16:00 civarında): maden suyu (2 çimdik kaya tuzu ve limon 5-10 damla limon sıkılmış şekilde)",
+        "günlük ortalama 5000 adım önerilir",
+        "günlük su tüketimi 2 litrenin üzerinde olması önerilir",
+        "lupin unlu ekmek yerine 1 adet yumurta, 10 adet çiğ badem ya da çeyrek avokado tüketebilirsiniz."
+      ],
+      "eslesenTarifler": [
+        "hindistancevizi unlu ispanaklı muffin",
+        "tavuklu domates çorbası",
+        "mantarlı et sote",
+        "yoğurtlu salatalık mezesi",
+        "lupin unlu ekmek (1 dilim)",
+        "lupin unlu ekmek (1 dilim)",
+        "köfte",
+        "yoğurtlu semizotu salatası",
+        "hindistancevizi unlu ispanaklı muffin",
+        "lupin unlu ekmek (1 dilim)",
+        "tavuk döner (100 gr)",
+        "kabak mücver",
+        "avokadolu omlet",
+        "lupin unlu ekmek (1 dilim)",
+        "san sebastian cheesecake",
+        "yoğurtlu çılbır",
+        "fırında sebzeli peynirli güveç",
+        "lupin unlu ekmek (1 dilim)",
+        "pazı sarması (pazı yerine asma yaprağı da kullanabilirsiniz)",
+        "lupin unlu ekmek (1 dilim)"
+      ]
     },
     {
       "haftaNo": 9,
@@ -2090,7 +2277,74 @@
       "githubUrl": "https://github.com/lipodemmerkezi/zip/blob/main/pdfs/ÜMMÜGÜLSÜM YİĞİT 30 KASIM -6 ARALIK 9. HAFTA.pdf",
       "indirmeUrl": "https://raw.githubusercontent.com/lipodemmerkezi/zip/main/pdfs/ÜMMÜGÜLSÜM YİĞİT 30 KASIM -6 ARALIK 9. HAFTA.pdf",
       "kayitTarihi": "2026-11-26T05:34:01.514Z",
-      "tarifKartlar": [],
+      "tarifKartlar": [
+        {
+          "tarifAdi": "közlenmiş kırmızı biber çorbası",
+          "kartResmi": "kozlenmis_kirmizi_biber_corbasi.jpg",
+          "kartData": "https://lipodemmerkezi.github.io/zip/tarifler/kozlenmis_kirmizi_biber_corbasi.jpg",
+          "eslesmeTuru": "tam eşleşme"
+        },
+        {
+          "tarifAdi": "et döner",
+          "kartResmi": "et_doner.jpg",
+          "kartData": "https://lipodemmerkezi.github.io/zip/tarifler/et_doner.jpg",
+          "eslesmeTuru": "tam eşleşme"
+        },
+        {
+          "tarifAdi": "kabaklı peynirli muffin",
+          "kartResmi": "kabakli_peynirli_muffin.jpg",
+          "kartData": "https://lipodemmerkezi.github.io/zip/tarifler/kabakli_peynirli_muffin.jpg",
+          "eslesmeTuru": "tam eşleşme"
+        },
+        {
+          "tarifAdi": "köz tadında fasulye salatası",
+          "kartResmi": "koz_tadinda_fasulye_salatasi.jpg",
+          "kartData": "https://lipodemmerkezi.github.io/zip/tarifler/koz_tadinda_fasulye_salatasi.jpg",
+          "eslesmeTuru": "tam eşleşme"
+        },
+        {
+          "tarifAdi": "cevizli browni kek",
+          "kartResmi": "cevizli_browni_kek.jpg",
+          "kartData": "https://lipodemmerkezi.github.io/zip/tarifler/cevizli_browni_kek.jpg",
+          "eslesmeTuru": "tam eşleşme"
+        },
+        {
+          "tarifAdi": "kahvaltılık kuru soğanlı cevizli lor kavurması",
+          "kartResmi": "kahvaltilik_kuru_soganli_cevizli_lor_kavurmasi.jpg",
+          "kartData": "https://lipodemmerkezi.github.io/zip/tarifler/kahvaltilik_kuru_soganli_cevizli_lor_kavurmasi.jpg",
+          "eslesmeTuru": "tam eşleşme"
+        },
+        {
+          "tarifAdi": "beşamel soslu karnabahar",
+          "kartResmi": "besamel_soslu_karnabahar.jpg",
+          "kartData": "https://lipodemmerkezi.github.io/zip/tarifler/besamel_soslu_karnabahar.jpg",
+          "eslesmeTuru": "tam eşleşme"
+        },
+        {
+          "tarifAdi": "lupin unlu waffle börek",
+          "kartResmi": "lupin_unlu_waffle_borek.jpg",
+          "kartData": "https://lipodemmerkezi.github.io/zip/tarifler/lupin_unlu_waffle_borek.jpg",
+          "eslesmeTuru": "tam eşleşme"
+        },
+        {
+          "tarifAdi": "tavuk kanat",
+          "kartResmi": "firinda_tavuk_kanat.jpg",
+          "kartData": "https://lipodemmerkezi.github.io/zip/tarifler/firinda_tavuk_kanat.jpg",
+          "eslesmeTuru": "manuel eşleştirme"
+        },
+        {
+          "tarifAdi": "köfte / ya da 150 gram kuzu kavurma",
+          "kartResmi": "keto_kofte.jpg",
+          "kartData": "https://lipodemmerkezi.github.io/zip/tarifler/keto_kofte.jpg",
+          "eslesmeTuru": "manuel eşleştirme"
+        },
+        {
+          "tarifAdi": "cevizli köz biber mezesi",
+          "kartResmi": "cevizli_koz_biber_mezesi.jpg",
+          "kartData": "https://lipodemmerkezi.github.io/zip/tarifler/cevizli_koz_biber_mezesi.jpg",
+          "eslesmeTuru": "tam eşleşme"
+        }
+      ],
       "tarifler": [
         "ümmügülsüm yi̇ği̇t / 30 kasim -6 aralik 2026",
         "her sabah güne başlarken:",
@@ -2181,7 +2435,99 @@
       ],
       "gptMesaj": "Merhaba Ümmügülsüm Hanım, ben Dr. Mustafa. Nasılsınız? Umarım her şey yolundadır. Pazartesi günü itibarıyla programımızda dokuzuncu haftaya başlıyoruz.\n\nBu haftayla birlikte programımıza hedefe yönelik lipödem egzersizlerini dahil ediyoruz. Takviminizde manuel lenf drenajının sıklığı biraz seyrekleşirken, boşalan günlere bu egzersizleri yerleştirdik ve güncel takviminizi sizinle paylaşıyoruz. Uygulama için iki ayrı video hazırladık. Lipödem 1 egzersizleri sandalyede oturarak yapılan hafif dolaşım ve esneme hareketlerinden oluşuyor; Lipödem 2 egzersizleri ise ayakta büyük kas gruplarını çalıştırıyor. Masajla uyardığımız yüzeyel lenf akışını, bu egzersizlerdeki kas pompası etkisiyle derin lenf yollarına doğru destekleyerek bacaklardaki ağırlık hissini ve ödem yükünü daha rahat hafifletmeyi amaçlıyoruz. Videolardaki zaman sayacına uyarak, kendinizi zorlamadan yapabildiğiniz ölçüde uygulamanız yeterli olacaktır.\n\nSizin için hazırladığımız beslenme listesinde öğle öğünlerine eklediğimiz badem unlu krep ve cuma günkü lupin unlu waffle börek, tahılsız ve lifli içerikleriyle sindirimi yormadan uzun süreli tokluk sağlar. Tabağınıza eşlik eden lor ya da tulum peyniri ile bol yeşillik, protein dengesini koruyarak gün içindeki enerjinizi dengede tutmaya yardımcı olur.\n\nAkşam yemeklerine yerleştirdiğimiz haşlama et ve kıymalı pazı yemeği, egzersizle birlikte kas dokusunun korunması ve güçlenmesi için nitelikli aminoasit desteği sunar. Menünüzdeki beşamel soslu karnabahar ve köz tadında fasulye salatası gibi lifli sebzeler ise bağırsak hareketlerini destekleyerek dolaşım sisteminin yükünü azaltır.\n\nHafta sonu sabah aç karnına güncel ölçümlerinizi gönderirseniz gidişatı değerlendirip süreçle ilgili size daha net geri bildirim verebiliriz.\n\nHer zaman olduğu gibi bize ulaşabilirsiniz. Gözlemlerinizi ve yorumlarınızı da merak ediyorum.\nDr. Mustafa",
       "kilitli": false,
-      "pdfText": "ÜMMÜGÜLSÜM YİĞİT / 30 KASIM -6 ARALIK 2026\n1 su bardağı ılık su + 1 yk. zeytinyağı + 5-10 damla limon - 1 yk. elma sirkesi\nKurşun geçirmez kahve (1 fincan kahve + 1 tatlı kaşığı hindistan cevizi yağı veya tereyağı/sade yağ)\nPAZARTESİ\nÖğle ()\nBadem unlu krep (1 yumurta ve 1 çorba kaşığı badem ununu çırpın. İstediğiniz baharatları ekleyin1 tatlı kaşığı zeytinyağı ile tavayı\nyağlağın.)\nKısık ateşte arkalı önlü pişirin.)\nTulum / kaşar / lor peyniri (50 gram)\nMevsim Yeşillikleri (dereotu, roka, maydanoz, marul vs.sirke, limon ile)\nFındık (10 adet)\nAkşam ()\nKözlenmiş kırmızı biber çorbası\nEt Döner\nYeşil salata (marul, dereotu, roka, kırmızı lahana,sirke, limon ve 1 tatlı kaşığı zeytinyağı ile)\nToz kollajen 1 ölçek\nÖğle ()\nKabaklı peynirli muffin\nTulum / kaşar / lor peyniri (50 gram)\nYeşillikler (dereotu, roka, maydanoz, marul vs. + sirke, limon+1 tatlı kaşığı zeytinyağı ile)\nZeytin (5 adet)\nCeviz (3 adet)\nAkşam ()\n200 gr haşlama et\nKöz Tadında Fasulye Salatası\n2 yemek kaşığı ev yoğurdu\nCevizli Browni kek\nToz kollajen 1 ölçek\nÖğle ()\nHaşlanmış yumurta (1 adet) + (üzerine eritilmiş 1 tatlı kaşığı tereyağı ve istenilen baharatlar\nTulum / kaşar / lor peyniri (50 gram)\nYeşillikler (dereotu, roka, maydanoz, marul, sirke ve limon ile)\nZeytin (10 adet)\nFındık (10 adet)\nAkşam ()\n250 gr. ızgara ya da fırında balık (çupra, levrek, alabalık vs.)\n2 avuç yeşil salata + bir yemek kaşığı zeytin yağı\nCevizli Browni kek\nÖğle ()\nKahvaltılık Kuru Soğanlı Cevizli Lor Kavurması\nKabaklı peynirli muffin\nSalatalık (orta boy) + Cherry domates (2 adet)\nCeviz (3 adet)\nAkşam ()\nBeşamel Soslu Karnabahar\nYeşil salata (marul, dereotu, roka, kırmızı lahana,sirke, limon ve 1 tatlı kaşığı zeytinyağı ile)\nKabak çekirdeği (1 avuç)\nÖğle ()\nLupin Unlu Waffle Börek\nTulum / kaşar / lor peyniri (50 gram)\nZeytin (10 adet)\nYeşillikler (4 yaprak marul, 4-5 yaprak roka, 4-5 dal maydanoz, limon ve sirke + 1 yemek kaşığı zeytinyağı ile)\nÇiğ badem (20 adet)\nAkşam ()\n150 gr. Tavuk kanat\nSemizotu salatası (2 avuç semizotu"
+      "pdfText": "ÜMMÜGÜLSÜM YİĞİT / 30 KASIM -6 ARALIK 2026\n1 su bardağı ılık su + 1 yk. zeytinyağı + 5-10 damla limon - 1 yk. elma sirkesi\nKurşun geçirmez kahve (1 fincan kahve + 1 tatlı kaşığı hindistan cevizi yağı veya tereyağı/sade yağ)\nPAZARTESİ\nÖğle ()\nBadem unlu krep (1 yumurta ve 1 çorba kaşığı badem ununu çırpın. İstediğiniz baharatları ekleyin1 tatlı kaşığı zeytinyağı ile tavayı\nyağlağın.)\nKısık ateşte arkalı önlü pişirin.)\nTulum / kaşar / lor peyniri (50 gram)\nMevsim Yeşillikleri (dereotu, roka, maydanoz, marul vs.sirke, limon ile)\nFındık (10 adet)\nAkşam ()\nKözlenmiş kırmızı biber çorbası\nEt Döner\nYeşil salata (marul, dereotu, roka, kırmızı lahana,sirke, limon ve 1 tatlı kaşığı zeytinyağı ile)\nToz kollajen 1 ölçek\nÖğle ()\nKabaklı peynirli muffin\nTulum / kaşar / lor peyniri (50 gram)\nYeşillikler (dereotu, roka, maydanoz, marul vs. + sirke, limon+1 tatlı kaşığı zeytinyağı ile)\nZeytin (5 adet)\nCeviz (3 adet)\nAkşam ()\n200 gr haşlama et\nKöz Tadında Fasulye Salatası\n2 yemek kaşığı ev yoğurdu\nCevizli Browni kek\nToz kollajen 1 ölçek\nÖğle ()\nHaşlanmış yumurta (1 adet) + (üzerine eritilmiş 1 tatlı kaşığı tereyağı ve istenilen baharatlar\nTulum / kaşar / lor peyniri (50 gram)\nYeşillikler (dereotu, roka, maydanoz, marul, sirke ve limon ile)\nZeytin (10 adet)\nFındık (10 adet)\nAkşam ()\n250 gr. ızgara ya da fırında balık (çupra, levrek, alabalık vs.)\n2 avuç yeşil salata + bir yemek kaşığı zeytin yağı\nCevizli Browni kek\nÖğle ()\nKahvaltılık Kuru Soğanlı Cevizli Lor Kavurması\nKabaklı peynirli muffin\nSalatalık (orta boy) + Cherry domates (2 adet)\nCeviz (3 adet)\nAkşam ()\nBeşamel Soslu Karnabahar\nYeşil salata (marul, dereotu, roka, kırmızı lahana,sirke, limon ve 1 tatlı kaşığı zeytinyağı ile)\nKabak çekirdeği (1 avuç)\nÖğle ()\nLupin Unlu Waffle Börek\nTulum / kaşar / lor peyniri (50 gram)\nZeytin (10 adet)\nYeşillikler (4 yaprak marul, 4-5 yaprak roka, 4-5 dal maydanoz, limon ve sirke + 1 yemek kaşığı zeytinyağı ile)\nÇiğ badem (20 adet)\nAkşam ()\n150 gr. Tavuk kanat\nSemizotu salatası (2 avuç semizotu",
+      "eslesmeyenTarifler": [
+        "ümmügülsüm yi̇ği̇t / 30 kasim -6 aralik 2026",
+        "her sabah güne başlarken:",
+        "ılık su + 1 yk. zeytinyağı + 5-10 damla limon - 1 yk. elma sirkesi",
+        "kurşun geçirmez kahve (1 fincan kahve + 1 tatlı kaşığı hindistan cevizi yağı veya tereyağı/sade yağ)",
+        "hafta",
+        "pazartesi̇",
+        "öğle (tercihen saat 12:00 civarında)",
+        "badem unlu krep (1 yumurta ve 1 çorba kaşığı badem ununu çırpın. i̇stediğiniz baharatları ekleyin1 tatlı kaşığı zeytinyağı ile tavayı",
+        "kısık ateşte arkalı önlü pişirin.)",
+        "tulum / kaşar / lor peyniri (50 gram)",
+        "mevsim yeşillikleri (dereotu, roka, maydanoz, marul vs.sirke, limon ile)",
+        "fındık (10 adet)",
+        "akşam (tercihen hava kararınca)",
+        "yeşil salata (marul, dereotu, roka, kırmızı lahana,sirke, limon ve 1 tatlı kaşığı zeytinyağı ile)",
+        "toz kollajen 1 ölçek",
+        "sali",
+        "öğle (tercihen saat 12:00 civarında)",
+        "tulum / kaşar / lor peyniri (50 gram)",
+        "yeşillikler (dereotu, roka, maydanoz, marul vs. + sirke, limon+1 tatlı kaşığı zeytinyağı ile)",
+        "zeytin (5 adet)",
+        "ceviz (3 adet)",
+        "akşam (tercihen hava kararınca)",
+        "haşlama et",
+        "ev yoğurdu",
+        "toz kollajen 1 ölçek",
+        "çarşamba",
+        "öğle (tercihen saat 12:00 civarında)",
+        "haşlanmış yumurta (1 adet) + (üzerine eritilmiş 1 tatlı kaşığı tereyağı ve istenilen baharatlar",
+        "tulum / kaşar / lor peyniri (50 gram)",
+        "yeşillikler (dereotu, roka, maydanoz, marul, sirke ve limon ile)",
+        "zeytin (10 adet)",
+        "fındık (10 adet)",
+        "akşam (tercihen hava kararınca)",
+        "ızgara ya da fırında balık (çupra, levrek, alabalık vs.)",
+        "cevizli browni kek",
+        "perşembe",
+        "öğle (tercihen saat 12:00 civarında)",
+        "kabaklı peynirli muffin",
+        "salatalık (orta boy) + cherry domates (2 adet)",
+        "ceviz (3 adet)",
+        "akşam (tercihen hava kararınca)",
+        "yeşil salata (marul, dereotu, roka, kırmızı lahana,sirke, limon ve 1 tatlı kaşığı zeytinyağı ile)",
+        "kabak çekirdeği (1 avuç)",
+        "cuma",
+        "öğle (tercihen saat 12:00 civarında)",
+        "tulum / kaşar / lor peyniri (50 gram)",
+        "zeytin (10 adet)",
+        "yeşillikler (4 yaprak marul, 4-5 yaprak roka, 4-5 dal maydanoz, limon ve sirke + 1 yemek kaşığı zeytinyağı ile)",
+        "çiğ badem (20 adet)",
+        "akşam (tercihen hava kararınca)",
+        "semizotu salatası (2 avuç semizotu,1 adet orta boy domates,1 adet salatalık,1 adet biber ve 1 yemek kaşığı zeytinyağı)",
+        "turşu (organik, ev yapımı)",
+        "cumartesi̇",
+        "öğle (tercihen saat 12:00 civarında)",
+        "menemen (2 yumurta ile)",
+        "tulum / kaşar / lor peyniri (50 gram)",
+        "yeşillikler (dereotu, roka, maydanoz,marul, turp vs sirke, limon ve 1 tatlı kaşığı zeytinyağı ile)",
+        "cherry domates (2 adet)",
+        "ceviz (3 adet)",
+        "akşam (tercihen hava kararınca)",
+        "köz biber salatası (1 adet kapya biber, 2 adet kornişon turşu, 4 adet ceviz, 1 yemek kaşığı zeytinyağı, tuz ve limon)",
+        "toz kollajen 1 ölçek",
+        "pazar",
+        "sebzeli omlet (1 yumurta, 1 adet biber, 5 yaprak ıspanak, 1 yemek kaşığı tereyağı)",
+        "tulum peyniri veya kaşar peyniri (50 gram)",
+        "yeşillikler (dereotu, roka, maydanoz,marul, turp vs sirke, limon ve 1 tatlı kaşığı zeytinyağı ile)",
+        "zeytin (10 adet)",
+        "çiğ badem (10 adet)",
+        "akşam (tercihen hava kararınca)",
+        "kıymalı pazı ya da ıspanak yemeği",
+        "turşu (organik, ev yapımı)",
+        "toz kollajen 1 ölçek",
+        "ara öğün (tercihen saat 15:00-16:00 civarında): maden suyu (2 çimdik kaya tuzu ve limon 5-10 damla limon sıkılmış şekilde)",
+        "günlük ortalama 5000 adım önerilir",
+        "günlük su tüketimi 2 litrenin üzerinde olması önerilir"
+      ],
+      "eslesenTarifler": [
+        "közlenmiş kırmızı biber çorbası",
+        "et döner",
+        "kabaklı peynirli muffin",
+        "köz tadında fasulye salatası",
+        "cevizli browni kek",
+        "cevizli browni kek",
+        "kahvaltılık kuru soğanlı cevizli lor kavurması",
+        "kabaklı peynirli muffin",
+        "beşamel soslu karnabahar",
+        "lupin unlu waffle börek",
+        "tavuk kanat",
+        "köfte / ya da 150 gram kuzu kavurma",
+        "cevizli köz biber mezesi"
+      ]
     },
     {
       "haftaNo": 10,
@@ -2195,7 +2541,98 @@
       "githubUrl": "https://github.com/lipodemmerkezi/zip/blob/main/pdfs/ÜMMÜGÜLSÜM YİĞİT 7-13 ARALIK 10. HAFTA.pdf",
       "indirmeUrl": "https://raw.githubusercontent.com/lipodemmerkezi/zip/main/pdfs/ÜMMÜGÜLSÜM YİĞİT 7-13 ARALIK 10. HAFTA.pdf",
       "kayitTarihi": "2026-12-03T05:46:14.696Z",
-      "tarifKartlar": [],
+      "tarifKartlar": [
+        {
+          "tarifAdi": "fırında kabaklı börek 1 dilim",
+          "kartResmi": "firinda_kabakli_borek.jpg",
+          "kartData": "https://lipodemmerkezi.github.io/zip/tarifler/firinda_kabakli_borek.jpg",
+          "eslesmeTuru": "tam eşleşme"
+        },
+        {
+          "tarifAdi": "somonlu roka ve avokado salatası",
+          "kartResmi": "somonlu_roka_ve_avokado_salatasi.jpg",
+          "kartData": "https://lipodemmerkezi.github.io/zip/tarifler/somonlu_roka_ve_avokado_salatasi.jpg",
+          "eslesmeTuru": "manuel eşleştirme"
+        },
+        {
+          "tarifAdi": "karabuğday ekmeği 1 dilim 25 gr",
+          "kartResmi": "karabugday_ekmegi.jpg",
+          "kartData": "https://lipodemmerkezi.github.io/zip/tarifler/karabugday_ekmegi.jpg",
+          "eslesmeTuru": "tam eşleşme"
+        },
+        {
+          "tarifAdi": "browni kurabiye (2 adet)",
+          "kartResmi": "browni_kurabiye.jpg",
+          "kartData": "https://lipodemmerkezi.github.io/zip/tarifler/browni_kurabiye.jpg",
+          "eslesmeTuru": "tam eşleşme"
+        },
+        {
+          "tarifAdi": "tavuklu kabak noodle",
+          "kartResmi": "tavuklu_kabak_noodle.jpg",
+          "kartData": "https://lipodemmerkezi.github.io/zip/tarifler/tavuklu_kabak_noodle.jpg",
+          "eslesmeTuru": "tam eşleşme"
+        },
+        {
+          "tarifAdi": "kıymalı ispanak / kabak yemeği",
+          "kartResmi": "kiymali_ispanak.jpg",
+          "kartData": "https://lipodemmerkezi.github.io/zip/tarifler/kiymali_ispanak.jpg",
+          "eslesmeTuru": "tam eşleşme"
+        },
+        {
+          "tarifAdi": "fırında cevizli peynirli mantar dolması",
+          "kartResmi": "firinda_cevizli_peynirli_mantar_dolmasi.jpg",
+          "kartData": "https://lipodemmerkezi.github.io/zip/tarifler/firinda_cevizli_peynirli_mantar_dolmasi.jpg",
+          "eslesmeTuru": "tam eşleşme"
+        },
+        {
+          "tarifAdi": "zeytinyağlı taze fasulye yemeği",
+          "kartResmi": "zeytinyagli_taze_fasulye.jpg",
+          "kartData": "https://lipodemmerkezi.github.io/zip/tarifler/zeytinyagli_taze_fasulye.jpg",
+          "eslesmeTuru": "ardışık eşleşme"
+        },
+        {
+          "tarifAdi": "urfa / adana kebap 150 gram",
+          "kartResmi": "adana_urfa_kebap.jpg",
+          "kartData": "https://lipodemmerkezi.github.io/zip/tarifler/adana_urfa_kebap.jpg",
+          "eslesmeTuru": "manuel eşleştirme"
+        },
+        {
+          "tarifAdi": "kuzu güveç",
+          "kartResmi": "kuzu_guvec.jpg",
+          "kartData": "https://lipodemmerkezi.github.io/zip/tarifler/kuzu_guvec.jpg",
+          "eslesmeTuru": "manuel eşleştirme"
+        },
+        {
+          "tarifAdi": "yoğurtlu yeşil mercimek salatası",
+          "kartResmi": "yesil_mercimek_salatasi.jpg",
+          "kartData": "https://lipodemmerkezi.github.io/zip/tarifler/yesil_mercimek_salatasi.jpg",
+          "eslesmeTuru": "ardışık eşleşme"
+        },
+        {
+          "tarifAdi": "tatlı patates omleti",
+          "kartResmi": "tatli_patates_omleti.jpg",
+          "kartData": "https://lipodemmerkezi.github.io/zip/tarifler/tatli_patates_omleti.jpg",
+          "eslesmeTuru": "manuel eşleştirme"
+        },
+        {
+          "tarifAdi": "hurma topları",
+          "kartResmi": "hurma_toplari.jpg",
+          "kartData": "https://lipodemmerkezi.github.io/zip/tarifler/hurma_toplari.jpg",
+          "eslesmeTuru": "tam eşleşme"
+        },
+        {
+          "tarifAdi": "tavuklu domates çorbası",
+          "kartResmi": "domates_corbasi.jpg",
+          "kartData": "https://lipodemmerkezi.github.io/zip/tarifler/domates_corbasi.jpg",
+          "eslesmeTuru": "ardışık eşleşme"
+        },
+        {
+          "tarifAdi": "kabak mücver",
+          "kartResmi": "mucver.jpg",
+          "kartData": "https://lipodemmerkezi.github.io/zip/tarifler/mucver.jpg",
+          "eslesmeTuru": "ardışık eşleşme"
+        }
+      ],
       "tarifler": [
         "ümmügülsüm yi̇ği̇t / 7-13 aralik 2026",
         "her sabah güne başlarken:",
@@ -2290,7 +2727,109 @@
       ],
       "gptMesaj": "Merhaba Ümmügülsüm Hanım, ben Dr. Mustafa. Nasılsınız? Umarım her şey yolundadır. Pazartesi günü itibarıyla programımızda onuncu haftaya başlıyoruz.\n\nKetojenik dönemin ardından bu hafta beslenmemizi biraz daha esnettiğimiz, düşük karbonhidratlı bir faza geçiyoruz. Amacımız ödem yükünü kontrol altında tutarken öğünlerinizi günlük hayatınızda çok daha rahat sürdürülebilir bir dengeye kavuşturmak. Bu doğrultuda menünüze kontrollü porsiyonlarda karabuğday ekmeği, bazı mevsim meyveleri ve cuma akşamındaki yoğurtlu yeşil mercimek salatası gibi lifli karbonhidrat alternatiflerini ekledik. Karabuğday ekmeğini çarşamba akşamı kıymalı ıspanak yemeğinin yanında ya da cuma öğledeki yumurta salatasıyla tükettiğinizde, lif içeriği kan şekerinin dengeli kalmasına ve tokluğun daha uzun sürmesine yardımcı olur.\n\nAkşam öğünlerinde yer verdiğimiz somonlu roka ve avokado salatası, fırında balık veya urfa ya da adana kebap gibi seçenekler kas yapısını korumak için gereken güçlü protein desteğini sağlayacak. Tatlı isteğini ise rafine şekerden uzak durarak menüye eklediğimiz hurma topları ve browni kurabiye ile karşılıyoruz; bunları ana yemeğin hemen peşine almak kan şekerinde ani dalgalanmaların önüne geçer. Geçtiğimiz hafta paylaştığım hareketleri gün içine eklerken bacaklarınızda bir hafiflik hissedebildiniz mi?\n\nHer zaman olduğu gibi bize ulaşabilirsiniz. Gözlemlerinizi ve yorumlarınızı da merak ediyorum.\nDr. Mustafa",
       "kilitli": false,
-      "pdfText": "1 su bardağı ılık su + 1 yk. zeytinyağı + 5-10 damla limon - 1 yk. elma sirkesi\nKurşun geçirmez kahve (1 fincan kahve + 1 tatlı kaşığı hindistan cevizi yağı veya tereyağı/sade yağ)\nPAZARTESİ\nÖğle ()\n*Fırında Kabaklı Börek 1 dilim\nTulum / kaşar peyniri (50 gram)\nYeşillikler (dereotu, roka, marul,sirke, limon ile)\nÇiğ badem (20 adet)\nAkşam ()\nSomonlu Roka ve Avokado Salatası\nKarabuğday ekmeği 1 dilim 25 gr\nBrowni kurabiye (2 adet)\nToz kollajen 1 ölçek\nÖğle ()\nHaşlanmış yumurta (2 adet)\nTulum / kaşar peyniri (50 gram)\nYeşillikler (4 yaprak marul, 4-5 yaprak roka, 4-5 dal dereotu+ limon, sirke ile)\nZeytin (5 adet)\nFındık (10 adet)\n1 adet elma (100 gr) ya da kivi\nAkşam ()\nTavuklu Kabak Noodle\nTurşu (organik, ev yapımı)\nÇiğ badem (20 adet)\nÖğle ()\nMantarlı omlet (1 adet yumurta, 5 adet mantar, 1 tatlı kaşığı tereyağı)\nTulum peyniri veya kaşar peyniri (50 gram)\nYeşillikler (dereotu, roka, marul, kuzu kulağı vs sirke ve limon ile)\nKarabuğday ekmeği 1 dilim 25 gr\nAkşam ()\nKıymalı Ispanak / kabak yemeği\nFırında cevizli peynirli mantar dolması\nKarabuğday ekmeği 1 dilim 25 gr\nBrowni kurabiye (2 adet)\nÖğle ()\n*Fırında Kabaklı Börek 1 dilim\nZeytin (10 adet)\nTulum peyniri veya kaşar peyniri (30 gram)\nYeşillikler (dereotu, roka, marul,sirke, limon ile)\nCeviz (3 adet)\n1 adet elma ya da mandalina\nAkşam ()\nZeytinyağlı taze fasulye yemeği\nUrfa / adana kebap 150 gram\nYeşil salata (marul, dereotu, roka, kırmızı lahana,sirke ,limon ve 1 tatlı kaşığı zeytinyağı ile)\nKarabuğday ekmeği 1 dilim 25 gr\nToz kollajen 1 ölçek\nÖğle ()\nYumurta salatası (2 adet haşlanmış yumurta, 2-3 yaprak marul, 5 dal dereotu, 1 dilim limon ve 1 yemek kaşığı zeytinyağı\nTulum peyniri veya kaşar peyniri (50 gram)\nFındık (10 adet)\nKarabuğday ekmeği 1 dilim 25 gr\nZeytin (5 adet)\n1 adet elma ya da yarım portakal\nAkşam ()\nKuzu güveç\nYoğurtlu Yeşil Mercimek Salatası\nToz kollajen 1 ölçek\nCUMARTESİ\nÖğle ()\nTatlı patates omleti\nMevsim Yeşillikleri (dereotu, roka, marul + sirke, limon ile)\nÇiğ badem (10 adet)\nHurma topları\nAk"
+      "pdfText": "1 su bardağı ılık su + 1 yk. zeytinyağı + 5-10 damla limon - 1 yk. elma sirkesi\nKurşun geçirmez kahve (1 fincan kahve + 1 tatlı kaşığı hindistan cevizi yağı veya tereyağı/sade yağ)\nPAZARTESİ\nÖğle ()\n*Fırında Kabaklı Börek 1 dilim\nTulum / kaşar peyniri (50 gram)\nYeşillikler (dereotu, roka, marul,sirke, limon ile)\nÇiğ badem (20 adet)\nAkşam ()\nSomonlu Roka ve Avokado Salatası\nKarabuğday ekmeği 1 dilim 25 gr\nBrowni kurabiye (2 adet)\nToz kollajen 1 ölçek\nÖğle ()\nHaşlanmış yumurta (2 adet)\nTulum / kaşar peyniri (50 gram)\nYeşillikler (4 yaprak marul, 4-5 yaprak roka, 4-5 dal dereotu+ limon, sirke ile)\nZeytin (5 adet)\nFındık (10 adet)\n1 adet elma (100 gr) ya da kivi\nAkşam ()\nTavuklu Kabak Noodle\nTurşu (organik, ev yapımı)\nÇiğ badem (20 adet)\nÖğle ()\nMantarlı omlet (1 adet yumurta, 5 adet mantar, 1 tatlı kaşığı tereyağı)\nTulum peyniri veya kaşar peyniri (50 gram)\nYeşillikler (dereotu, roka, marul, kuzu kulağı vs sirke ve limon ile)\nKarabuğday ekmeği 1 dilim 25 gr\nAkşam ()\nKıymalı Ispanak / kabak yemeği\nFırında cevizli peynirli mantar dolması\nKarabuğday ekmeği 1 dilim 25 gr\nBrowni kurabiye (2 adet)\nÖğle ()\n*Fırında Kabaklı Börek 1 dilim\nZeytin (10 adet)\nTulum peyniri veya kaşar peyniri (30 gram)\nYeşillikler (dereotu, roka, marul,sirke, limon ile)\nCeviz (3 adet)\n1 adet elma ya da mandalina\nAkşam ()\nZeytinyağlı taze fasulye yemeği\nUrfa / adana kebap 150 gram\nYeşil salata (marul, dereotu, roka, kırmızı lahana,sirke ,limon ve 1 tatlı kaşığı zeytinyağı ile)\nKarabuğday ekmeği 1 dilim 25 gr\nToz kollajen 1 ölçek\nÖğle ()\nYumurta salatası (2 adet haşlanmış yumurta, 2-3 yaprak marul, 5 dal dereotu, 1 dilim limon ve 1 yemek kaşığı zeytinyağı\nTulum peyniri veya kaşar peyniri (50 gram)\nFındık (10 adet)\nKarabuğday ekmeği 1 dilim 25 gr\nZeytin (5 adet)\n1 adet elma ya da yarım portakal\nAkşam ()\nKuzu güveç\nYoğurtlu Yeşil Mercimek Salatası\nToz kollajen 1 ölçek\nCUMARTESİ\nÖğle ()\nTatlı patates omleti\nMevsim Yeşillikleri (dereotu, roka, marul + sirke, limon ile)\nÇiğ badem (10 adet)\nHurma topları\nAk",
+      "eslesmeyenTarifler": [
+        "ümmügülsüm yi̇ği̇t / 7-13 aralik 2026",
+        "her sabah güne başlarken:",
+        "ılık su + 1 yk. zeytinyağı + 5-10 damla limon - 1 yk. elma sirkesi",
+        "kurşun geçirmez kahve (1 fincan kahve + 1 tatlı kaşığı hindistan cevizi yağı veya tereyağı/sade yağ)",
+        "hafta",
+        "pazartesi̇",
+        "öğle (tercihen saat 12:00 civarında)",
+        "tulum / kaşar peyniri (50 gram)",
+        "yeşillikler (dereotu, roka, marul,sirke, limon ile)",
+        "çiğ badem (20 adet)",
+        "akşam (tercihen hava kararınca)",
+        "toz kollajen 1 ölçek",
+        "sali",
+        "öğle (tercihen saat 12:00 civarında)",
+        "haşlanmış yumurta (2 adet)",
+        "tulum / kaşar peyniri (50 gram)",
+        "yeşillikler (4 yaprak marul, 4-5 yaprak roka, 4-5 dal dereotu+ limon, sirke ile)",
+        "zeytin (5 adet)",
+        "fındık (10 adet)",
+        "elma (100 gr) ya da kivi",
+        "akşam (tercihen hava kararınca)",
+        "turşu (organik, ev yapımı)",
+        "çiğ badem (20 adet)",
+        "çarşamba",
+        "öğle (tercihen saat 12:00 civarında)",
+        "mantarlı omlet (1 adet yumurta, 5 adet mantar, 1 tatlı kaşığı tereyağı)",
+        "tulum peyniri veya kaşar peyniri (50 gram)",
+        "yeşillikler (dereotu, roka, marul, kuzu kulağı vs sirke ve limon ile)",
+        "karabuğday ekmeği 1 dilim 25 gr",
+        "akşam (tercihen hava kararınca)",
+        "karabuğday ekmeği 1 dilim 25 gr",
+        "browni kurabiye (2 adet)",
+        "perşembe",
+        "öğle (tercihen saat 12:00 civarında)",
+        "fırında kabaklı börek 1 dilim",
+        "zeytin (10 adet)",
+        "tulum peyniri veya kaşar peyniri (30 gram)",
+        "yeşillikler (dereotu, roka, marul,sirke, limon ile)",
+        "ceviz (3 adet)",
+        "elma ya da mandalina",
+        "akşam (tercihen hava kararınca)",
+        "yeşil salata (marul, dereotu, roka, kırmızı lahana,sirke ,limon ve 1 tatlı kaşığı zeytinyağı ile)",
+        "karabuğday ekmeği 1 dilim 25 gr",
+        "toz kollajen 1 ölçek",
+        "cuma",
+        "öğle (tercihen saat 12:00 civarında)",
+        "yumurta salatası (2 adet haşlanmış yumurta, 2-3 yaprak marul, 5 dal dereotu, 1 dilim limon ve 1 yemek kaşığı zeytinyağı",
+        "tulum peyniri veya kaşar peyniri (50 gram)",
+        "fındık (10 adet)",
+        "karabuğday ekmeği 1 dilim 25 gr",
+        "zeytin (5 adet)",
+        "elma ya da yarım portakal",
+        "akşam (tercihen hava kararınca)",
+        "toz kollajen 1 ölçek",
+        "cumartesi̇",
+        "öğle (tercihen saat 12:00 civarında)",
+        "mevsim yeşillikleri (dereotu, roka, marul + sirke, limon ile)",
+        "çiğ badem (10 adet)",
+        "akşam (tercihen hava kararınca)",
+        "ızgara ya da fırında balık (çupra, levrek, alabalık vs.)",
+        "bir yemek kaşığı tahin içerisine, 1 adet ezilmiş ceviz içi ve hafif tarçın serpin)",
+        "pazar",
+        "menemen (2 yumurta ile)",
+        "tulum peyniri veya kaşar peyniri (50 gram)",
+        "yeşillikler (dereotu, roka, marul, sirke, limon ve ile)",
+        "karabuğday ekmeği 1 dilim 25 gr",
+        "zeytin (5 adet)",
+        "ceviz (3 adet)",
+        "akşam (tercihen hava kararınca)",
+        "ev yoğurdu",
+        "hurma topları",
+        "toz kollajen 1 ölçek",
+        "ara öğün (tercihen saat 15:00-16:00 civarında): maden suyu (2 çimdik kaya tuzu ve limon 5-10 damla limon sıkılmış şekilde)",
+        "günlük ortalama 5000 adım önerilir",
+        "günlük su tüketimi 2 litrenin üzerinde olması önerilir"
+      ],
+      "eslesenTarifler": [
+        "fırında kabaklı börek 1 dilim",
+        "somonlu roka ve avokado salatası",
+        "karabuğday ekmeği 1 dilim 25 gr",
+        "browni kurabiye (2 adet)",
+        "tavuklu kabak noodle",
+        "karabuğday ekmeği 1 dilim 25 gr",
+        "kıymalı ispanak / kabak yemeği",
+        "fırında cevizli peynirli mantar dolması",
+        "karabuğday ekmeği 1 dilim 25 gr",
+        "browni kurabiye (2 adet)",
+        "fırında kabaklı börek 1 dilim",
+        "zeytinyağlı taze fasulye yemeği",
+        "urfa / adana kebap 150 gram",
+        "karabuğday ekmeği 1 dilim 25 gr",
+        "karabuğday ekmeği 1 dilim 25 gr",
+        "kuzu güveç",
+        "yoğurtlu yeşil mercimek salatası",
+        "tatlı patates omleti",
+        "hurma topları",
+        "karabuğday ekmeği 1 dilim 25 gr",
+        "tavuklu domates çorbası",
+        "kabak mücver",
+        "hurma topları"
+      ]
     },
     {
       "haftaNo": 11,
@@ -2304,7 +2843,92 @@
       "githubUrl": "https://github.com/lipodemmerkezi/zip/blob/main/pdfs/ÜMMÜGÜLSÜM YİĞİT 14-20 ARALIK 11. HAFTA.pdf",
       "indirmeUrl": "https://raw.githubusercontent.com/lipodemmerkezi/zip/main/pdfs/ÜMMÜGÜLSÜM YİĞİT 14-20 ARALIK 11. HAFTA.pdf",
       "kayitTarihi": "2026-12-10T05:44:47.183Z",
-      "tarifKartlar": [],
+      "tarifKartlar": [
+        {
+          "tarifAdi": "nohut ekmeği",
+          "kartResmi": "nohut_ekmegi.jpg",
+          "kartData": "https://lipodemmerkezi.github.io/zip/tarifler/nohut_ekmegi.jpg",
+          "eslesmeTuru": "tam eşleşme"
+        },
+        {
+          "tarifAdi": "sebzeli et tava",
+          "kartResmi": "sebzeli_et_tava.jpg",
+          "kartData": "https://lipodemmerkezi.github.io/zip/tarifler/sebzeli_et_tava.jpg",
+          "eslesmeTuru": "tam eşleşme"
+        },
+        {
+          "tarifAdi": "borani (yoğurtlu ıspanak)",
+          "kartResmi": "borani_yogurtlu_ispanak.jpg",
+          "kartData": "https://lipodemmerkezi.github.io/zip/tarifler/borani_yogurtlu_ispanak.jpg",
+          "eslesmeTuru": "manuel eşleştirme"
+        },
+        {
+          "tarifAdi": "tatlı patates omleti",
+          "kartResmi": "tatli_patates_omleti.jpg",
+          "kartData": "https://lipodemmerkezi.github.io/zip/tarifler/tatli_patates_omleti.jpg",
+          "eslesmeTuru": "manuel eşleştirme"
+        },
+        {
+          "tarifAdi": "tavuk pirzola ya da kanat",
+          "kartResmi": "firinda_tavuk_kanat.jpg",
+          "kartData": "https://lipodemmerkezi.github.io/zip/tarifler/firinda_tavuk_kanat.jpg",
+          "eslesmeTuru": "manuel eşleştirme"
+        },
+        {
+          "tarifAdi": "ispanaklı ya da pazılı tavuk dolması",
+          "kartResmi": "ispanakli_tavuk_dolmasi.jpg",
+          "kartData": "https://lipodemmerkezi.github.io/zip/tarifler/ispanakli_tavuk_dolmasi.jpg",
+          "eslesmeTuru": "manuel eşleştirme"
+        },
+        {
+          "tarifAdi": "yoğurtlu kabak mezesi",
+          "kartResmi": "yogurtlu_kabak_mezesi.jpg",
+          "kartData": "https://lipodemmerkezi.github.io/zip/tarifler/yogurtlu_kabak_mezesi.jpg",
+          "eslesmeTuru": "tam eşleşme"
+        },
+        {
+          "tarifAdi": "zeytinyağlı taze fasulye yemeği",
+          "kartResmi": "zeytinyagli_taze_fasulye.jpg",
+          "kartData": "https://lipodemmerkezi.github.io/zip/tarifler/zeytinyagli_taze_fasulye.jpg",
+          "eslesmeTuru": "ardışık eşleşme"
+        },
+        {
+          "tarifAdi": "havuçlu yoğurtlu semizotu salatası",
+          "kartResmi": "havuclu_yogurtlu_semizotu_salatasi.jpg",
+          "kartData": "https://lipodemmerkezi.github.io/zip/tarifler/havuclu_yogurtlu_semizotu_salatasi.jpg",
+          "eslesmeTuru": "tam eşleşme"
+        },
+        {
+          "tarifAdi": "browni kurabiye (2 adet)",
+          "kartResmi": "browni_kurabiye.jpg",
+          "kartData": "https://lipodemmerkezi.github.io/zip/tarifler/browni_kurabiye.jpg",
+          "eslesmeTuru": "tam eşleşme"
+        },
+        {
+          "tarifAdi": "kabaklı omlet",
+          "kartResmi": "kabakli_omlet.jpg",
+          "kartData": "https://lipodemmerkezi.github.io/zip/tarifler/kabakli_omlet.jpg",
+          "eslesmeTuru": "manuel eşleştirme"
+        },
+        {
+          "tarifAdi": "ketojeni̇k pi̇zza",
+          "kartResmi": "ketojenik_pizza.jpg",
+          "kartData": "https://lipodemmerkezi.github.io/zip/tarifler/ketojenik_pizza.jpg",
+          "eslesmeTuru": "tam eşleşme"
+        },
+        {
+          "tarifAdi": "göçmen salatası",
+          "kartResmi": "gocmen_salatasi.jpg",
+          "kartData": "https://lipodemmerkezi.github.io/zip/tarifler/gocmen_salatasi.jpg",
+          "eslesmeTuru": "tam eşleşme"
+        },
+        {
+          "tarifAdi": "urfa / adana kebap 150 gram ( 1 porsiyon)",
+          "kartResmi": "adana_urfa_kebap.jpg",
+          "kartData": "https://lipodemmerkezi.github.io/zip/tarifler/adana_urfa_kebap.jpg",
+          "eslesmeTuru": "manuel eşleştirme"
+        }
+      ],
       "tarifler": [
         "ümmügülsüm yi̇ği̇t / 14-20 aralik 2026",
         "her sabah güne başlarken:",
@@ -2397,13 +3021,112 @@
         "günlük ortalama 5000 adım önerilir",
         "günlük su tüketimi 2 litrenin üzerinde olması önerilir"
       ],
-      "gptMesaj": "Merhaba Ümmügülsüm Hanım, ben Dr. Mustafa. Nasılsınız? Umarım her şey yolundadır. Pazartesi günü itibarıyla programımızda on birinci haftaya başlıyoruz.\n\nBazen yorgunluk, günün stresi ya da sadece alışkanlıklar aniden bir şeyler atıştırma ihtiyacı doğurabiliyor. Bu anlarda ortaya çıkan istek bedenin gerçek bir besin ihtiyacından çok, zihnin hızlı bir rahatlama arayışı olabiliyor. Böyle zamanlarda plansız atıştırmalıklara yönelmek yerine elimin altında ne var sorusuna önceden hazır olmak süreci çok kolaylaştırır. Örneğin perşembe akşamı menünüze eklediğimiz browni kurabiye gibi alternatifleri vaktiniz olduğunda önceden hazırlayıp saklamak, bu tür anlarda kontrolü elinizde tutmanızı sağlar. Bu tarz bir tatlı ihtiyacını ana yemeğin hemen peşine aldığımızda kan şekerindeki ani dalgalanmaların da önüne geçmiş oluyoruz.\n\nBu haftaki öğünlerinizde tokluk süresini uzatmak ve sindirimi rahatlatmak için nohut ekmeğini planımıza yerleştirdik. Öğle saatlerindeki yumurtalı tabakların yanına eklediğimiz bu lifli yapı, kan şekerini dengede tutarak öğleden sonra oluşabilecek ani acıkmaları önlemeye yardımcı olur. Akşamları ise sebzeli et tava, kıymalı enginar dolması veya ızgara ya da fırında balık gibi güçlü proteinleri borani ve yoğurtlu kabak mezesi gibi sebzeli tabaklarla tamamladık. Protein ile sebzenin bir arada olması kas dokusunu desteklerken sindirimi zorlamaz ve bacaklardaki ödem yükünün hafiflemesine katkı sağlar.\n\nHafta sonu sabah aç karnına güncel ölçümlerinizi gönderirseniz gidişatı değerlendirip süreçle ilgili size daha net geri bildirim verebiliriz.\n\nHer zaman olduğu gibi bize ulaşabilirsiniz. Gözlemlerinizi ve yorumlarınızı da merak ediyorum.\nDr. Mustafa",
+      "gptMesaj": "Merhaba Ümmügülsüm Hanım, ben Dr. Mustafa. Nasılsınız? Umarım her şey yolundadır. Pazartesi günü itibarıyla programımızda on birinci haftaya başlıyoruz.\n\nBazen yorgunluk, günün stresi ya da sadece alışkanlıklar aniden bir şeyler atıştırma ihtiyacı doğurabiliyor. Bu anlarda ortaya çıkan istek bedenin gerçek bir besin ihtiyacından çok, zihnin hızlı bir rahatlama arayışı olabiliyor. Böyle zamanlarda plansız atıştırmalıklara yönelmek yerine elimin altında ne var sorusuna önceden hazır olmak süreci çok kolaylaştırır. Örneğin perşembe akşamı menünüze eklediğimiz browni kurabiye gibi alternatifleri vaktiniz olduğunda önceden hazırlayıp saklamak, bu tür anlarda kontrolü elinizde tutmanızı sağlar. Bu tarz bir tatlı ihtiyacını ana yemeğin hemen peşine aldığımızda kan şekerindeki ani dalgalanmaların da önüne geçmiş oluyoruz.\n\nBu haftaki öğünlerinizde tokluk süresini uzatmak ve sindirimi rahatlatmak için nohut ekmeğini planımıza yerleştirdik. Öğle saatlerindeki yumurtalı tabakların yanına eklediğimiz bu lifli yapı, kan şekerini dengede tutarak öğleden sonra oluşabilecek ani acıkmaları önlemeye yardımcı olur. Akşamları ise sebzeli et tava, kıymalı enginar dolması veya ızgara ya da fırında balık gibi güçlü proteinleri borani ve yoğurtlu kabak mezesi gibi sebzeli tabaklarla tamamladık. Protein ile sebzenin bir arada olması kas dokusunu desteklerken sindirimi zorlamaz ve bacaklardaki ödem yükünün hafiflemesine katkı sağlar.\n\nHer zaman olduğu gibi bize ulaşabilirsiniz. Gözlemlerinizi ve yorumlarınızı da merak ediyorum.\nDr. Mustafa",
       "kilitli": false,
-      "pdfText": "1 su bardağı ılık su + 1 yk. zeytinyağı + 5-10 damla limon - 1 yk. elma sirkesi\nKurşun geçirmez kahve (1 fincan kahve + 1 tatlı kaşığı hindistan cevizi yağı veya tereyağı/sade yağ)\nPAZARTESİ\nÖğle ()\nHaşlanmış yumurta (1 adet)\nTulum / kaşar peyniri (30 gram)\nYeşillikler (4 yaprak marul, 4-5 yaprak roka,1 adet küçük salatalık, limon ve sirke ile)\nCherry domates (3 adet)\nNohut ekmeği\nÇiğ badem (10 adet)\nAkşam ()\nSebzeli Et Tava\nBorani (yoğurtlu ıspanak)\nKollajen (1 ölçek 10 gram)\nÖğle ()\nTatlı patates omleti\nZeytin (5 adet)\n3 cherry domatesi bir yemek kaşığı zeytinyağı ile soteleyip, üzerine kekik ve pul biber serpin\nNohut ekmeği\nFındık (10 adet)\n1 adet elma (100 gr) ya da mandalina\nAkşam ()\n150 gr. Tavuk pirzola ya da kanat\nYeşil salata (marul, dereotu, roka, kırmızı lahana,sirke ,limon ve 1 yemek kaşığı zeytinyağı ile)\nTurşu (organik, ev yapımı)\nKollajen (1 ölçek 10 gram)\nÖğle ()\nHaşlanmış yumurta (2 adet)\nSalatalık (orta boy) + Cherry domates (2 adet)+ 4-5 dal maydanoz+ 2 adet küçük yeşil biber + 1 tatlı kaşığı zeytinyağı ile\n1/2 avokado\nNohut ekmeği\nZeytin (5 adet)\nTulum / kaşar peyniri (50 gram)\nkivi (100 gram, orta boy) ya da elma\nAkşam ()\nIspanaklı ya da pazılı tavuk dolması\nYoğurtlu Kabak Mezesi\nTurşu (organik, ev yapımı)\nKollajen (1 ölçek 10 gram)\nÖğle ()\nSahanda yumurta (2 yumurta, 1 tatlı kaşığı tereyağ)\nTulum / kaşar / lor peyniri (30 gram)\nNohut ekmeği\nYeşillikler (dereotu, roka, maydanoz, marul vs. + sirke ve limon ile)\nZeytin (5 adet)\nAkşam ()\nZeytinyağlı taze fasulye yemeği\nKıymalı Enginar Dolması\nHavuçlu Yoğurtlu Semizotu Salatası\nTurşu (organik, ev yapımı)\n*Browni kurabiye (2 adet)\nKollajen (1 ölçek 10 gram)\nÖğle ()\n*Kabaklı Omlet\nÇiğ badem (20 adet)\nZeytin (5 adet)\nMevsim Yeşillikleri (dereotu, roka, maydanoz, marul vs + sirke, limon ile)\nAkşam ()\n200 gr. ızgara ya da fırında balık (çupra, levrek, alabalık vs.)\n2 avuç yeşil salata + bir tatlı kaşığı zeytin yağı\nNohut ekmeği\nTurşu (organik, ev yapımı)\nCUMARTESİ\nÖğle ()\n*KETOJENİK PİZZA\nZeytin (5 adet)"
+      "pdfText": "1 su bardağı ılık su + 1 yk. zeytinyağı + 5-10 damla limon - 1 yk. elma sirkesi\nKurşun geçirmez kahve (1 fincan kahve + 1 tatlı kaşığı hindistan cevizi yağı veya tereyağı/sade yağ)\nPAZARTESİ\nÖğle ()\nHaşlanmış yumurta (1 adet)\nTulum / kaşar peyniri (30 gram)\nYeşillikler (4 yaprak marul, 4-5 yaprak roka,1 adet küçük salatalık, limon ve sirke ile)\nCherry domates (3 adet)\nNohut ekmeği\nÇiğ badem (10 adet)\nAkşam ()\nSebzeli Et Tava\nBorani (yoğurtlu ıspanak)\nKollajen (1 ölçek 10 gram)\nÖğle ()\nTatlı patates omleti\nZeytin (5 adet)\n3 cherry domatesi bir yemek kaşığı zeytinyağı ile soteleyip, üzerine kekik ve pul biber serpin\nNohut ekmeği\nFındık (10 adet)\n1 adet elma (100 gr) ya da mandalina\nAkşam ()\n150 gr. Tavuk pirzola ya da kanat\nYeşil salata (marul, dereotu, roka, kırmızı lahana,sirke ,limon ve 1 yemek kaşığı zeytinyağı ile)\nTurşu (organik, ev yapımı)\nKollajen (1 ölçek 10 gram)\nÖğle ()\nHaşlanmış yumurta (2 adet)\nSalatalık (orta boy) + Cherry domates (2 adet)+ 4-5 dal maydanoz+ 2 adet küçük yeşil biber + 1 tatlı kaşığı zeytinyağı ile\n1/2 avokado\nNohut ekmeği\nZeytin (5 adet)\nTulum / kaşar peyniri (50 gram)\nkivi (100 gram, orta boy) ya da elma\nAkşam ()\nIspanaklı ya da pazılı tavuk dolması\nYoğurtlu Kabak Mezesi\nTurşu (organik, ev yapımı)\nKollajen (1 ölçek 10 gram)\nÖğle ()\nSahanda yumurta (2 yumurta, 1 tatlı kaşığı tereyağ)\nTulum / kaşar / lor peyniri (30 gram)\nNohut ekmeği\nYeşillikler (dereotu, roka, maydanoz, marul vs. + sirke ve limon ile)\nZeytin (5 adet)\nAkşam ()\nZeytinyağlı taze fasulye yemeği\nKıymalı Enginar Dolması\nHavuçlu Yoğurtlu Semizotu Salatası\nTurşu (organik, ev yapımı)\n*Browni kurabiye (2 adet)\nKollajen (1 ölçek 10 gram)\nÖğle ()\n*Kabaklı Omlet\nÇiğ badem (20 adet)\nZeytin (5 adet)\nMevsim Yeşillikleri (dereotu, roka, maydanoz, marul vs + sirke, limon ile)\nAkşam ()\n200 gr. ızgara ya da fırında balık (çupra, levrek, alabalık vs.)\n2 avuç yeşil salata + bir tatlı kaşığı zeytin yağı\nNohut ekmeği\nTurşu (organik, ev yapımı)\nCUMARTESİ\nÖğle ()\n*KETOJENİK PİZZA\nZeytin (5 adet)",
+      "eslesmeyenTarifler": [
+        "ümmügülsüm yi̇ği̇t / 14-20 aralik 2026",
+        "her sabah güne başlarken:",
+        "ılık su + 1 yk. zeytinyağı + 5-10 damla limon - 1 yk. elma sirkesi",
+        "kurşun geçirmez kahve (1 fincan kahve + 1 tatlı kaşığı hindistan cevizi yağı veya tereyağı/sade yağ)",
+        "hafta",
+        "pazartesi̇",
+        "öğle (tercihen saat 12:00 civarında)",
+        "haşlanmış yumurta (1 adet)",
+        "tulum / kaşar peyniri (30 gram)",
+        "yeşillikler (4 yaprak marul, 4-5 yaprak roka,1 adet küçük salatalık, limon ve sirke ile)",
+        "cherry domates (3 adet)",
+        "çiğ badem (10 adet)",
+        "akşam (tercihen hava kararınca)",
+        "kollajen (1 ölçek 10 gram)",
+        "sali",
+        "öğle (tercihen saat 12:00 civarında)",
+        "zeytin (5 adet)",
+        "nohut ekmeği",
+        "fındık (10 adet)",
+        "elma (100 gr) ya da mandalina",
+        "akşam (tercihen hava kararınca)",
+        "yeşil salata (marul, dereotu, roka, kırmızı lahana,sirke ,limon ve 1 yemek kaşığı zeytinyağı ile)",
+        "turşu (organik, ev yapımı)",
+        "kollajen (1 ölçek 10 gram)",
+        "çarşamba",
+        "öğle (tercihen saat 12:00 civarında)",
+        "haşlanmış yumurta (2 adet)",
+        "salatalık (orta boy) + cherry domates (2 adet)+ 4-5 dal maydanoz+ 2 adet küçük yeşil biber + 1 tatlı kaşığı zeytinyağı ile",
+        "nohut ekmeği",
+        "zeytin (5 adet)",
+        "tulum / kaşar peyniri (50 gram)",
+        "akşam (tercihen hava kararınca)",
+        "turşu (organik, ev yapımı)",
+        "kollajen (1 ölçek 10 gram)",
+        "perşembe",
+        "öğle (tercihen saat 12:00 civarında)",
+        "sahanda yumurta (2 yumurta, 1 tatlı kaşığı tereyağ)",
+        "tulum / kaşar / lor peyniri (30 gram)",
+        "nohut ekmeği",
+        "yeşillikler (dereotu, roka, maydanoz, marul vs. + sirke ve limon ile)",
+        "zeytin (5 adet)",
+        "akşam (tercihen hava kararınca)",
+        "kıymalı enginar dolması",
+        "turşu (organik, ev yapımı)",
+        "kollajen (1 ölçek 10 gram)",
+        "cuma",
+        "öğle (tercihen saat 12:00 civarında)",
+        "çiğ badem (20 adet)",
+        "zeytin (5 adet)",
+        "mevsim yeşillikleri (dereotu, roka, maydanoz, marul vs + sirke, limon ile)",
+        "akşam (tercihen hava kararınca)",
+        "ızgara ya da fırında balık (çupra, levrek, alabalık vs.)",
+        "nohut ekmeği",
+        "turşu (organik, ev yapımı)",
+        "cumartesi̇",
+        "öğle (tercihen saat 12:00 civarında)",
+        "zeytin (5 adet)",
+        "salatalık (orta boy) ,cherry domates (2 adet), 4-5 dal roka, 4-5 dal tere, 2 adet küçük yeşil biber +1 tatlı kaşığı zeytinyağı",
+        "akşam (tercihen hava kararınca)",
+        "kıymalı kabak ya da ıspanak yemeği",
+        "kollajen (1 ölçek 10 gram)",
+        "pazar",
+        "öğle (tercihen saat 12:00 civarında)",
+        "sahanda yumurta (1 yumurta, 1 tatlı kaşığı tereyağ)",
+        "yeşillikler (dereotu, roka, maydanoz, marul ,sirke ve limon +1 tatlı kaşığı zeytinyağı ile)",
+        "nohut ekmeği",
+        "tulum / kaşar / lor peyniri (50 gram)",
+        "zeytin (5 adet)",
+        "cherry domates (2 adet)",
+        "ceviz (3 adet)",
+        "akşam (tercihen hava kararınca)",
+        "yeşil salata (marul, dereotu, roka, kırmızı lahana,sirke ,limon ve 1 yemek kaşığı zeytinyağı ile)",
+        "toz kollajen 1 ölçek",
+        "ara öğün (tercihen saat 15:00-16:00 civarında): maden suyu (2 çimdik kaya tuzu ve limon 5-10 damla limon sıkılmış şekilde)",
+        "günlük ortalama 5000 adım önerilir",
+        "günlük su tüketimi 2 litrenin üzerinde olması önerilir"
+      ],
+      "eslesenTarifler": [
+        "nohut ekmeği",
+        "sebzeli et tava",
+        "borani (yoğurtlu ıspanak)",
+        "tatlı patates omleti",
+        "nohut ekmeği",
+        "tavuk pirzola ya da kanat",
+        "nohut ekmeği",
+        "ispanaklı ya da pazılı tavuk dolması",
+        "yoğurtlu kabak mezesi",
+        "nohut ekmeği",
+        "zeytinyağlı taze fasulye yemeği",
+        "havuçlu yoğurtlu semizotu salatası",
+        "browni kurabiye (2 adet)",
+        "kabaklı omlet",
+        "nohut ekmeği",
+        "ketojeni̇k pi̇zza",
+        "göçmen salatası",
+        "nohut ekmeği",
+        "urfa / adana kebap 150 gram ( 1 porsiyon)"
+      ]
     }
   ],
   "olusturmaTarihi": "2026-10-02T10:13:48.389Z",
   "yeniSistem": true,
-  "sonGuncelleme": "2026-12-10T05:54:27.790Z",
+  "sonGuncelleme": "2026-12-10T06:11:26.605Z",
   "githubKaydedildi": true
 }
