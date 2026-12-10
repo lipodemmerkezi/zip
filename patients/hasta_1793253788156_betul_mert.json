@@ -1561,10 +1561,27 @@
         "lor ekmeği (1 dilim)",
         "kıymalı - yumurtalı ıspanak / semizotu/ pazı kavurma (2 yumurta, 50 gr. kıyma, 100 gr. ispanak, 1 yk zeytinyağı,"
       ]
+    },
+    {
+      "haftaNo": 7,
+      "baslangic": "2026-12-14",
+      "bitis": "2026-12-20",
+      "aciklama": "",
+      "pdf": null,
+      "pdfName": null,
+      "pdfOrijinalIsim": null,
+      "pdfYolu": null,
+      "githubUrl": null,
+      "indirmeUrl": null,
+      "kayitTarihi": "2026-12-10T05:43:47.527Z",
+      "tarifKartlar": [],
+      "tarifler": [],
+      "gptMesaj": "",
+      "pdfFile": {}
     }
   ],
   "olusturmaTarihi": "2026-10-29T06:03:08.156Z",
   "yeniSistem": true,
-  "sonGuncelleme": "2026-12-03T06:11:44.598Z",
+  "sonGuncelleme": "2026-12-10T05:43:47.528Z",
   "githubKaydedildi": true
 }
