@@ -3,9 +3,27 @@
   "isim": "HATİCE ERİŞ CABİ",
   "not": "",
   "arsiv": false,
-  "haftalar": [],
+  "haftalar": [
+    {
+      "haftaNo": 1,
+      "baslangic": "2026-12-13",
+      "bitis": "2026-12-19",
+      "aciklama": "",
+      "pdf": null,
+      "pdfName": null,
+      "pdfOrijinalIsim": null,
+      "pdfYolu": null,
+      "githubUrl": null,
+      "indirmeUrl": null,
+      "kayitTarihi": null,
+      "tarifKartlar": [],
+      "tarifler": [],
+      "gptMesaj": "",
+      "kilitli": false
+    }
+  ],
   "olusturmaTarihi": "2026-12-07T14:01:52.622Z",
   "yeniSistem": true,
-  "sonGuncelleme": "2026-12-17T08:52:47.597Z",
+  "sonGuncelleme": "2026-12-17T08:53:54.252Z",
   "githubKaydedildi": true
 }
