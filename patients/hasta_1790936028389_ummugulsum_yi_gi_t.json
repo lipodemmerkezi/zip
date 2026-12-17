@@ -3123,10 +3123,27 @@
         "nohut ekmeği",
         "urfa / adana kebap 150 gram ( 1 porsiyon)"
       ]
+    },
+    {
+      "haftaNo": 12,
+      "baslangic": "2026-12-21",
+      "bitis": "2026-12-27",
+      "aciklama": "",
+      "pdf": null,
+      "pdfName": null,
+      "pdfOrijinalIsim": null,
+      "pdfYolu": null,
+      "githubUrl": null,
+      "indirmeUrl": null,
+      "kayitTarihi": "2026-12-17T08:27:37.964Z",
+      "tarifKartlar": [],
+      "tarifler": [],
+      "gptMesaj": "",
+      "pdfFile": {}
     }
   ],
   "olusturmaTarihi": "2026-10-02T10:13:48.389Z",
   "yeniSistem": true,
-  "sonGuncelleme": "2026-12-10T06:11:32.003Z",
+  "sonGuncelleme": "2026-12-17T08:27:37.965Z",
   "githubKaydedildi": true
 }
