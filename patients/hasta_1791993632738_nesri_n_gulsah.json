@@ -2006,13 +2006,450 @@
         "günlük ortalama 5000 adım önerilir",
         "günlük su tüketimi 2 litrenin üzerinde olması önerilir"
       ],
-      "gptMesaj": "",
+      "gptMesaj": "Merhaba Nesrin Hanım, ben Dr. Mustafa. Nasılsınız? Umarım her şey yolundadır. Pazartesi günü itibarıyla programımızda onuncu haftaya başlıyoruz.\n\nBu haftadan itibaren menümüzdeki çeşitliliği biraz daha artırarak düşük karbonhidratlı, daha esnek bir geçiş yapıyoruz. Buradaki amacımız karbonhidratı tamamen kesmek değil; doğru kaynakları uygun porsiyonlarla ve ana öğünlerin içine dengeli şekilde yerleştirmek. Pazartesi akşamındaki somonlu roka ve avokado salatasının yanına ya da cuma akşamı kuzu güveçle birlikte eklediğimiz bir dilim karabuğday ekmeği, sağlıklı yağlar ve proteinle birleştiğinde hem tokluk sürenizi uzatır hem de kan şekerinde ani dalgalanmalar yaratmadan sindirimi rahat tutar.\n\nÖğle öğünlerinde yer verdiğimiz mandalina, elma veya cumartesi günkü tatlı patates omleti gibi seçenekler de gün ortasında dengeli bir enerji sağlar. Tatlı ihtiyacı için akşam menüsüne planladığımız browni kurabiye veya hurma topları kontrollü porsiyonlarıyla pratik birer alternatif sunuyor. Tabağa önce lifli sebzelerle başlayıp bu karbonhidrat kaynaklarını öğünün sonuna bırakma düzenini sürdürmeniz, yemek sonrası oluşabilecek ağırlık hissini engellemede yine en büyük yardımcınız olacaktır.\n\nGenişleyen bu öğün yapısının gün içindeki enerjinize ve tokluk hissinize yansımasını nasıl hissediyorsunuz?\n\nHer zaman olduğu gibi bize ulaşabilirsiniz. Gözlemlerinizi ve yorumlarınızı da merak ediyorum.\nDr. Mustafa",
       "pdfFile": {},
-      "pdfText": "1 su bardağı ılık su + 1 yk. zeytinyağı + 5-10 damla limon - 1 yk. elma sirkesi\nKurşun geçirmez kahve (1 fincan kahve + 1 tatlı kaşığı hindistan cevizi yağı veya tereyağı/sade yağ)\nPAZARTESİ\nÖğle ()\n*Fırında Kabaklı Börek 1 dilim\nTulum / kaşar peyniri (50 gram)\nYeşillikler (dereotu, roka, marul,sirke, limon ile)\nÇiğ badem (20 adet)\nAkşam ()\nSomonlu Roka ve Avokado Salatası\nKarabuğday ekmeği 1 dilim 25 gr\nBrowni kurabiye (2 adet)\nToz kollajen 1 ölçek\nÖğle ()\nHaşlanmış yumurta (2 adet)\nTulum / kaşar peyniri (50 gram)\nYeşillikler (4 yaprak marul, 4-5 yaprak roka, 4-5 dal dereotu+ limon, sirke ile)\nZeytin (5 adet)\nFındık (10 adet)\n1 adet elma (100 gr) ya da mandalina\nAkşam ()\nTavuklu Kabak Noodle\nTurşu (organik, ev yapımı)\nÇiğ badem (20 adet)\nÖğle ()\nMantarlı omlet (1 adet yumurta, 5 adet mantar, 1 tatlı kaşığı tereyağı)\nTulum peyniri veya kaşar peyniri (50 gram)\nYeşillikler (dereotu, roka, marul, kuzu kulağı vs sirke ve limon ile)\nKarabuğday ekmeği 1 dilim 25 gr\nAkşam ()\nYaz Tarhanası\nFırında cevizli peynirli mantar dolması\nIspanaklı ya da Pazılı Tava Böreği\nBrowni kurabiye (2 adet)\nToz kollajen 1 ölçek\nÖğle ()\n*Fırında Kabaklı Börek 1 dilim\nZeytin (10 adet)\nTulum peyniri veya kaşar peyniri (30 gram)\nYeşillikler (dereotu, roka, marul,sirke, limon ile)\nCeviz (3 adet)\n1 adet elma ya da kivi\nAkşam ()\nZeytinyağlı taze fasulye yemeği\nUrfa / adana kebap 150 gram\nYeşil salata (marul, dereotu, roka, kırmızı lahana,sirke ,limon ve 1 tatlı kaşığı zeytinyağı ile)\nKarabuğday ekmeği 1 dilim 25 gr\nToz kollajen 1 ölçek\nÖğle ()\nYumurta salatası (2 adet haşlanmış yumurta, 2-3 yaprak marul, 5 dal dereotu, 1 dilim limon ve 1 tatlı kaşığı zeytinyağı\nTulum peyniri veya kaşar peyniri (50 gram)\nKarabuğday ekmeği 1 dilim 25 gr\nZeytin (5 adet)\nFındık (10 adet)\nAkşam ()\nKuzu güveç\n*Zeytinyağlı Deniz Börülcesi ya da brokoli salata\nKarabuğday ekmeği 1 dilim 25 gr\nToz kollajen 1 ölçek\nCUMARTESİ\nÖğle ()\nTatlı patates omleti\nMevsim Yeşillikleri (dereotu, roka, marul + sirke, limon ile)\nÇiğ badem (10"
+      "pdfText": "1 su bardağı ılık su + 1 yk. zeytinyağı + 5-10 damla limon - 1 yk. elma sirkesi\nKurşun geçirmez kahve (1 fincan kahve + 1 tatlı kaşığı hindistan cevizi yağı veya tereyağı/sade yağ)\nPAZARTESİ\nÖğle ()\n*Fırında Kabaklı Börek 1 dilim\nTulum / kaşar peyniri (50 gram)\nYeşillikler (dereotu, roka, marul,sirke, limon ile)\nÇiğ badem (20 adet)\nAkşam ()\nSomonlu Roka ve Avokado Salatası\nKarabuğday ekmeği 1 dilim 25 gr\nBrowni kurabiye (2 adet)\nToz kollajen 1 ölçek\nÖğle ()\nHaşlanmış yumurta (2 adet)\nTulum / kaşar peyniri (50 gram)\nYeşillikler (4 yaprak marul, 4-5 yaprak roka, 4-5 dal dereotu+ limon, sirke ile)\nZeytin (5 adet)\nFındık (10 adet)\n1 adet elma (100 gr) ya da mandalina\nAkşam ()\nTavuklu Kabak Noodle\nTurşu (organik, ev yapımı)\nÇiğ badem (20 adet)\nÖğle ()\nMantarlı omlet (1 adet yumurta, 5 adet mantar, 1 tatlı kaşığı tereyağı)\nTulum peyniri veya kaşar peyniri (50 gram)\nYeşillikler (dereotu, roka, marul, kuzu kulağı vs sirke ve limon ile)\nKarabuğday ekmeği 1 dilim 25 gr\nAkşam ()\nYaz Tarhanası\nFırında cevizli peynirli mantar dolması\nIspanaklı ya da Pazılı Tava Böreği\nBrowni kurabiye (2 adet)\nToz kollajen 1 ölçek\nÖğle ()\n*Fırında Kabaklı Börek 1 dilim\nZeytin (10 adet)\nTulum peyniri veya kaşar peyniri (30 gram)\nYeşillikler (dereotu, roka, marul,sirke, limon ile)\nCeviz (3 adet)\n1 adet elma ya da kivi\nAkşam ()\nZeytinyağlı taze fasulye yemeği\nUrfa / adana kebap 150 gram\nYeşil salata (marul, dereotu, roka, kırmızı lahana,sirke ,limon ve 1 tatlı kaşığı zeytinyağı ile)\nKarabuğday ekmeği 1 dilim 25 gr\nToz kollajen 1 ölçek\nÖğle ()\nYumurta salatası (2 adet haşlanmış yumurta, 2-3 yaprak marul, 5 dal dereotu, 1 dilim limon ve 1 tatlı kaşığı zeytinyağı\nTulum peyniri veya kaşar peyniri (50 gram)\nKarabuğday ekmeği 1 dilim 25 gr\nZeytin (5 adet)\nFındık (10 adet)\nAkşam ()\nKuzu güveç\n*Zeytinyağlı Deniz Börülcesi ya da brokoli salata\nKarabuğday ekmeği 1 dilim 25 gr\nToz kollajen 1 ölçek\nCUMARTESİ\nÖğle ()\nTatlı patates omleti\nMevsim Yeşillikleri (dereotu, roka, marul + sirke, limon ile)\nÇiğ badem (10",
+      "shoppingList": {
+        "data": {
+          "gunler": {
+            "Pazartesi": {
+              "Et/Balık": [],
+              "Sebze": [
+                {
+                  "ad": "Kabak (2 adet)",
+                  "miktar": 400,
+                  "birim": "gram"
+                },
+                {
+                  "ad": "Cherry domates (3 adet)",
+                  "miktar": 54,
+                  "birim": "gram"
+                }
+              ],
+              "Süt Ürünleri": [
+                {
+                  "ad": "Yumurta",
+                  "miktar": 2,
+                  "birim": "adet"
+                },
+                {
+                  "ad": "Kaşar peyniri",
+                  "miktar": 50,
+                  "birim": "gram"
+                }
+              ],
+              "Kuruyemiş": [
+                {
+                  "ad": "Çiğ badem",
+                  "miktar": 20,
+                  "birim": "adet"
+                }
+              ],
+              "Diğer": [
+                {
+                  "ad": "Tahin",
+                  "miktar": 1,
+                  "birim": "çay bardağı"
+                },
+                {
+                  "ad": "Susam",
+                  "miktar": 1,
+                  "birim": "yemek kaşığı"
+                }
+              ]
+            },
+            "Salı": {
+              "Et/Balık": [
+                {
+                  "ad": "Tavuk göğsü (1 kişilik)",
+                  "miktar": 300,
+                  "birim": "gram"
+                }
+              ],
+              "Sebze": [],
+              "Süt Ürünleri": [
+                {
+                  "ad": "Yumurta",
+                  "miktar": 2,
+                  "birim": "adet"
+                },
+                {
+                  "ad": "Kaşar peyniri",
+                  "miktar": 50,
+                  "birim": "gram"
+                }
+              ],
+              "Kuruyemiş": [
+                {
+                  "ad": "Fındık",
+                  "miktar": 10,
+                  "birim": "adet"
+                }
+              ],
+              "Diğer": [
+                {
+                  "ad": "Turşu",
+                  "miktar": 1,
+                  "birim": "porsiyon"
+                }
+              ]
+            },
+            "Çarşamba": {
+              "Et/Balık": [],
+              "Sebze": [
+                {
+                  "ad": "Ispanak (200 gram)",
+                  "miktar": 200,
+                  "birim": "gram"
+                },
+                {
+                  "ad": "Mantar (5 adet)",
+                  "miktar": 90,
+                  "birim": "gram"
+                }
+              ],
+              "Süt Ürünleri": [
+                {
+                  "ad": "Yumurta",
+                  "miktar": 1,
+                  "birim": "adet"
+                },
+                {
+                  "ad": "Kaşar peyniri",
+                  "miktar": 50,
+                  "birim": "gram"
+                }
+              ],
+              "Diğer": [
+                {
+                  "ad": "Lupin unu",
+                  "miktar": 3,
+                  "birim": "yemek kaşığı"
+                },
+                {
+                  "ad": "Kollajen",
+                  "miktar": 1,
+                  "birim": "ölçek"
+                }
+              ]
+            },
+            "Perşembe": {
+              "Et/Balık": [
+                {
+                  "ad": "Urfa kebap (1 kişilik)",
+                  "miktar": 150,
+                  "birim": "gram"
+                }
+              ],
+              "Sebze": [
+                {
+                  "ad": "Zeytinyağlı taze fasulye (400 gram)",
+                  "miktar": 400,
+                  "birim": "gram"
+                }
+              ],
+              "Süt Ürünleri": [
+                {
+                  "ad": "Kaşar peyniri",
+                  "miktar": 30,
+                  "birim": "gram"
+                }
+              ],
+              "Kuruyemiş": [
+                {
+                  "ad": "Ceviz",
+                  "miktar": 3,
+                  "birim": "adet"
+                }
+              ]
+            },
+            "Cuma": {
+              "Et/Balık": [
+                {
+                  "ad": "Kuzu eti (1 kişilik)",
+                  "miktar": 200,
+                  "birim": "gram"
+                }
+              ],
+              "Sebze": [],
+              "Süt Ürünleri": [
+                {
+                  "ad": "Kaşar peyniri",
+                  "miktar": 50,
+                  "birim": "gram"
+                }
+              ],
+              "Kuruyemiş": [
+                {
+                  "ad": "Fındık",
+                  "miktar": 10,
+                  "birim": "adet"
+                }
+              ],
+              "Diğer": [
+                {
+                  "ad": "Kollajen",
+                  "miktar": 1,
+                  "birim": "ölçek"
+                }
+              ]
+            },
+            "Cumartesi": {
+              "Et/Balık": [],
+              "Sebze": [
+                {
+                  "ad": "Tatlı patates (1 adet)",
+                  "miktar": 100,
+                  "birim": "gram"
+                }
+              ],
+              "Süt Ürünleri": [
+                {
+                  "ad": "Yumurta",
+                  "miktar": 2,
+                  "birim": "adet"
+                },
+                {
+                  "ad": "Ezine peyniri",
+                  "miktar": 30,
+                  "birim": "gram"
+                }
+              ],
+              "Kuruyemiş": [
+                {
+                  "ad": "Çiğ badem",
+                  "miktar": 10,
+                  "birim": "adet"
+                }
+              ],
+              "Diğer": [
+                {
+                  "ad": "Hurma",
+                  "miktar": 10,
+                  "birim": "adet"
+                }
+              ]
+            },
+            "Pazar": {
+              "Et/Balık": [
+                {
+                  "ad": "Tavuk göğsü (1 kişilik)",
+                  "miktar": 150,
+                  "birim": "gram"
+                }
+              ],
+              "Sebze": [
+                {
+                  "ad": "Patlıcan (veya kabak)",
+                  "miktar": 200,
+                  "birim": "gram"
+                }
+              ],
+              "Süt Ürünleri": [
+                {
+                  "ad": "Kaşar peyniri",
+                  "miktar": 50,
+                  "birim": "gram"
+                }
+              ],
+              "Kuruyemiş": [
+                {
+                  "ad": "Ceviz",
+                  "miktar": 3,
+                  "birim": "adet"
+                }
+              ],
+              "Diğer": [
+                {
+                  "ad": "Kollajen",
+                  "miktar": 1,
+                  "birim": "ölçek"
+                }
+              ]
+            }
+          },
+          "toplam": {
+            "Et/Balık": [
+              {
+                "ad": "Tavuk göğsü (1 kişilik)",
+                "miktar": 450,
+                "birim": "gram"
+              },
+              {
+                "ad": "Urfa kebap (1 kişilik)",
+                "miktar": 150,
+                "birim": "gram"
+              },
+              {
+                "ad": "Kuzu eti (1 kişilik)",
+                "miktar": 200,
+                "birim": "gram"
+              },
+              {
+                "ad": "Balık (çupra, levrek veya alabalık - 1 kişilik)",
+                "miktar": 200,
+                "birim": "gram"
+              }
+            ],
+            "Sebze": [
+              {
+                "ad": "Kabak (2 adet)",
+                "miktar": 400,
+                "birim": "gram"
+              },
+              {
+                "ad": "Cherry domates (3 adet)",
+                "miktar": 54,
+                "birim": "gram"
+              },
+              {
+                "ad": "Ispanak (200 gram)",
+                "miktar": 200,
+                "birim": "gram"
+              },
+              {
+                "ad": "Mantar (5 adet)",
+                "miktar": 90,
+                "birim": "gram"
+              },
+              {
+                "ad": "Zeytinyağlı taze fasulye (400 gram)",
+                "miktar": 400,
+                "birim": "gram"
+              },
+              {
+                "ad": "Tatlı patates (1 adet)",
+                "miktar": 100,
+                "birim": "gram"
+              },
+              {
+                "ad": "Patlıcan (veya kabak)",
+                "miktar": 200,
+                "birim": "gram"
+              },
+              {
+                "ad": "Avokado",
+                "miktar": 1,
+                "birim": "adet"
+              },
+              {
+                "ad": "Tere",
+                "miktar": 1,
+                "birim": "demet"
+              },
+              {
+                "ad": "Roka",
+                "miktar": 3,
+                "birim": "demet"
+              },
+              {
+                "ad": "Dereotu",
+                "miktar": 2,
+                "birim": "demet"
+              },
+              {
+                "ad": "Marul",
+                "miktar": 1,
+                "birim": "adet"
+              },
+              {
+                "ad": "Kırmızı lahana",
+                "miktar": 150,
+                "birim": "gram"
+              }
+            ],
+            "Süt Ürünleri": [
+              {
+                "ad": "Yumurta",
+                "miktar": 7,
+                "birim": "adet"
+              },
+              {
+                "ad": "Kaşar peyniri",
+                "miktar": 280,
+                "birim": "gram"
+              },
+              {
+                "ad": "Ezine peyniri",
+                "miktar": 30,
+                "birim": "gram"
+              }
+            ],
+            "Kuruyemiş": [
+              {
+                "ad": "Çiğ badem",
+                "miktar": 50,
+                "birim": "adet"
+              },
+              {
+                "ad": "Fındık",
+                "miktar": 20,
+                "birim": "adet"
+              },
+              {
+                "ad": "Ceviz",
+                "miktar": 7,
+                "birim": "adet"
+              }
+            ],
+            "Diğer": [
+              {
+                "ad": "Tahin",
+                "miktar": 1,
+                "birim": "çay bardağı"
+              },
+              {
+                "ad": "Susam",
+                "miktar": 1,
+                "birim": "yemek kaşığı"
+              },
+              {
+                "ad": "Turşu",
+                "miktar": 1,
+                "birim": "porsiyon"
+              },
+              {
+                "ad": "Lupin unu",
+                "miktar": 3,
+                "birim": "yemek kaşığı"
+              },
+              {
+                "ad": "Kollajen",
+                "miktar": 5,
+                "birim": "ölçek"
+              },
+              {
+                "ad": "Hurma",
+                "miktar": 10,
+                "birim": "adet"
+              },
+              {
+                "ad": "Zeytin",
+                "miktar": 25,
+                "birim": "adet"
+              }
+            ],
+            "Tahıl/Ekmek": [
+              {
+                "ad": "Bakla unu",
+                "miktar": 6,
+                "birim": "yemek kaşığı"
+              },
+              {
+                "ad": "Badem unu",
+                "miktar": 3,
+                "birim": "yemek kaşığı"
+              }
+            ]
+          }
+        },
+        "collectedText": "=== EŞLEŞMİŞ TARİF KARTLARI ===\n--- fırında kabaklı börek (1 dilim) [1 kişilik] ---\n- 2 adet yumurta\n- 1 yemek kaşığı ev yapımı yoğurt\n- 2 adet orta boy kabak\n- 1 çay bardağı tahin\n- 3 yemek kaşığı kaşar peyniri rendesi\n- Yarım demet dereotu\n- Tuz\n- istenilen baharatlar.\n- Üzerine serpmek için susam.\n--- Somonlu Roka ve Avokado Salatası [TARİF SERVİSİ: 2 kişilik tarif] ---\n- 150 g somon fileto (pişmiş\n- didiklenmiş)\n- 2 su bardağı roka\n- 1 küçük salatalık (ince dilimlenmiş)\n- 1/2 avokado (küp doğranmış)\n- 2 yemek kaşığı ceviz (iri doğranmış)\n- 2 yemek kaşığı zeytinyağı\n- 1 yemek kaşığı elma sirkesi\n- 1 çay kaşığı tuz\n- 1/2 çay kaşığı karabiber\n- 1 yemek kaşığı taze dereotu (doğranmış)\n- Bir porsiyon\n--- Karabuğday ekmeği [TARİF SERVİSİ: 20 dilim tarif] ---\n- 500 gr Karabuğday unu\n- 2 su bardağı ılık su\n- 2 yumurta\n- 2 yk zeytinyağı\n- 2 Paket instant maya\n- 1 tatlı kaşığı tuz\n- 1 yk sirke\n- 1 silme yemek kaşığı karnıyarık otu tozu\n--- browni kurabiye (2 adet) [1 kişilik] ---\n- Bir kurabiye için\n- 1 çay bardağı badem unu\n- 2 yemek kaşığı kakao\n- 1 yemek kaşığı stevia\n- 1 çay kaşığı kabartma tozu\n- yarım çay bardağı su\n- 3 yemek kaşığı bitter çikolata\n--- Tavuklu Kabak Noodle [1 kişilik] ---\n- 2 orta boy kabak\n- 300 g tavuk göğsü\n- 100 ml krema (%35 yağlı)\n- 50 g parmesan peyniri (rendelenmiş)\n- 2 yemek kaşığı zeytinyağı\n- 2 diş sarımsak\n- 1/2 çay kaşığı karabiber\n- 1/2 çay kaşığı kekik\n- Taze maydanoz (süslemek için)\n--- Yaz Tarhanası [TARİF SERVİSİ: 6 kişilik tarif] ---\n- 4 yemek kaşığı zeytinyağı\n- 1 adet orta boy soğan\n- 4 adet yeşil kıl biber\n- 1 adet kapya biber\n- 1 diş sarımsak\n- 2 yemek kaşığı bakla unu\n- 1 adet orta boy domates\n- 1 tatlı kaşığı salça\n- 1 su bardağı yoğurt\n- 1 tatlı kaşığı tuz\n- 1 tatlı kaşığı kuru nane\n- 1 çay kaşığı pul biber\n- 1 çay kaşığı kırmızı toz biber\n- 5 su bardağı soğuk su\n--- Fırında Cevizli Peynirli Mantar Dolması (1 porsiyon) [1 kişilik] ---\n- 8 adet iri mantar\n- 80 gr lor peyniri\n- 50 gr ceviz\n- Bir tutam dereotu\n- Tuz ve pul biber\n--- Ispanaklı ya da Pazılı Tava Böregi [1 kişilik] ---\n- 200 gram ıspanak ya da pazı\n- 2 yumurta\n- 3 dal taze soğan\n- 5-6 dal maydanoz\n- Tuz\n- karabiber\n- 3 yemek kaşığı lupin unu\n- Yarım tatlı kaşığı karnıyarık otu tozu\n- Tuz ve istenilen baharatlar\n- 30 gram lor peyniri\n- Tavayı yağlamak için 1 yemek kaşığı zeytinyağı\n--- Zeytinyağlı Taze Fasulye [1 kişilik] ---\n- 400 g taze fasulye\n- 1 küçük boy soğan\n- 2 yemek kaşığı zeytinyağı\n- 1 küçük boy domates (veya 1 yemek kaşığı\n- domates rendesi)\n- 1 çay kaşığı tuz\n- 1 tatlı kaşığı toz kırmızı biber\n- 1/2 çay bardağı su\n--- Urfa / Adana Kebap (150 gram, 1 porsiyon) [1 kişilik] ---\n- 150 gram\n- 1 porsiyon\n--- kuzu güveç [1 kişilik] ---\n- 200 gr kuzu eti kuşbaşı doğranmış\n- 2 yemek kaşığı zeytinyağı\n- 1 orta boy soğan\n- doğranmış\n- 1 diş sarımsak\n- kıyılmış\n- 1 büyük domates\n- doğranmış\n- 1 adet biber\n- doğranmış\n- 1 tatlı kaşığı domates salçası\n- 1 su bardağı et suyu\n- 1 çay kaşığı kırmızı biber\n- 1/2 çay kaşığı kimyon\n- 1/2 çay kaşığı tuz\n- 1/2 çay kaşığı karabiber\n- 1/4 bağ maydanoz\n- doğranmış\n- değerleri:\n--- Zeytinyağlı Deniz Börülcesi [1 kişilik] ---\n- 1 demet deniz börülcesi\n- 1 yemek kaşığı zeytinyağı\n- 1 diş sarımsak\n- Yarım limon suyu\n- 1 adet ceviz içi\n--- Tatlı Patates Omleti [1 kişilik] ---\n- 1 adet orta boy tatlı patates\n- (Yaklaşık 100 gram)\n- Yarım kuru soğan\n- 2 yumurta\n- 4-5 dal maydanoz\n- 30 gram ezine ya da tulum peyniri\n- 1 tatlı kaşığı zeytinyağı\n- tuz\n- karabiber\n--- Hurma topları [1 kişilik] ---\n- 10 adet hurma\n- Bir porsiyon\n- Yarım su bardağı fındık\n- Çeyrek su bardağı hindistan cevizi\n- 1 yemek kaşığı kakao\n- 1 yemek kaşığı susam\n--- Tavuklu Domates Çorbası [1 kişilik] ---\n- 150 gram domates püresi\n- 1 tatlı kaşığı salça\n- 1 yemek kaşığı lupin unu\n- 1 yemek kaşığı tereyağı\n- 100 gram tavuk göğsü\n- 2 su bardağı tavuk suyu\n- İstenilen baharatlar\n- değerleri:\n=== HAFTALIK YEMEK PLANI ===\nnesri̇n gülşah / 21-27 aralik 2026\nher sabah güne başlarken:\nılık su + 1 yk. zeytinyağı + 5-10 damla limon - 1 yk. elma sirkesi\nkurşun geçirmez kahve (1 fincan kahve + 1 tatlı kaşığı hindistan cevizi yağı veya tereyağı/sade yağ)\nhafta\npazartesi̇\nöğle (tercihen saat 12:00 civarında)\nfırında kabaklı börek 1 dilim\ntulum / kaşar peyniri (50 gram)\nyeşillikler (dereotu, roka, marul,sirke, limon ile)\nçiğ badem (20 adet)\nakşam (tercihen hava kararınca)\nsomonlu roka ve avokado salatası\nkarabuğday ekmeği 1 dilim 25 gr\nbrowni kurabiye (2 adet)\ntoz kollajen 1 ölçek\nsali\nöğle (tercihen saat 12:00 civarında)\nhaşlanmış yumurta (2 adet)\ntulum / kaşar peyniri (50 gram)\nyeşillikler (4 yaprak marul, 4-5 yaprak roka, 4-5 dal dereotu+ limon, sirke ile)\nzeytin (5 adet)\nfındık (10 adet)\nelma (100 gr) ya da mandalina\nakşam (tercihen hava kararınca)\ntavuklu kabak noodle\nturşu (organik, ev yapımı)\nçiğ badem (20 adet)\nçarşamba\nöğle (tercihen saat 12:00 civarında)\nmantarlı omlet (1 adet yumurta, 5 adet mantar, 1 tatlı kaşığı tereyağı)\ntulum peyniri veya kaşar peyniri (50 gram)\nyeşillikler (dereotu, roka, marul, kuzu kulağı vs sirke ve limon ile)\nkarabuğday ekmeği 1 dilim 25 gr\nakşam (tercihen hava kararınca)\nyaz tarhanası\nfırında cevizli peynirli mantar dolması\nispanaklı ya da pazılı tava böreği\nbrowni kurabiye (2 adet)\ntoz kollajen 1 ölçek\nperşembe\nöğle (tercihen saat 12:00 civarında)\nfırında kabaklı börek 1 dilim\nzeytin (10 adet)\ntulum peyniri veya kaşar peyniri (30 gram)\nyeşillikler (dereotu, roka, marul,sirke, limon ile)\nceviz (3 adet)\nelma ya da kivi\nakşam (tercihen hava kararınca)\nzeytinyağlı taze fasulye yemeği\nurfa / adana kebap 150 gram\nyeşil salata (marul, dereotu, roka, kırmızı lahana,sirke ,limon ve 1 tatlı kaşığı zeytinyağı ile)\nkarabuğday ekmeği 1 dilim 25 gr\ntoz kollajen 1 ölçek\ncuma\nöğle (tercihen saat 12:00 civarında)\nyumurta salatası (2 adet haşlanmış yumurta, 2-3 yaprak marul, 5 dal dereotu, 1 dilim limon ve 1 tatlı kaşığı zeytinyağı\ntulum peyniri veya kaşar peyniri (50 gram)\nkarabuğday ekmeği 1 dilim 25 gr\nzeytin (5 adet)\nfındık (10 adet)\nakşam (tercihen hava kararınca)\nkuzu güveç\nzeytinyağlı deniz börülcesi ya da brokoli salata\nkarabuğday ekmeği 1 dilim 25 gr\ntoz kollajen 1 ölçek\ncumartesi̇\nöğle (tercihen saat 12:00 civarında)\ntatlı patates omleti\nmevsim yeşillikleri (dereotu, roka, marul + sirke, limon ile)\nçiğ badem (10 adet)\nhurma topları\nakşam (tercihen hava kararınca)\nızgara ya da fırında balık (çupra, levrek, alabalık vs.)\nbir yemek kaşığı tahin içerisine, 1 adet ezilmiş ceviz içi ve hafif tarçın serpin)\npazar\nmenemen (2 yumurta ile)\ntulum peyniri veya kaşar peyniri (50 gram)\nyeşillikler (dereotu, roka, marul, sirke, limon ve ile)\nkarabuğday ekmeği 1 dilim 25 gr\nzeytin (5 adet)\nceviz (3 adet)\nakşam (tercihen hava kararınca)\ntavuklu domates çorbası\npatlıcan ya da kabak mücver\nev yoğurdu\nhurma topları\ntoz kollajen 1 ölçek\nara öğün (tercihen saat 15:00-16:00 civarında): maden suyu (2 çimdik kaya tuzu ve limon 5-10 damla limon sıkılmış şekilde)\n=== MENÜDE HASTAYA ÖZEL BELİRTİLEN ET/BALIK GRAMAJLARI (KART GRAMAJINI EZER!) ===\n- urfa / adana kebap 150 gram → KESİN MİKTAR: 150 gram (Menüde hastaya özel gramaj yazılmıştır; çok kişilik tarif kartı varsa bile bu yemek için 150 gram kullan!)\n=== MENÜDEN KOD İLE SAYILAN DOĞRUDAN KALEMLER (ASLA ATLAMA!) ===\n- Zeytin: 25 adet\n- Çiğ badem: 50 adet\n- Fındık: 20 adet\n- Ceviz içi: 7 adet\n- Doğrudan menüden gelen Tulum/Kaşar/Beyaz peynir toplamı: 280 gram (tarif kartlarındaki peynirler buna eklenir)\n- Avokado: 1 adet\n- Doğrudan menüden gelen Mantar: 1 adet (tarif kartlarındaki mantar gramajı buna eklenir)\n- Toz kollajen: 5 ölçek (yaklaşık 50 gr)\n- Ev yapımı turşu: 1 porsiyon\n- Yeşillikler / Salata sebzeleri (MUTLAKA AYRI AYRI EKLE): tere (2 öğün), roka (8 öğün), dereotu (8 öğün), marul (8 öğün), kırmızı lahana (1 öğün)",
+        "createdAt": "2026-12-17T09:33:54.556Z"
+      }
     }
   ],
   "olusturmaTarihi": "2026-10-14T16:00:32.738Z",
   "yeniSistem": true,
-  "sonGuncelleme": "2026-12-17T08:27:32.700Z",
+  "sonGuncelleme": "2026-12-17T09:33:54.557Z",
   "githubKaydedildi": true
 }
