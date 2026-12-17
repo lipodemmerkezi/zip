@@ -6,24 +6,27 @@
   "haftalar": [
     {
       "haftaNo": 1,
-      "baslangic": "2026-12-13",
-      "bitis": "2026-12-19",
+      "baslangic": "2026-12-21",
+      "bitis": "2026-12-27",
       "aciklama": "",
       "pdf": null,
-      "pdfName": null,
-      "pdfOrijinalIsim": null,
-      "pdfYolu": null,
-      "githubUrl": null,
-      "indirmeUrl": null,
-      "kayitTarihi": null,
+      "pdfName": "HATİCE ERİŞ CABİ 21-27 ARALIK 1. HAFTA.pdf",
+      "pdfOrijinalIsim": "HATİCE ERİŞ CABİ 21-27 ARALIK 1. HAFTA.pdf",
+      "pdfYolu": "pdfs/HATİCE ERİŞ CABİ 21-27 ARALIK 1. HAFTA.pdf",
+      "githubUrl": "https://github.com/lipodemmerkezi/zip/blob/main/pdfs/HATİCE ERİŞ CABİ 21-27 ARALIK 1. HAFTA.pdf",
+      "indirmeUrl": "https://raw.githubusercontent.com/lipodemmerkezi/zip/main/pdfs/HATİCE ERİŞ CABİ 21-27 ARALIK 1. HAFTA.pdf",
+      "kayitTarihi": "2026-12-17T08:54:24.812Z",
       "tarifKartlar": [],
       "tarifler": [],
       "gptMesaj": "",
-      "kilitli": false
+      "kilitli": false,
+      "ozelTabFormat": false,
+      "pdfFile": {},
+      "manuelKartlar": []
     }
   ],
   "olusturmaTarihi": "2026-12-07T14:01:52.622Z",
   "yeniSistem": true,
-  "sonGuncelleme": "2026-12-17T08:53:54.252Z",
+  "sonGuncelleme": "2026-12-17T08:54:24.813Z",
   "githubKaydedildi": true
 }
