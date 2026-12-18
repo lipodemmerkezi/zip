@@ -15846,11 +15846,15 @@ Kullanıcı 13+ hafta olan hastaları manuel olarak arşivler.
                 // --- Alışveriş Listesi & Hazırlık Planı ZIP Entegrasyonu (İkisi varsa tek birleşik mobil PDF) ---
                 const hasMealPrepZip = Boolean(seciliHasta?.haftalar?.[i]?.mealPrepPlan?.data);
                 const hasShoppingZip = Boolean(seciliHasta?.haftalar?.[i]?.shoppingList?.data);
+                const singleHaftaObj = seciliHasta?.haftalar?.[i];
+                const mkSinglePdfName = (suffix) => window.MealPrepManager?.buildRehberPdfFileName
+                    ? window.MealPrepManager.buildRehberPdfFileName(seciliHasta, singleHaftaObj, i, suffix)
+                    : `Hafta_${haftaNo}_${suffix}.pdf`;
                 if (hasMealPrepZip && hasShoppingZip && window.MealPrepManager?.getAvailableMealPrepPdf) {
                     try {
                         const combinedBlob = await window.MealPrepManager.getAvailableMealPrepPdf(i, seciliHasta);
                         if (combinedBlob) {
-                            zip.file(`Hafta_${haftaNo}_Hazirlik_ve_Alisveris_Rehberi.pdf`, combinedBlob);
+                            zip.file(mkSinglePdfName('Hazirlik_ve_Alisveris_Rehberi'), combinedBlob);
                             fileCount++;
                         }
                     } catch (err) {
@@ -15861,7 +15865,7 @@ Kullanıcı 13+ hafta olan hastaları manuel olarak arşivler.
                         try {
                             const shoppingPdfBlob = await window.ShoppingListManager.getAvailableShoppingPdf(i);
                             if (shoppingPdfBlob) {
-                                zip.file(`Hafta_${haftaNo}_Alisveris_Listesi.pdf`, shoppingPdfBlob);
+                                zip.file(mkSinglePdfName('Alisveris_Listesi'), shoppingPdfBlob);
                                 fileCount++;
                             }
                         } catch (err) {
@@ -15872,7 +15876,7 @@ Kullanıcı 13+ hafta olan hastaları manuel olarak arşivler.
                         try {
                             const mealPrepPdfBlob = await window.MealPrepManager.getAvailableMealPrepPdf(i, seciliHasta);
                             if (mealPrepPdfBlob) {
-                                zip.file(`Hafta_${haftaNo}_Hazirlik_Plani.pdf`, mealPrepPdfBlob);
+                                zip.file(mkSinglePdfName('Hazirlik_Plani'), mealPrepPdfBlob);
                                 fileCount++;
                             }
                         } catch (err) {
@@ -18488,22 +18492,25 @@ console.log(`  PDF URL: ${pdfUrl}`);
 
                                     const hasMp = Boolean(enBuyukHafta?.mealPrepPlan?.data);
                                     const hasSh = Boolean(enBuyukHafta?.shoppingList?.data);
+                                    const mkBulkPdfName = (suffix) => window.MealPrepManager?.buildRehberPdfFileName
+                                        ? window.MealPrepManager.buildRehberPdfFileName(hastaData, enBuyukHafta, enBuyukHaftaIdx, suffix)
+                                        : `Hafta_${enBuyukHaftaNo}_${suffix}.pdf`;
                                     if (hasMp && hasSh && window.MealPrepManager?.getAvailableMealPrepPdf) {
                                         try {
                                             const combBlob = await window.MealPrepManager.getAvailableMealPrepPdf(enBuyukHaftaIdx, hastaData);
-                                            if (combBlob) anaZip.file(`${hastaKlasorAdi}/Hafta_${enBuyukHaftaNo}_Hazirlik_ve_Alisveris_Rehberi.pdf`, combBlob);
+                                            if (combBlob) anaZip.file(`${hastaKlasorAdi}/${mkBulkPdfName('Hazirlik_ve_Alisveris_Rehberi')}`, combBlob);
                                         } catch (e) { console.warn(`⚠️ ${hasta.isim} - Birleşik rehber PDF eklenemedi:`, e); }
                                     } else {
                                         if (hasMp && window.MealPrepManager?.getAvailableMealPrepPdf) {
                                             try {
                                                 const mpPdfBlob = await window.MealPrepManager.getAvailableMealPrepPdf(enBuyukHaftaIdx, hastaData);
-                                                if (mpPdfBlob) anaZip.file(`${hastaKlasorAdi}/Hafta_${enBuyukHaftaNo}_Hazirlik_Plani.pdf`, mpPdfBlob);
+                                                if (mpPdfBlob) anaZip.file(`${hastaKlasorAdi}/${mkBulkPdfName('Hazirlik_Plani')}`, mpPdfBlob);
                                             } catch (mpErr) { console.warn(`⚠️ ${hasta.isim} - Hazırlık planı PDF eklenemedi:`, mpErr); }
                                         }
                                         if (hasSh && window.ShoppingListManager?.getAvailableShoppingPdf) {
                                             try {
                                                 const shPdfBlob = await window.ShoppingListManager.getAvailableShoppingPdf(enBuyukHaftaIdx, hastaData);
-                                                if (shPdfBlob) anaZip.file(`${hastaKlasorAdi}/Hafta_${enBuyukHaftaNo}_Alisveris_Listesi.pdf`, shPdfBlob);
+                                                if (shPdfBlob) anaZip.file(`${hastaKlasorAdi}/${mkBulkPdfName('Alisveris_Listesi')}`, shPdfBlob);
                                             } catch (shErr) { console.warn(`⚠️ ${hasta.isim} - Alışveriş listesi PDF eklenemedi:`, shErr); }
                                         }
                                     }
@@ -29312,6 +29319,18 @@ HAFTA VERİSİ:
                 } finally {
                     if (document.body.contains(tempDiv)) document.body.removeChild(tempDiv);
                 }
+            },
+
+            buildRehberPdfFileName: function (hastaObj, haftaObj, haftaIndex, suffix) {
+                const sanitize = s => String(s || '').replace(/[\/\\:*?"<>|]/g, '').replace(/\s+/g, ' ').trim();
+                const rawPdfBase = sanitize((haftaObj?.pdfOrijinalIsim || haftaObj?.pdfName || '').replace(/\.pdf$/i, ''));
+                if (rawPdfBase) {
+                    return `${rawPdfBase}_${suffix}.pdf`;
+                }
+                const hastaAdi = sanitize(hastaObj?.hastaIsim || hastaObj?.isim || 'Hasta');
+                const tarih = sanitize(haftaObj?.tarih || haftaObj?.tarihAraligi || '');
+                const haftaNo = haftaObj?.haftaNo || ((haftaIndex || 0) + 1);
+                return sanitize(`${hastaAdi}${tarih ? ' ' + tarih : ''} ${haftaNo}. HAFTA`) + `_${suffix}.pdf`;
             },
 
             getAvailableMealPrepPdf: async function (haftaIndex, hastaObj = null) {
