@@ -162,7 +162,7 @@
         "günlük ortalama 5000 adım önerilir",
         "günlük su tüketimi 2 litrenin üzerinde olması önerilir"
       ],
-      "gptMesaj": "Merhaba Hatice Hanım, ben Dr. Mustafa. Nasılsınız? Umarım her şey yolundadır. Pazartesi günü itibarıyla programımızda birinci haftaya başlıyoruz.\n\nİlk iki haftalık süreçte süt ürünlerine kısa bir ara vererek bedeninizin sindirim, şişkinlik ve ödem tepkilerini daha sade bir beslenme düzeninde gözlemlemek istiyoruz. Sizin için hazırladığımız listede öğle öğünlerine eklediğimiz haşhaş ezmesi ekmeği ve yumurtalı seçenekler, gün ortasında ihtiyacınız olan proteini ve sağlıklı yağları sağlarken uzun süre tok kalmanıza ve kan şekerinizin dengede gitmesine yardımcı olacak.\n\nAkşam yemeklerinde ise mantarlı tavuk sote, tavuk ciğer sote ve zeytinyağlı patlıcan yemeği gibi hem sindirimi yormayan hem de demir ve mineral çeşitliliği sunan tabaklar planladık. Bu yemeklerin yanındaki bol yeşillikli salatalar lif alımınızı destekleyerek akşam saatlerini mide ağırlığı olmadan, rahat geçirmenizi sağlayacaktır.\n\nHafta sonu sabah aç karnına güncel ölçümlerinizi gönderirseniz gidişatı değerlendirip süreçle ilgili size daha net geri bildirim verebiliriz.\n\nBu hafta yemekleri mutfakta daha pratik ve zamandan tasarruf ederek hazırlayabilmeniz için size ilettiğimiz Haftalık Hazırlık ve Alışveriş Rehberi dosyasını incelemenizi öneririm. Örneğin Pazar günü haşhaş ezmesi ekmeği ve tavuk köftesi hazırlayıp Çarşamba akşamı tavuk güveç ve ızgara balık yaparak haftayı taze ve rahat geçirebilirsiniz.\n\nHer zaman olduğu gibi bize ulaşabilirsiniz. Gözlemlerinizi ve yorumlarınızı da merak ediyorum.\nDr. Mustafa",
+      "gptMesaj": "Merhaba Hatice Hanım, ben Dr. Mustafa. Nasılsınız? Umarım her şey yolundadır. Pazartesi günü itibarıyla programımızda birinci haftaya başlıyoruz.\n\nİlk iki haftalık süreçte beslenmemizden süt ve süt ürünlerini çıkararak başlıyoruz. Buradaki temel amacımız sindirim sisteminizi biraz dinlendirmek ve vücudunuzun şişkinlik ya da ağırlık hissi açısından bu sadeleşmeye nasıl yanıt verdiğini görmek. Öğünlerinizde gün boyu enerjinizi dengede tutacak ve sizi tok hissettirecek kaynaklara yer verdik. Öğle saatlerindeki menemen ya da sahanda yumurtanın yanına eklediğimiz haşhaş ezmesi ekmeği, sağlıklı yağ ve lif içeriğiyle tokluk sürenizi rahatça destekleyecektir.\n\nAkşam yemeklerinde ise mantarlı tavuk sote, zeytinyağlı patlıcan yemeği ve tavuk ciğer sote gibi hem sindirimi hafif hem de protein ve demir yönünden zengin seçenekleri planladık. Bu tabakların yanındaki taze yeşillikler ve zeytinyağlı salatalar akşam saatlerinde midenizi yormadan doygunluk sağlayacaktır.\n\nHafta sonu sabah aç karnına güncel ölçümlerinizi gönderirseniz gidişatı değerlendirip süreçle ilgili size daha net geri bildirim verebiliriz.\n\nHer zaman olduğu gibi bize ulaşabilirsiniz. Gözlemlerinizi ve yorumlarınızı da merak ediyorum.\nDr. Mustafa",
       "kilitli": false,
       "ozelTabFormat": false,
       "pdfFile": {},
@@ -890,6 +890,6 @@
   ],
   "olusturmaTarihi": "2026-12-07T14:01:52.622Z",
   "yeniSistem": true,
-  "sonGuncelleme": "2026-12-17T11:19:43.259Z",
+  "sonGuncelleme": "2026-12-18T17:28:23.466Z",
   "githubKaydedildi": true
 }
