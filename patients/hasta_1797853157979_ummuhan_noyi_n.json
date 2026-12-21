@@ -116,7 +116,7 @@
         "günlük su tüketimi 2 litrenin üzerinde olması önerilir",
         "yeşillikler için sevdiklerinizle değiştirebilirsiniz."
       ],
-      "gptMesaj": "Merhaba Ümmühan Hanım, ben Dr. Mustafa. Nasılsınız? Umarım her şey yolundadır. Pazartesi günü itibarıyla programımızda birinci haftaya başlıyoruz.\n\nİlk iki haftada süt ve süt ürünlerini bir kenara bırakarak sindiriminizin, şişkinlik durumunuzun ve iştah seyrinizin nasıl etkilendiğini gözlemleyeceğiz. Listede yer alan fırında domates soslu sebze kızartması, zeytin ve mevsim yeşillikleri ile güne daha lifli bir başlangıç yapabilirsiniz. Öğünlerinizdeki ispanaklı ve kıymalı yumurta gibi protein ve sebze dengesi içeren seçenekler hem gün içindeki tokluk sürenizi uzatır hem de akşam saatlerine kadar enerjinizi dengeli tutmanıza katkı sağlar. \n\nTavuk sote, urfa ya da adana kebap ve sebzeli omlet gibi alternatifleri günlük akışınıza ve porsiyonlarına uygun şekilde tüketebilirsiniz. Hafta sonu sabah aç karnına güncel ölçümlerinizi gönderirseniz gidişatı değerlendirip süreçle ilgili size daha net geri bildirim verebiliriz.\n\nHer zaman olduğu gibi bize ulaşabilirsiniz. Gözlemlerinizi ve yorumlarınızı da merak ediyorum.\nDr. Mustafa",
+      "gptMesaj": "Merhaba Ümmühan Hanım, ben Dr. Mustafa. Nasılsınız? Umarım her şey yolundadır. Çarşamba günü itibarıyla programımızda birinci haftaya başlıyoruz.\n\nİlk iki haftada süt ve süt ürünlerini bir kenara bırakarak sindiriminizin, şişkinlik durumunuzun ve iştah seyrinizin nasıl etkilendiğini gözlemleyeceğiz. Listede yer alan fırında domates soslu sebze kızartması, zeytin ve mevsim yeşillikleri ile güne daha lifli bir başlangıç yapabilirsiniz. Öğünlerinizdeki ispanaklı ve kıymalı yumurta gibi protein ve sebze dengesi içeren seçenekler hem gün içindeki tokluk sürenizi uzatır hem de akşam saatlerine kadar enerjinizi dengeli tutmanıza katkı sağlar. \n\nTavuk sote, urfa ya da adana kebap ve sebzeli omlet gibi alternatifleri günlük akışınıza ve porsiyonlarına uygun şekilde tüketebilirsiniz. Hafta sonu sabah aç karnına güncel ölçümlerinizi gönderirseniz gidişatı değerlendirip süreçle ilgili size daha net geri bildirim verebiliriz.\n\nHer zaman olduğu gibi bize ulaşabilirsiniz. Gözlemlerinizi ve yorumlarınızı da merak ediyorum.\nDr. Mustafa",
       "kilitli": false,
       "ozelTabFormat": false,
       "pdfFile": {},
@@ -199,6 +199,6 @@
   ],
   "olusturmaTarihi": "2026-12-21T11:39:17.979Z",
   "yeniSistem": true,
-  "sonGuncelleme": "2026-12-21T11:58:15.731Z",
+  "sonGuncelleme": "2026-12-21T11:58:54.335Z",
   "githubKaydedildi": true
 }
