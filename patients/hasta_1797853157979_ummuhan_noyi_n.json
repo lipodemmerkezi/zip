@@ -6,24 +6,27 @@
   "haftalar": [
     {
       "haftaNo": 1,
-      "baslangic": "2026-12-20",
-      "bitis": "2026-12-26",
+      "baslangic": "2026-12-23",
+      "bitis": "2026-12-27",
       "aciklama": "",
       "pdf": null,
-      "pdfName": null,
-      "pdfOrijinalIsim": null,
-      "pdfYolu": null,
-      "githubUrl": null,
-      "indirmeUrl": null,
-      "kayitTarihi": null,
+      "pdfName": "ÜMMÜHAN NOYİN 23-27 ARALIK 1. HAFTA.pdf",
+      "pdfOrijinalIsim": "ÜMMÜHAN NOYİN 23-27 ARALIK 1. HAFTA.pdf",
+      "pdfYolu": "pdfs/ÜMMÜHAN NOYİN 23-27 ARALIK 1. HAFTA.pdf",
+      "githubUrl": "https://github.com/lipodemmerkezi/zip/blob/main/pdfs/ÜMMÜHAN NOYİN 23-27 ARALIK 1. HAFTA.pdf",
+      "indirmeUrl": "https://raw.githubusercontent.com/lipodemmerkezi/zip/main/pdfs/ÜMMÜHAN NOYİN 23-27 ARALIK 1. HAFTA.pdf",
+      "kayitTarihi": "2026-12-21T11:39:49.519Z",
       "tarifKartlar": [],
       "tarifler": [],
       "gptMesaj": "",
-      "kilitli": false
+      "kilitli": false,
+      "ozelTabFormat": false,
+      "pdfFile": {},
+      "manuelKartlar": []
     }
   ],
   "olusturmaTarihi": "2026-12-21T11:39:17.979Z",
   "yeniSistem": true,
-  "sonGuncelleme": "2026-12-21T11:39:29.954Z",
+  "sonGuncelleme": "2026-12-21T11:39:49.520Z",
   "githubKaydedildi": true
 }
