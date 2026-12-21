@@ -116,7 +116,7 @@
         "günlük su tüketimi 2 litrenin üzerinde olması önerilir",
         "yeşillikler için sevdiklerinizle değiştirebilirsiniz."
       ],
-      "gptMesaj": "Hata: GPT API hatası: 401 - {\n    \"error\": {\n        \"message\": \"Incorrect API key provided: OpenAI A************************************************************************************************************************************************************************6D0A. You can find your API key at https://platform.openai.com/account/api-keys.\",\n        \"type\": \"invalid_request_error\",\n        \"param\": null,\n        \"code\": \"invalid_api_key\"\n    }\n}",
+      "gptMesaj": "Merhaba Ümmühan Hanım, ben Dr. Mustafa. Nasılsınız? Umarım her şey yolundadır. Pazartesi günü itibarıyla programımızda birinci haftaya başlıyoruz.\n\nİlk iki haftada süt ve süt ürünlerini bir süre hayatımızdan çıkararak sindirim düzeninizi ve bacaklarınızdaki ödem yükünü daha net gözlemlemeyi amaçlıyoruz. Günlük düzeninizde sabahları haşlanmış yumurta ve yeşilliklerle güne başlarken, öğle ve akşam öğünlerinde kıymalı taze fasulye veya fırında domates soslu sebze kızartması gibi hem lif hem de kaliteli protein içeren gerçek yemeklerle ilerliyoruz. Listenizde yer alan ceviz, badem gibi kuruyemişleri ve zeytinyağlı mevsim salatalarını da porsiyonlarına sadık kalarak öğünlerinize ekliyoruz. Bu sade başlangıç, gün içinde daha dengeli bir tokluk süresi yakalamanıza ve mide rahatlığı hissetmenize doğrudan katkı sağlar.\n\nHafta sonu sabah aç karnına güncel ölçümlerinizi gönderirseniz gidişatı değerlendirip süreçle ilgili size daha net geri bildirim verebiliriz.\n\nHer zaman olduğu gibi bize ulaşabilirsiniz. Gözlemlerinizi ve yorumlarınızı da merak ediyorum.\nDr. Mustafa",
       "kilitli": false,
       "ozelTabFormat": false,
       "pdfFile": {},
@@ -199,6 +199,6 @@
   ],
   "olusturmaTarihi": "2026-12-21T11:39:17.979Z",
   "yeniSistem": true,
-  "sonGuncelleme": "2026-12-21T11:56:19.593Z",
+  "sonGuncelleme": "2026-12-21T11:56:36.045Z",
   "githubKaydedildi": true
 }
