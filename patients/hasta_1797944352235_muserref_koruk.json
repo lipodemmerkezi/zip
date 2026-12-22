@@ -6,24 +6,29 @@
   "haftalar": [
     {
       "haftaNo": 1,
-      "baslangic": "2026-12-21",
-      "bitis": "2026-12-27",
+      "baslangic": "2026-12-25",
+      "bitis": "2026-01-03",
       "aciklama": "KAN SULANDIRICI KULLANDIĞI İÇİN TAKVİYE OLARAK SADECE DOLOTRENCH PREBİYOTİK VE PROBİYOTİK BAŞLAYACAĞIZ. \n4 AY SÜT ÜRÜNÜ TÜKETMEDİĞİ İÇİN SÜT ÜRÜNLERİNİ KESMİYORUZ.",
       "pdf": null,
-      "pdfName": null,
-      "pdfOrijinalIsim": null,
-      "pdfYolu": null,
-      "githubUrl": null,
-      "indirmeUrl": null,
-      "kayitTarihi": null,
+      "pdfName": "MÜŞERREF KORUK 25 ARALIK-3 OCAK 1. HAFTA.pdf",
+      "pdfOrijinalIsim": "MÜŞERREF KORUK 25 ARALIK-3 OCAK 1. HAFTA.pdf",
+      "pdfYolu": "pdfs/MÜŞERREF KORUK 25 ARALIK-3 OCAK 1. HAFTA.pdf",
+      "githubUrl": "https://github.com/lipodemmerkezi/zip/blob/main/pdfs/MÜŞERREF KORUK 25 ARALIK-3 OCAK 1. HAFTA.pdf",
+      "indirmeUrl": "https://raw.githubusercontent.com/lipodemmerkezi/zip/main/pdfs/MÜŞERREF KORUK 25 ARALIK-3 OCAK 1. HAFTA.pdf",
+      "kayitTarihi": "2026-12-22T13:02:30.338Z",
       "tarifKartlar": [],
       "tarifler": [],
       "gptMesaj": "",
-      "kilitli": false
+      "kilitli": false,
+      "ozelTabFormat": true,
+      "tabBaslik": "1. Hafta",
+      "tabTarih": "12/25 - 01/03",
+      "pdfFile": {},
+      "manuelKartlar": []
     }
   ],
   "olusturmaTarihi": "2026-12-22T12:59:12.236Z",
   "yeniSistem": true,
-  "sonGuncelleme": "2026-12-22T13:02:19.290Z",
+  "sonGuncelleme": "2026-12-22T13:02:30.340Z",
   "githubKaydedildi": true
 }
