@@ -232,7 +232,7 @@
         "günlük ortalama 5000 adım önerilir",
         "günlük su tüketimi 2 litrenin üzerinde olması önerilir"
       ],
-      "gptMesaj": "Merhaba Müşerref Hanım, ben Dr. Mustafa. Nasılsınız? Umarım her şey yolundadır. Pazartesi günü itibarıyla programımızda birinci haftaya başlıyoruz.\n\nYeni düzenimizde sabahları yumurta salatası, haşhaş ezmesi ekmeği ve zeytin gibi seçeneklerle güne başlarken, gün içinde urfa ya da adana kebap, tavuklu salata, zeytinyağlı taze fasulye yemeği veya ızgara balık gibi doyurucu ana öğünlere yer veriyoruz. Bu öğünlerdeki kaliteli protein ve lif dengesi gün içindeki tokluk sürenizi uzatırken, mide ve sindirim rahatlığınızı da korumanıza yardımcı olur.\n\nHafta sonu sabah aç karnına güncel ölçümlerinizi gönderirseniz gidişatı değerlendirip süreçle ilgili size daha net geri bildirim verebiliriz.\n\nBu hafta yemekleri mutfakta daha pratik ve zamandan tasarruf ederek hazırlayabilmeniz için size ilettiğimiz Haftalık Hazırlık ve Alışveriş Rehberi dosyasını incelemenizi öneririm. Örneğin Pazar günü ekmek ve ana yemekleri hazırlayıp Çarşamba akşamı hafta sonu yemeklerini yaparak haftayı taze ve rahat geçirebilirsiniz.\n\nHer zaman olduğu gibi bize ulaşabilirsiniz. Gözlemlerinizi ve yorumlarınızı da merak ediyorum.\nDr. Mustafa",
+      "gptMesaj": "Merhaba Müşerref Hanım, ben Dr. Mustafa. Nasılsınız? Umarım her şey yolundadır. Cuma günü itibarıyla programımızda birinci haftaya başlıyoruz.\n\nYeni düzenimizde sabahları yumurta salatası, haşhaş ezmesi ekmeği ve zeytin gibi seçeneklerle güne başlarken, gün içinde urfa ya da adana kebap, tavuklu salata, zeytinyağlı taze fasulye yemeği veya ızgara balık gibi doyurucu ana öğünlere yer veriyoruz. Bu öğünlerdeki kaliteli protein ve lif dengesi gün içindeki tokluk sürenizi uzatırken, mide ve sindirim rahatlığınızı da korumanıza yardımcı olur.\n\nHafta sonu sabah aç karnına güncel ölçümlerinizi gönderirseniz gidişatı değerlendirip süreçle ilgili size daha net geri bildirim verebiliriz.\n\nBu hafta yemekleri mutfakta daha pratik ve zamandan tasarruf ederek hazırlayabilmeniz için size ilettiğimiz Haftalık Hazırlık ve Alışveriş Rehberi dosyasını incelemenizi öneririm. Örneğin Pazar günü ekmek ve ana yemekleri hazırlayıp Çarşamba akşamı hafta sonu yemeklerini yaparak haftayı taze ve rahat geçirebilirsiniz.\n\nHer zaman olduğu gibi bize ulaşabilirsiniz. Gözlemlerinizi ve yorumlarınızı da merak ediyorum.\nDr. Mustafa",
       "kilitli": false,
       "ozelTabFormat": true,
       "tabBaslik": "1. Hafta",
@@ -1984,6 +1984,6 @@
   ],
   "olusturmaTarihi": "2026-12-22T12:59:12.236Z",
   "yeniSistem": true,
-  "sonGuncelleme": "2026-12-22T13:24:15.403Z",
+  "sonGuncelleme": "2026-12-22T13:24:37.873Z",
   "githubKaydedildi": true
 }
