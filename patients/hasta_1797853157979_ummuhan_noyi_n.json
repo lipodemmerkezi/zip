@@ -116,7 +116,7 @@
         "günlük su tüketimi 2 litrenin üzerinde olması önerilir",
         "yeşillikler için sevdiklerinizle değiştirebilirsiniz."
       ],
-      "gptMesaj": "",
+      "gptMesaj": "Merhaba Ümmühan Hanım, ben Dr. Mustafa. Nasılsınız? Umarım her şey yolundadır. Pazartesi günü itibarıyla programımızda birinci haftaya başlıyoruz.\n\nİlk iki haftada süt ve süt ürünlerini bir süre hayatımızdan çıkararak sindiriminizin, şişkinlik durumunuzun ve iştah dengenizin bu düzenle nasıl bir seyir izlediğini yakından gözlemleyeceğiz. Listemizdeki ispanaklı ve kıymalı yumurta gibi protein ve lif dengesi yüksek öğünler, gün içinde daha uzun süre tok kalmanızı sağlarken sindirim sisteminizi de rahat tutacaktır. Akşam öğünlerinde yer verdiğimiz sebzeli yemekler ve yeşillik salataları, ödem yükünü hafifletmek ve öğün çeşitliliğini korumak açısından günlük akışınızı oldukça kolaylaştıracaktır.\n\nÖğünlerin hazırlığında size zor gelebilecek bir yer var mı? Hafta sonu sabah aç karnına güncel ölçümlerinizi gönderirseniz gidişatı değerlendirip süreçle ilgili size daha net geri bildirim verebiliriz.\n\nHer zaman olduğu gibi bize ulaşabilirsiniz. Gözlemlerinizi ve yorumlarınızı da merak ediyorum.\nDr. Mustafa",
       "kilitli": false,
       "ozelTabFormat": false,
       "pdfFile": {},
@@ -199,6 +199,6 @@
   ],
   "olusturmaTarihi": "2026-12-21T11:39:17.979Z",
   "yeniSistem": true,
-  "sonGuncelleme": "2026-12-22T07:04:03.031Z",
+  "sonGuncelleme": "2026-12-22T07:04:09.312Z",
   "githubKaydedildi": true
 }
