@@ -116,7 +116,7 @@
         "günlük su tüketimi 2 litrenin üzerinde olması önerilir",
         "yeşillikler için sevdiklerinizle değiştirebilirsiniz."
       ],
-      "gptMesaj": "Merhaba Ümmühan Hanım, ben Dr. Mustafa. Nasılsınız? Umarım her şey yolundadır. Pazartesi günü itibarıyla programımızda birinci haftaya başlıyoruz.\n\nİlk iki haftada süt ve süt ürünlerini bir süre hayatımızdan çıkararak sindiriminizin, şişkinlik durumunuzun ve iştah dengenizin bu düzenle nasıl bir seyir izlediğini yakından gözlemleyeceğiz. Listemizdeki ispanaklı ve kıymalı yumurta gibi protein ve lif dengesi yüksek öğünler, gün içinde daha uzun süre tok kalmanızı sağlarken sindirim sisteminizi de rahat tutacaktır. Akşam öğünlerinde yer verdiğimiz sebzeli yemekler ve yeşillik salataları, ödem yükünü hafifletmek ve öğün çeşitliliğini korumak açısından günlük akışınızı oldukça kolaylaştıracaktır.\n\nÖğünlerin hazırlığında size zor gelebilecek bir yer var mı? Hafta sonu sabah aç karnına güncel ölçümlerinizi gönderirseniz gidişatı değerlendirip süreçle ilgili size daha net geri bildirim verebiliriz.\n\nHer zaman olduğu gibi bize ulaşabilirsiniz. Gözlemlerinizi ve yorumlarınızı da merak ediyorum.\nDr. Mustafa",
+      "gptMesaj": "Merhaba Ümmühan Hanım, ben Dr. Mustafa. Nasılsınız? Umarım her şey yolundadır. Pazartesi günü itibarıyla programımızda birinci haftaya başlıyoruz.\n\nİlk iki haftada süt ve süt ürünlerini listeden çıkararak sindiriminizin ve bedeninizin bu sade düzene nasıl yanıt verdiğini gözlemliyoruz. Bu süreçte öğünlerinizde yer alan ispanaklı ve kıymalı yumurta, fırında domates soslu sebze kızartması ve tavuk sote gibi gerçek yemekler hem yeterli proteini almanızı sağlar hem de uzun süre tok kalmanıza yardımcı olur. Yanındaki mevsim yeşillikleri ve zeytinyağı ise hem öğününüzü çeşitlendirir hem de sindirim düzeninizi destekler.\n\nÖğünlerin hazırlığında size zor gelebilecek bir yer var mı? Hafta sonu sabah aç karnına güncel ölçümlerinizi gönderirseniz gidişatı değerlendirip süreçle ilgili size daha net geri bildirim verebiliriz.\n\nBu hafta yemekleri mutfakta daha pratik ve zamandan tasarruf ederek hazırlayabilmeniz için size ilettiğimiz haftalık hazırlık ve alışveriş rehberi dosyasını incelemenizi öneririm. Örneğin Pazar günü ilk üç günün yemekleri ile ekmeği hazırlayıp Çarşamba akşamı kalan günlerin hazırlığını yaparak haftayı taze ve rahat geçirebilirsiniz.\n\nHer zaman olduğu gibi bize ulaşabilirsiniz. Gözlemlerinizi ve yorumlarınızı da merak ediyorum.\nDr. Mustafa",
       "kilitli": false,
       "ozelTabFormat": false,
       "pdfFile": {},
@@ -194,11 +194,110 @@
         "günlük su tüketimi 2 litrenin üzerinde olması önerilir",
         "yeşillikler için sevdiklerinizle değiştirebilirsiniz."
       ],
-      "ekNotlar": "Merhaba Halime Hanım, ben Dr. Mustafa. Nasılsınız? Umarım her şey yolundadır. ÇARŞAMBA günü itibariyle programımızda 1. haftaya başlıyoruz. Bu hafta için hazırlanan beslenme listesine baktığımda, lipödem ve bölgesel incelme hedefleri doğrultusunda seçilmiş yiyeceklerin yer aldığını görüyorum. Listeye dahil edilen besinler, antiinflamatuar özellikleri ve kan dolaşımı desteklemesi nedeniyle seçilmiştir. Bu yiyecekler, lipödemi yönetmede kritik olan lenfatik sistemi desteklerken, aynı zamanda kilo vermede de etkili olacaktır. Beslenme programımız bu şekilde tasarlanmış olup, bölgesel ölçülerde ilerleme kaydetmek için bu besinleri günlük rutininize dahil etmeniz oldukça önemlidir."
+      "ekNotlar": "Merhaba Halime Hanım, ben Dr. Mustafa. Nasılsınız? Umarım her şey yolundadır. ÇARŞAMBA günü itibariyle programımızda 1. haftaya başlıyoruz. Bu hafta için hazırlanan beslenme listesine baktığımda, lipödem ve bölgesel incelme hedefleri doğrultusunda seçilmiş yiyeceklerin yer aldığını görüyorum. Listeye dahil edilen besinler, antiinflamatuar özellikleri ve kan dolaşımı desteklemesi nedeniyle seçilmiştir. Bu yiyecekler, lipödemi yönetmede kritik olan lenfatik sistemi desteklerken, aynı zamanda kilo vermede de etkili olacaktır. Beslenme programımız bu şekilde tasarlanmış olup, bölgesel ölçülerde ilerleme kaydetmek için bu besinleri günlük rutininize dahil etmeniz oldukça önemlidir.",
+      "mealPrepPlan": {
+        "data": {
+          "girisMesaji": "Lipödem beslenmenizde hem taze hem de zedelenmemiş gıdalar tüketebilmeniz ve mutfakta saatlerce yorulmamanız için haftalık planınızı Pazar günü ve Çarşamba akşamı olmak üzere iki kısa güne böldük. Bu yöntem sayesinde hiçbir ana yemek iki günden fazla beklemez, lezzetini korur ve mutfakta geçirdiğiniz süre minimuma iner.",
+          "ozetPazar": "Pazar Günü (~60-75 dk): Pazartesi → Çarşamba yemekleri ve haftalık ekmek/börekler",
+          "ozetCarsamba": "Çarşamba Akşamı (~45-60 dk): Perşembe → Pazar yemekleri",
+          "toplamSure": "Pazar + Çarşamba",
+          "fazlar": [
+            {
+              "fazBaslik": "1. Hazırlık: Pazar Günü (Pazartesi → Çarşamba Yemekleri ve Ekmekler)",
+              "sure": "60 - 75 dk",
+              "adimlar": [
+                {
+                  "zaman": "0 - 15 dk",
+                  "baslik": "Fırın açılışı ve ekmek/börek hazırlığı",
+                  "detaylar": [
+                    "Haşhaş ezmesi ekmeği hamurunu tarife uygun şekilde hazırlayıp zeytinyağı ile yağlanmış fırın kabına dökün ve 180 derecede 20-25 dakika kızarana kadar pişirin.",
+                    "Fırından çıkan ekmeği tel ızgara üzerinde tamamen buharını atıp soğumaya bırakın."
+                  ]
+                },
+                {
+                  "zaman": "15 - 45 dk",
+                  "baslik": "Fırın çalışırken Pazartesi-Çarşamba yemekleri",
+                  "detaylar": [
+                    "Kıymalı taze fasulye için soğanı zeytinyağında kavurup kıymayı, domatesi ve baharatları ekleyerek fasulyeyle birlikte kısık ateşte yumuşayana kadar pişirin.",
+                    "Fırında domates soslu sebze kızartması malzemelerini hazırlayıp borcama dizin ve fırında pişmeye bırakın."
+                  ]
+                },
+                {
+                  "zaman": "45 - 75 dk",
+                  "baslik": "Soğutma, dilimleme ve saklama kaplarına alma",
+                  "detaylar": [
+                    "Pişen yemekleri oda sıcaklığında tamamen ılıttıktan sonra hava almayan cam kaplara porsiyonlayarak kaldırın.",
+                    "Haşhaş ezmesi ekmeğinden 1 dilimi cam kapta buzdolabına koyun; kalan 3 dilimi aralarına yağlı kâğıt yerleştirerek derin dondurucuya kaldırın ve Çarşamba akşamı dolaba indirip çözdürün."
+                  ]
+                }
+              ]
+            },
+            {
+              "fazBaslik": "2. Hazırlık: Çarşamba Akşamı (Perşembe → Pazar Yemekleri)",
+              "sure": "45 - 60 dk",
+              "adimlar": [
+                {
+                  "zaman": "0 - 20 dk",
+                  "baslik": "Hafta sonu yemeklerinin ön hazırlığı",
+                  "detaylar": [
+                    "Adana ve Urfa kebap harcını kıyma, soğan, tereyağı ve baharatlarla yoğurup dinlenmesi için buzdolabına kaldırın.",
+                    "Tavuk döner malzemelerini soslayıp baton borcama sıkıca yerleştirin ve fırına hazırlayın."
+                  ]
+                },
+                {
+                  "zaman": "20 - 55 dk",
+                  "baslik": "Pişirme, soğutma ve cam kaplara alma",
+                  "detaylar": [
+                    "Tavuk sote ve tavuk döneri tarif sürelerine uygun şekilde pişirip oda sıcaklığında ılıttıktan sonra porsiyonluk cam kaplara yerleştirin.",
+                    "Derin dondurucudan çıkardığınız ekmek dilimlerini buzdolabına alarak çözülmesini sağlayın."
+                  ]
+                }
+              ]
+            }
+          ],
+          "topluHazirlik": [
+            {
+              "yemek": "Haşhaş ezmesi ekmeği",
+              "saklama": "Buzdolabı 2-3 gün / Dondurucu",
+              "nasil": "Fırından çıktıktan sonra tel ızgarada tamamen buharını atmasını sağlayın. 1 dilimi cam kapta buzdolabına kaldırın, kalan dilimleri aralarına yağlı kâğıt koyarak dondurucuda saklayın ve tüketmeden önce tavada hafifçe ısıtın."
+            },
+            {
+              "yemek": "Kıymalı Taze Fasulye",
+              "saklama": "Buzdolabı 2-3 gün",
+              "nasil": "Oda sıcaklığında tamamen ılındıktan sonra hava almayan cam saklama kabına aktarın. Tüketeceğiniz kadarını tencerede kısık ateşte ısıtarak servis edin."
+            },
+            {
+              "yemek": "Adana / Urfa Kebap",
+              "saklama": "Buzdolabı 2-3 gün / Dondurucu",
+              "nasil": "Piştikten sonra oda sıcaklığında dinlendirip porsiyonluk cam kaplara yerleştirin. Servis öncesinde tavada veya fırında 2-3 dakika ısıtarak tüketin."
+            },
+            {
+              "yemek": "Tavuk Döner",
+              "saklama": "Buzdolabı 2-3 gün",
+              "nasil": "Boton borcamda pişip ılındıktan sonra dilimleyerek cam saklama kabına alın. Tavada hafifçe ısıtarak mevsim yeşillikleriyle servis edin."
+            }
+          ],
+          "tazeYapilacaklar": [
+            {
+              "yemek": "Yumurtalı Yemekler ve Omletler",
+              "neden": "Yumurtalı yemeklerin yapısı bekledikçe bozulur ve gıda güvenliği açısından taze tüketilmelidir.",
+              "pratikIpucu": "Gerekli yeşillikleri ve malzemeleri önceden yıkayıp doğrayarak sabah sadece 2 dakikada ocağa geçebilirsiniz."
+            },
+            {
+              "yemek": "Salatalar ve Soslar",
+              "neden": "Yeşillikler soslandığında sulanır ve diriliğini kaybeder.",
+              "pratikIpucu": "Yeşillikleri haftalık yıkayıp kurutma kabında saklayın, sosunu ve limonunu tabağa alırken ekleyin."
+            }
+          ],
+          "whatsappMesaji": "Bu hafta yemekleri mutfakta daha pratik ve zamandan tasarruf ederek hazırlayabilmeniz için size ilettiğimiz haftalık hazırlık ve alışveriş rehberi dosyasını incelemenizi öneririm. Örneğin Pazar günü ilk üç günün yemekleri ile ekmeği hazırlayıp Çarşamba akşamı kalan günlerin hazırlığını yaparak haftayı taze ve rahat geçirebilirsiniz."
+        },
+        "collectedText": "HASTA: ÜMMÜHAN NOYİN | HAFTA: 1\n\n=== EŞLEŞEN TARİF KARTLARI (MALZEME VE YAPILIŞ) ===\n\n--- Haşhaş ezmesi ekmeği (1 dilim) (porsiyon) ---\nMalzemeler:\n3 yumurta, 3 yemek kaşığı haşhaş ezmesi (Tercihen sarı, haşhaş ezmesi), 1 paket kabartma tozu, 1 yemek kaşığı sirke, 1 tutam tuz, 1 tatlı kaşığı karnıyarık otu tozu (xanthan gum) /, Hamuru kilitlemek ve kıvam vermek için tercih, edilebilir\nYapılış:\nKabartma tozu hariç malzemelerin hepsini çırparak en son kabartma tozunu ekleyeceğiz. Zeytinyağı ile yağlanmış fırın kabına dökülerek 180 derecede 20-25 dakika arasında kızarana kadar pişirin.\n(Servis: 10 dilim)\n\n--- Kıymalı Taze Fasulye (porsiyon) ---\nMalzemeler:\n400 g taze fasulye, 150 gram kıyma, 1 küçük boy soğan, 1 yemek kaşığı zeytinyağı, 1 küçük boy domates (veya 1 yemek kaşığı, domates rendesi), 1 çay kaşığı tuz, 1 tatlı kaşığı toz kırmızı biber, 1/2 çay bardağı su\nYapılış:\nSoğanı ince doğrayın, zeytinyağında kavurun. Üzerine kıymayı ekleyip kavurun. Domatesi, tuzu ve toz biberi ekleyin, biraz daha kavurun. Doğranmış fasulyeyi ekleyin ve kavurun. Suyu da ekleyip kısık ateşte yumuşayana kadar pişirin. Sıcak servis edebilirsiniz. Afiyet olsun.\n(Servis: edebilirsiniz. Afiyet olsun.)\n\n--- Cevizli Kaşık Salatası (porsiyon) ---\nMalzemeler:\n1 adet küçük kırmızı soğan (Zar şeklinde, doğranmış), 1 adet yeşil biber (İnce kıyılmış), 1/2 limonun suyu, Yarım çay kaşığı tuz, 1 adet büyük boy domates (Zar doğranmış), 1 adet orta boy salatalık, 1/2 adet kapya biber (Zar doğranmış), 4-5 dal maydanoz (İnce kıyılmış), 3 adet ceviz içi (Çok ince çekilmiş), 1 yemek kaşığı zeytinyağı\nYapılış:\nÖncelikle derin bir salata kasesinde doğranmış soğanı, limon suyunu ve tuzu iyice karıştırın. Doğranmış domatesleri ve maydanozu ekleyip 10 dakika bekletin. Kalan tüm malzemeyi ekleyip harmanlayın. Afiyet olsun!\n(Servis: 1 kişilik)\n\n--- Adana / Urfa Kebap (porsiyon) ---\nMalzemeler:\n400 gr kıyma, 1 adet soğan, Bir yemek kaşığı tereyağı, 2 diş sarımsak, 1 adet kapya biber, 1 çay kaşığı biber salçası, Tuz, karabiber, pul biber, (damak zevkinize göre)\nYapılış:\nSoğan ve kapya biberi rondodan geçirin (veya ince ince doğrayın). Suyunu iyice sıkın. Kıymanın içerisine tereyağı ile birlikte ekleyin. Tuz, karabiber ve pul biberi (isteğinize göre) de ekleyip güzelce yoğurun. Dinlenmesi için Buzdolabına alın. En az bir saat sonra karışıma şekil verip, (dilerseniz kebap şişleri ile) fırında veya tavada kızarana kadar pişirin. Afiyet olsun!\n(Servis: 2 kişilik)\n\n--- Tavuk Döner (Ketojenik - 2) (Porsiyon) ---\nMalzemeler:\n400 gram tavuk göğsü, 1 tatlı kaşığı salça, 1 tatlı kaşığı yoğurt, 1/4 limon suyu, 1 adet küçük boy ince doğranmış, soğan, 1 diş sarımsak, tuz ve istenilen baharatlar\nYapılış:\nTavuk etlerini ince dilimler haline getirin. Bir kapta sos malzemelerini karıştırın. Tavuk etleri ile harmanlayın. En az iki saat dinlendirin. İçi yağlanmış küçük bir baton borcam içerisine tavukları üst üste gelecek şekilde boşluk bırakmadan yerleştirin. 180 derecede kızarıncaya kadar pişirin. Mevsim yeillikleriyle birlikte servis edebilirsiniz. Afiyet olsun.\n(Servis: edebilirsiniz. Afiyet olsun.)\n\n=== HAFTALIK YEMEK PLANI (GÜNLERE GÖRE) ===\n--- PAZARTESİ - ÇARŞAMBA YEMEKLERİ ---\nçarşamba\nöğle (tercihen saat 12:00 civarında)\nfırında domates soslu sebze kızartması (1 kabak, 3 yeşil biber, 1 adet orta boy patlıcan + üzerine 1 adet domates ve 1 diş\nzeytin (10 adet)\nmevsim yeşillikleri (4-5 dal dereotu,4-5 dal roka,4-5 dal maydanoz + 1 dilim limon ile\nhaşhaş ezmesi ekmeği (1 dilim)\nceviz (5 adet)\nakşam (tercihen hava kararınca)\nkıymalı karnabahar / kıymalı taze fasulye yemeği\nmevsim salata (marul, dereotu, roka, kırmızı lahana, yarım turp, yarım kırmızı pancar +1 yemek kaşığı zeytinyağı)\nbitter çikolata (2 kare)\nkollajen (1 ölçek 10 gram)\n--- PERŞEMBE - PAZAR YEMEKLERİ ---\nperşembe\nöğle (tercihen saat 12:00 civarında)\nhaşlanmış yumurta (1 adet) + (üzerine eritilmiş 1 tatlı kaşığı tereyağı ve istenilen baharatlar\nzeytin (10 adet)\nsalatalık (orta boy) + cherry domates (2 adet)\nceviz (5 adet)\nakşam (tercihen hava kararınca)\ntavuk sote (150 gr tavuk fleto, 1adet orta boy domates,1 adet yeşil biber, 5 adet mantar, 1 yemek kaşığı zeytinyağı)\ncevizli kaşık salatası\nçiğ badem (10 adet)\nkollajen (1 ölçek 10 gram)\ncuma\nöğle (tercihen saat 12:00 civarında)\nyumurta salatası (2 adet haşlanmış yumurta, 5 dal maydanoz, 5 dal dereotu, 1 dilim limon ve 1 tatlı kaşığı zeytinyağı\ncherry domates (2 adet)\nhaşhaş ezmesi ekmeği (1 dilim)\nzeytin (5 adet)\nceviz (3 adet)\nakşam (tercihen hava kararınca)\nurfa / adana kebap 150 gram (1 porsiyon)\nmevsim yeşillikleri (dereotu, roka, maydanoz, marul vs. + 1 tatlı kaşığı zeytinyağı)\nkabak çekirdeği (1 avuç)\nbitter çikolata (2 kare)\ncumartesi̇\nöğle (tercihen saat 12:00 civarında)\nsebzeli omlet (2 yumurta, 5 adet mantar, 5 yaprak ıspanak, 1 tatlı kaşığı tereyağı)\nzeytin (10 adet)\nmevsim yeşillikleri (4-5 dal dereotu,4-5 dal roka,4-5 dal maydanoz + 1 adet küçük salatalık + 1 dilim limon +1 tatlı kaşığı\nceviz (3 adet)\nakşam (tercihen hava kararınca)\ntavuk döner (100 gr)\nroka salatası (yarım bağ roka, 1 adet küçük salatalık, 3 adet cherry domates, yarım kırmızı soğan + limon, 1 yemek kaşığı\nhaşhaş ezmesi ekmeği (1 dilim)\nçilek\nkollajen (1 ölçek 10 gram)\npazar\nöğle (tercihen saat 12:00 civarında)\nhaşlanmış yumurta (2 adet)\nzeytin (10 adet)\ncherry domates (2 adet)\nmevsim yeşillikleri (4-5 dal dereotu,4-5 dal roka,4-5 dal maydanoz + 1 adet küçük salatalık + 1 dilim limon +1 tatlı kaşığı\nhaşhaş ezmesi ekmeği (1 dilim)\nakşam (tercihen hava kararınca)\nispanaklı ve kıymalı yumurta (1 yumurta, 200 gram ıspanak, 100 gram kıyma)\nyeşil salata + 1 yemek kaşığı zeytinyağı ile\nara öğün (tercihen saat 15:00-16:00 civarında): maden suyu (2 çimdik kaya tuzu ve limon 5-10 damla limon sıkılmış\ngünlük ortalama 5000 adım önerilir\ngünlük su tüketimi 2 litrenin üzerinde olması önerilir\nyeşillikler için sevdiklerinizle değiştirebilirsiniz.\n--- DİĞER ---\nümmühan noyi̇n / 23-27 aralik 2026\nher sabah güne başlarken:\nılık su + 1 yk. zeytinyağı + 5-10 damla limon - 1 yk. elma sirkesi\nkurşun geçirmez kahve (1 fincan kahve + 1 tatlı kaşığı hindistan cevizi yağı veya tereyağı/sade yağ)\nhafta\n\n=== HAFTALIK EKMEK / HAMUR İŞİ DİLİM HESABI (KOD İLE HESAPLANDI) ===\n- haşhaş ezmesi ekmeği (1 dilim): Pazartesi → Çarşamba toplam 1 dilim, Perşembe → Pazar toplam 3 dilim (Haftalık menüde toplam: 4 dilim). Talimat: İlk 1 dilimini cam kapta buzdolabına koy; kalanları (Perşembe → Pazar için 3 dilim ve varsa artanları) aralarına yağlı kâğıt koyarak derin dondurucuya kaldır ve Çarşamba akşamı dolaba indirip çözdür.\n\n=== KARTI OLMAYAN DİĞER MENÜ ÖĞELERİ ===\nümmühan noyi̇n / 23-27 aralik 2026\nher sabah güne başlarken:\nılık su + 1 yk. zeytinyağı + 5-10 damla limon - 1 yk. elma sirkesi\nkurşun geçirmez kahve (1 fincan kahve + 1 tatlı kaşığı hindistan cevizi yağı veya tereyağı/sade yağ)\nhafta\nçarşamba\nöğle (tercihen saat 12:00 civarında)\nfırında domates soslu sebze kızartması (1 kabak, 3 yeşil biber, 1 adet orta boy patlıcan + üzerine 1 adet domates ve 1 diş\nzeytin (10 adet)\nmevsim yeşillikleri (4-5 dal dereotu,4-5 dal roka,4-5 dal maydanoz + 1 dilim limon ile\nceviz (5 adet)\nakşam (tercihen hava kararınca)\nmevsim salata (marul, dereotu, roka, kırmızı lahana, yarım turp, yarım kırmızı pancar +1 yemek kaşığı zeytinyağı)\nbitter çikolata (2 kare)\nkollajen (1 ölçek 10 gram)\nperşembe\nöğle (tercihen saat 12:00 civarında)\nhaşlanmış yumurta (1 adet) + (üzerine eritilmiş 1 tatlı kaşığı tereyağı ve istenilen baharatlar\nzeytin (10 adet)\nsalatalık (orta boy) + cherry domates (2 adet)\nceviz (5 adet)\nakşam (tercihen hava kararınca)\ntavuk sote (150 gr tavuk fleto, 1adet orta boy domates,1 adet yeşil biber, 5 adet mantar, 1 yemek kaşığı zeytinyağı)\nçiğ badem (10 adet)\nkollajen (1 ölçek 10 gram)\ncuma\nöğle (tercihen saat 12:00 civarında)\nyumurta salatası (2 adet haşlanmış yumurta, 5 dal maydanoz, 5 dal dereotu, 1 dilim limon ve 1 tatlı kaşığı zeytinyağı\ncherry domates (2 adet)\nhaşhaş ezmesi ekmeği (1 dilim)\nzeytin (5 adet)\nceviz (3 adet)\nakşam (tercihen hava kararınca)\nmevsim yeşillikleri (dereotu, roka, maydanoz, marul vs. + 1 tatlı kaşığı zeytinyağı)\nkabak çekirdeği (1 avuç)\nbitter çikolata (2 kare)\ncumartesi̇\nöğle (tercihen saat 12:00 civarında)\nsebzeli omlet (2 yumurta, 5 adet mantar, 5 yaprak ıspanak, 1 tatlı kaşığı tereyağı)\nzeytin (10 adet)\nmevsim yeşillikleri (4-5 dal dereotu,4-5 dal roka,4-5 dal maydanoz + 1 adet küçük salatalık + 1 dilim limon +1 tatlı kaşığı\nceviz (3 adet)\nakşam (tercihen hava kararınca)\nroka salatası (yarım bağ roka, 1 adet küçük salatalık, 3 adet cherry domates, yarım kırmızı soğan + limon, 1 yemek kaşığı\nhaşhaş ezmesi ekmeği (1 dilim)\nçilek\nkollajen (1 ölçek 10 gram)\npazar\nöğle (tercihen saat 12:00 civarında)\nhaşlanmış yumurta (2 adet)\nzeytin (10 adet)\ncherry domates (2 adet)\nmevsim yeşillikleri (4-5 dal dereotu,4-5 dal roka,4-5 dal maydanoz + 1 adet küçük salatalık + 1 dilim limon +1 tatlı kaşığı\nhaşhaş ezmesi ekmeği (1 dilim)\nakşam (tercihen hava kararınca)\nispanaklı ve kıymalı yumurta (1 yumurta, 200 gram ıspanak, 100 gram kıyma)\nyeşil salata + 1 yemek kaşığı zeytinyağı ile\nara öğün (tercihen saat 15:00-16:00 civarında): maden suyu (2 çimdik kaya tuzu ve limon 5-10 damla limon sıkılmış\ngünlük ortalama 5000 adım önerilir\ngünlük su tüketimi 2 litrenin üzerinde olması önerilir\nyeşillikler için sevdiklerinizle değiştirebilirsiniz.",
+        "createdAt": "2026-12-22T07:04:29.822Z"
+      }
     }
   ],
   "olusturmaTarihi": "2026-12-21T11:39:17.979Z",
   "yeniSistem": true,
-  "sonGuncelleme": "2026-12-22T07:04:09.312Z",
+  "sonGuncelleme": "2026-12-22T07:04:39.918Z",
   "githubKaydedildi": true
 }
