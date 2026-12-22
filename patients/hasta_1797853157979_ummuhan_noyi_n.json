@@ -116,7 +116,7 @@
         "günlük su tüketimi 2 litrenin üzerinde olması önerilir",
         "yeşillikler için sevdiklerinizle değiştirebilirsiniz."
       ],
-      "gptMesaj": "Merhaba Ümmühan Hanım, ben Dr. Mustafa. Nasılsınız? Umarım her şey yolundadır. Pazartesi günü itibarıyla programımızda birinci haftaya başlıyoruz.\n\nYeni düzenimizde günün akışına uygun olarak haşlanmış yumurta ya da sebzeli omlet ile zeytin, ceviz ve mevsim yeşilliklerini bir arada tutuyoruz. Akşam öğünlerinde ise fırında domates soslu sebze kızartması, kıymalı karnabahar ya da tavuk sote gibi seçeneklerle hem tokluk sürenizi destekliyoruz hem de öğün çeşitliliğini dengede tutuyoruz. Bu ilk iki hafta boyunca süt ve süt ürünlerini listeden çıkararak sindirim düzeninizi ve bacaklarınızdaki olası ödem yükünü daha rahat gözlemlemeyi amaçlıyoruz.\n\nHafta sonu sabah aç karnına güncel ölçümlerinizi gönderirseniz gidişatı değerlendirip süreçle ilgili size daha net geri bildirim verebiliriz.\n\nBu hafta yemekleri mutfakta daha pratik ve zamandan tasarruf ederek hazırlayabilmeniz için size ilettiğimiz haftalık hazırlık ve alışveriş rehberi dosyasını incelemenizi öneririm. Örneğin pazar günü kıymalı taze fasulye ve ekmek hazırlayıp çarşamba akşamı tavuk döner ve kebap hazırlıklarını yaparak haftayı taze ve rahat geçirebilirsiniz.\n\nHer zaman olduğu gibi bize ulaşabilirsiniz. Gözlemlerinizi ve yorumlarınızı da merak ediyorum.\nDr. Mustafa",
+      "gptMesaj": "",
       "kilitli": false,
       "ozelTabFormat": false,
       "pdfFile": {},
@@ -1289,6 +1289,6 @@
   ],
   "olusturmaTarihi": "2026-12-21T11:39:17.979Z",
   "yeniSistem": true,
-  "sonGuncelleme": "2026-12-22T07:08:21.075Z",
+  "sonGuncelleme": "2026-12-22T07:18:13.588Z",
   "githubKaydedildi": true
 }
