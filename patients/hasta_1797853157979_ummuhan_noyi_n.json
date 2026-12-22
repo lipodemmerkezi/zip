@@ -116,7 +116,7 @@
         "günlük su tüketimi 2 litrenin üzerinde olması önerilir",
         "yeşillikler için sevdiklerinizle değiştirebilirsiniz."
       ],
-      "gptMesaj": "Merhaba Ümmühan Hanım, ben Dr. Mustafa. Nasılsınız? Umarım her şey yolundadır. Pazartesi günü itibarıyla programımızda birinci haftaya başlıyoruz.\n\nİlk iki haftada süt ve süt ürünlerini listeden çıkararak sindirim düzeninizi ve iştah akışınızı daha sade bir planda izlemeyi hedefliyoruz. Bu dönemde hazırladığımız menüde yer alan ıspanaklı ve kıymalı yumurta ile sebzeli omlet gibi tarifler, gün içinde uzun süreli tokluk sağlarken protein ve mineral dengesini de destekliyor. Öğünlerinizdeki fırında domates soslu sebze kızartması, kıymalı taze fasulye yemeği ve zeytinyağlı mevsim yeşillikleri ise lif içeriğiyle sindiriminizi rahat tutar, masabaşında ya da günlük koşturmacada midenizi yormadan doygunluk verir.\n\nHafta sonu sabah aç karnına güncel ölçümlerinizi gönderirseniz gidişatı değerlendirip süreçle ilgili size daha net geri bildirim verebiliriz. \n\nBu hafta yemekleri mutfakta daha pratik ve zamandan tasarruf ederek hazırlayabilmeniz için size ilettiğimiz haftalık hazırlık ve alışveriş rehberi dosyasını incelemenizi öneririm. Örneğin pazar günü pazartesi çarşamba yemekleri ile ekmeklerinizi hazırlayıp çarşamba akşamı perşembe pazar yemeklerini yaparak haftayı taze ve rahat geçirebilirsiniz.\n\nHer zaman olduğu gibi bize ulaşabilirsiniz. Gözlemlerinizi ve yorumlarınızı da merak ediyorum.\n\nDr. Mustafa",
+      "gptMesaj": "Merhaba Ümmühan Hanım, ben Dr. Mustafa. Nasılsınız? Umarım her şey yolundadır. Çarşamba günü itibarıyla programımızda birinci haftaya başlıyoruz.\n\nİlk iki haftada süt ve süt ürünlerini listeden çıkararak sindirim düzeninizi ve iştah akışınızı daha sade bir planda izlemeyi hedefliyoruz. Bu dönemde hazırladığımız menüde yer alan ıspanaklı ve kıymalı yumurta ile sebzeli omlet gibi tarifler, gün içinde uzun süreli tokluk sağlarken protein ve mineral dengesini de destekliyor. Öğünlerinizdeki fırında domates soslu sebze kızartması, kıymalı taze fasulye yemeği ve zeytinyağlı mevsim yeşillikleri ise lif içeriğiyle sindiriminizi rahat tutar, masa başında ya da günlük koşturmacada midenizi yormadan doygunluk verir.\n\nHafta sonu sabah aç karnına güncel ölçümlerinizi gönderirseniz gidişatı değerlendirip süreçle ilgili size daha net geri bildirim verebiliriz. \n\nBu hafta yemekleri mutfakta daha pratik ve zamandan tasarruf ederek hazırlayabilmeniz için size ilettiğimiz haftalık hazırlık ve alışveriş rehberi dosyasını incelemenizi öneririm. Örneğin pazar günü pazartesi çarşamba yemekleri ile ekmeklerinizi hazırlayıp çarşamba akşamı perşembe pazar yemeklerini yaparak haftayı taze ve rahat geçirebilirsiniz.\n\nHer zaman olduğu gibi bize ulaşabilirsiniz. Gözlemlerinizi ve yorumlarınızı da merak ediyorum.\n\nDr. Mustafa",
       "kilitli": false,
       "ozelTabFormat": false,
       "pdfFile": {},
@@ -1431,6 +1431,6 @@
   ],
   "olusturmaTarihi": "2026-12-21T11:39:17.979Z",
   "yeniSistem": true,
-  "sonGuncelleme": "2026-12-22T07:18:30.824Z",
+  "sonGuncelleme": "2026-12-22T07:19:14.508Z",
   "githubKaydedildi": true
 }
