@@ -3,9 +3,27 @@
   "isim": "MÜŞERREF KORUK",
   "not": "",
   "arsiv": false,
-  "haftalar": [],
+  "haftalar": [
+    {
+      "haftaNo": 1,
+      "baslangic": "2026-12-20",
+      "bitis": "2026-12-26",
+      "aciklama": "",
+      "pdf": null,
+      "pdfName": null,
+      "pdfOrijinalIsim": null,
+      "pdfYolu": null,
+      "githubUrl": null,
+      "indirmeUrl": null,
+      "kayitTarihi": null,
+      "tarifKartlar": [],
+      "tarifler": [],
+      "gptMesaj": "",
+      "kilitli": false
+    }
+  ],
   "olusturmaTarihi": "2026-12-22T12:59:12.236Z",
   "yeniSistem": true,
-  "sonGuncelleme": "2026-12-22T12:59:12.236Z",
+  "sonGuncelleme": "2026-12-22T12:59:28.804Z",
   "githubKaydedildi": true
 }
