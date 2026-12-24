@@ -5,10 +5,28 @@
   "not": "",
   "arsiv": false,
   "kayitTarihi": "2026-12-24T05:55:01.434Z",
-  "haftalar": [],
+  "haftalar": [
+    {
+      "haftaNo": 13,
+      "baslangic": "2026-12-24",
+      "bitis": "2026-12-24",
+      "aciklama": "",
+      "pdf": null,
+      "pdfName": null,
+      "pdfOrijinalIsim": null,
+      "pdfYolu": null,
+      "githubUrl": null,
+      "indirmeUrl": null,
+      "kayitTarihi": "2026-12-24T05:55:07.306Z",
+      "tarifKartlar": [],
+      "tarifler": [],
+      "gptMesaj": "",
+      "pdfFile": {}
+    }
+  ],
   "durumu": "aktif",
   "olusturmaTarihi": "2026-12-24T05:55:01.434Z",
   "yeniSistem": true,
-  "sonGuncelleme": "2026-12-24T05:55:03.401Z",
+  "sonGuncelleme": "2026-12-24T05:55:07.306Z",
   "githubKaydedildi": true
 }
