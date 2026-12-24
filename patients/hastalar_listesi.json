@@ -1597,5 +1597,11 @@
     "not": "",
     "arsiv": true,
     "sonGuncelleme": "2026-09-01T06:06:46.203Z"
+  },
+  {
+    "id": "ayse",
+    "isim": "AYŞE",
+    "kayitTarihi": "2026-12-24T05:55:01.995Z",
+    "durumu": "aktif"
   }
 ]
